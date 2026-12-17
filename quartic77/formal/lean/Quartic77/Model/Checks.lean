@@ -20,7 +20,7 @@ def ordinaryWindow (i : Fin 20) : Window :=
 def innerCenters : Fin 9 → ℤ := ![126,257,426,649,948,1373,2041,3301,6901]
 
 def innerWindow (i : Fin 9) : Window :=
-  ⟨innerCenters i, 6, i.val % 2 == 1, if i.val < 7 then 10^4 else 10^17⟩
+  ⟨innerCenters i, 6, i.val % 2 == 1, if i.val < 5 then 10^4 else if i.val < 7 then 10^9 else 10^17⟩
 
 def outerWindow : Window := ⟨1890,21,true,10^13⟩
 
@@ -82,19 +82,23 @@ theorem ordinary_tolerance (i : Fin 20) {x : ℝ}
 
 theorem inner_tolerance (i : Fin 9) {x : ℝ}
     (hx : x ∈ Icc (innerWindow i).left (innerWindow i).right) :
-    (x ≤ 1 ∧ (innerWindow i).tol = 1/10^6) ∨
+    (x ≤ 46/100 ∧ (innerWindow i).tol = 1/10^6) ∨
+    (x ≤ 98/100 ∧ (innerWindow i).tol = 1/10) ∨
     (x ≤ 33/10 ∧ (innerWindow i).tol = 10^7) := by
   have h : ∀ j : Fin 9,
-      ((innerWindow j).center ≤ 2094 ∧ (innerWindow j).tolerance = 10^4) ∨
+      ((innerWindow j).center ≤ 960 ∧ (innerWindow j).tolerance = 10^4) ∨
+      ((innerWindow j).center ≤ 2052 ∧ (innerWindow j).tolerance = 10^9) ∨
       ((innerWindow j).center ≤ 6924 ∧ (innerWindow j).tolerance = 10^17) := by decide +kernel
   have hh := hx.2
   change x ≤ (((innerWindow i).center:ℝ) + (6:ℤ)*1) / 2100 at hh
   norm_num at hh
-  rcases h i with ⟨ha,hb⟩ | ⟨ha,hb⟩
-  · have hl : ((innerWindow i).center:ℝ) ≤ 2094 := by exact_mod_cast ha
+  rcases h i with ⟨ha,hb⟩ | ⟨ha,hb⟩ | ⟨ha,hb⟩
+  · have hl : ((innerWindow i).center:ℝ) ≤ 960 := by exact_mod_cast ha
     left; exact ⟨by linarith only [hl,hh], by rw [Window.tol,hb]; norm_num⟩
+  · have hl : ((innerWindow i).center:ℝ) ≤ 2052 := by exact_mod_cast ha
+    right; left; exact ⟨by linarith only [hl,hh], by rw [Window.tol,hb]; norm_num⟩
   · have hl : ((innerWindow i).center:ℝ) ≤ 6924 := by exact_mod_cast ha
-    right; exact ⟨by linarith only [hl,hh], by rw [Window.tol,hb]; norm_num⟩
+    right; right; exact ⟨by linarith only [hl,hh], by rw [Window.tol,hb]; norm_num⟩
 
 theorem ordinary_separated {i j : Fin 20} (h : i < j) :
     (ordinaryWindow i).right < (ordinaryWindow j).left := by

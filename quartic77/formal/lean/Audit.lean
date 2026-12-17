@@ -26,3 +26,9 @@ import Quartic77
 #print axioms Quartic77.Count.with_models
 #check Quartic77.Concrete.count_of_returns
 #print axioms Quartic77.Concrete.count_of_returns
+#check Quartic77.Chord.signedTen
+#print axioms Quartic77.Chord.signedTen
+#check Center77.twenty_images
+#print axioms Center77.twenty_images
+#check Center77.twenty
+#print axioms Center77.twenty

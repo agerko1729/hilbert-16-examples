@@ -4,7 +4,7 @@
 
 The computer-assisted argument gives **at least 77 distinct hyperbolic limit cycles of one quartic**. It works for each of two explicitly prescribed rational fields. It gives no upper bound. Of the 77 exhibited cycles, 39 attract and 38 repel.
 
-**Formal verification is incomplete.** Lean checks the polynomial field with integer exponent, the reference calibration, the tangency models and a conditional count. The theorem `Concrete.count_of_returns` requires return data for this particular field. The analytic estimates and Python interval calculations in the paper supply the argument for the count outside Lean. See the [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt). This work was produced with OpenAI Codex and has not been externally peer reviewed.
+**Lean currently proves at least 20 for the integer-exponent field.** The [unconditional theorem](formal/lean/Quartic77/Flow/Twenty.lean) counts the ten pairs on divided ovals near tangency. The theorem for 77 is still conditional on return estimates. There is no exact-count theorem. See the [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt). This work was produced with OpenAI Codex and has not been externally peer reviewed.
 
 ## Two explicit examples
 

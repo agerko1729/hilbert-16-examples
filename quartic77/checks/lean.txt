@@ -1,5 +1,5 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Recompiled 27 local modules and 6 imports from quartic75.
+Axiom report for 102 local modules and 51 imports from quartic75.
 
 Quartic77.Concrete.degrees :
   MvPolynomial.totalDegree (Quartic77.polyX Quartic77.Concrete.raw) = 4 ∧
@@ -69,3 +69,13 @@ Quartic77.Count.with_models {v : Quartic75.Dynamics.Plane → Quartic75.Dynamics
 Quartic77.Concrete.count_of_returns (h : Quartic77.Count.ReturnData Quartic77.Concrete.system) :
   77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
 'Quartic77.Concrete.count_of_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Chord.signedTen : ∃ s, ∀ (i : Fin 10), (s.window i).right ≤ 1 / 10000
+'Quartic77.Chord.signedTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Center77.twenty_images :
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (i : Bool × Fin 10),
+        f i ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system ∧ Center77.Region i.1 (f i)
+'Center77.twenty_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+Center77.twenty : 20 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Center77.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
