@@ -1,16 +1,22 @@
-# Rational planar quartics with at least 77 hyperbolic limit cycles
+# A rational planar quartic with exactly 77 limit cycles
 
-[Paper](quartic77.pdf) · [TeX source](paper/quartic77.tex) · [Lean statements](formal/lean/Audit.lean) · [Verification logs](checks)
+[Paper](quartic77.pdf) · [TeX source](paper/quartic77.tex) · [Exact theorem](formal/lean/Quartic77/Exact.lean) · [Lean audit](formal/lean/UpperAudit.lean) · [Theorem types and axioms](checks/upper.txt)
 
-**Lean proves that one explicit rational quartic has at least 77 distinct hyperbolic limit cycles.** The [theorems](formal/lean/Quartic77/Conclusion.lean) have no hypotheses. They give 77 pairwise disjoint orbit images and count each image once. Both polynomials have total degree four. See the [statement in terms of the ODE](formal/lean/Quartic77/Statement.lean), [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt).
+**Lean proves that the field with integer exponent $m=2789$ has exactly 77 limit cycles.** These are all the nonconstant periodic orbit images in the plane. Every one has a hyperbolic first return. The only axioms in the proof are `propext`, `Classical.choice` and `Quot.sound`.
 
-The paper gives a separate analytic and interval argument for each of two quartics. The integer-exponent field in Section 11 is the one proved in Lean. Of the 77 cycles exhibited in each catalog, 39 attract and 38 repel. This stability split and the construction of multiple cycles are outside the Lean proof.
+The unconditional theorem `Quartic77.Concrete.exactly_77` counts distinct images. The [ODE formulation](formal/lean/Quartic77/ExactStatement.lean) and `Quartic77.Concrete.exactly_77_solutions` make exhaustion explicit. Every nonconstant periodic solution of the given polynomial field has exactly one of the 77 images. Both polynomials have total degree four.
 
-**Is the total exactly 77?** No upper bound is proved for either field. The local arguments find isolated orbits in separated regions. They do not cover all possible periodic orbits. This work was produced with OpenAI Codex and has not been externally peer reviewed.
+The implication for the general Hilbert number is $H(4)\ge77$. The exact upper bound here is specific to the integer-exponent field. The paper gives a different Newton-based prescription with **at least** 77 cycles. Its total count remains open. The paper also counts 39 attracting and 38 repelling cycles in each catalog. The stability split and the multiplicity family are outside the scope of the Lean proof. This work was produced with OpenAI Codex and has not been externally peer reviewed.
 
-For the second field, [Section 13](paper/global.tex) gives constraints on any nonconstant periodic orbit. Its image stays on one side of the chart boundary, and its lift lies in the disk of squared radius 3. A straight section with crossings all transverse in the same direction contains at most one point of the lifted orbit. The variation of the two coordinates sums to at most 48 in one traversal. Every orbit also stays strictly between the conics or inside the ellipse, with $Q>10^{-13}$ and $|K|>10^{-36002}$. It also proves that every orbit inside the ellipse avoids the band $|E_0-f_\tau|\le 3\cdot 10^{-4000}$ at the central tangency. See the [separate Lean audit](formal/lean/UpperAudit.lean) and its [transcript](checks/upper.txt).
+## Why the count is exact
 
-**Exact exterior count.** [Lean proves](formal/lean/Quartic77/Upper/Detect/Conclusion.lean) that the integer-exponent field has exactly 15 nonconstant periodic images meeting the exterior of the ellipse. All 15 are hyperbolic limit cycles. The [exterior proof guide](verification/exterior/PROOF.md) explains the orbit classification and the four exhaustive return tests.
+The [lower bound](formal/lean/Quartic77/Conclusion.lean) gives 77 disjoint hyperbolic orbit images. For the upper bound, [Section 13](paper/global.tex) takes an arbitrary periodic orbit, excludes the chart boundary and both conics, and separates the central orbits at the tangency. [Section 14](paper/uppercentral.tex) bounds the divided and whole central counts by 42 and 20. [Section 15](paper/exterior.tex) places all other orbits on four return sections, with at most 15 distinct images. These upper bounds sum to 77.
+
+See the [Lean guide](formal/lean/README.md) for the dependencies, verification commands and arithmetic data. After obtaining the pinned Mathlib cache, the full local source check from `formal/lean` is
+
+```sh
+lake env python replay.py --upper --jobs 2 --out transcript.txt
+```
 
 ## Two explicit examples
 

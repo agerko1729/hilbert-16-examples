@@ -62,9 +62,9 @@ into a hyperbolic cycle in the polynomial plane. The exterior
 tests use the same sign principle.
 
 \paragraph{Scope.}
-The statement in \texttt{Statement.lean} expresses the lower bound
-directly using solutions of the differential equation. The formal
-proof chooses its own sections and some different brackets.
-It does not identify each solution with a particular CSV row
-or prove the stability split. None of the local tests gives
-an upper bound for the entire plane.
+Sections~\ref{sec:exclusion}--\ref{sec:detect} supply the global
+upper bound. In \texttt{ExactStatement.lean} the ODE formulation
+requires that every nonconstant periodic solution have the image
+of exactly one of the 77 solutions. The formal proof uses its
+own sections and some different brackets. It does not identify
+the individual CSV rows or prove the stability split.

@@ -1,6 +1,6 @@
 # Verification of the lower bound
 
-The [theorem](../formal/lean/Quartic77/Conclusion.lean) and [axiom transcript](lean.txt) are from [commit 40cc95b](https://github.com/agerko1729/hilbert-16-examples/commit/40cc95bb8772b941b6331de7b80dea7bc9bdc325). The formal result is a lower bound for the integer-exponent quartic. There is no upper bound.
+The [theorem](../formal/lean/Quartic77/Conclusion.lean) and [axiom transcript](lean.txt) are from [commit 40cc95b](https://github.com/agerko1729/hilbert-16-examples/commit/40cc95bb8772b941b6331de7b80dea7bc9bdc325). This record covers the earlier lower bound for the integer-exponent quartic. See the [verification of the exact count](exact.md) for the subsequent proof that these 77 images exhaust all nonconstant periodic solutions.
 
 ## What was checked
 

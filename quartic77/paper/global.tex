@@ -4,7 +4,7 @@
 
 The argument for 75 cycles in~\cite{q75} uses confinement and a length
 estimate before comparing arbitrary closed orbits with the listed returns.
-For the $m=2789$ field we can prove both preliminary estimates in Lean.
+We start the global count for $m=2789$ with Lean proofs of these estimates.
 In this section a periodic orbit is nonconstant. We require neither isolation
 nor hyperbolicity.
 
@@ -289,8 +289,11 @@ stationarity at the cut gives $|y_\theta|\le10^{-1050}$. For larger
 $L$ the term $Lr$ dominates. Thus $\dot\theta\ne0$ and
 $|s|\le10^{-1000}$, where $s=\dd h/\dd\theta$.
 
+\clearpage
+\paragraph{Comparison with a regular oval.}
 Put $Z_1=\log L+S/m-\gamma I$. The derivative of
-$h+\epsilon Z_1/B$ along the orbit, divided by $\sigma\epsilon$, is
+$h+\epsilon Z_1/B$ with respect to $\theta$ along the orbit,
+divided by $\sigma\epsilon$, is
 \[
  R=\frac{C_\theta+C_hs}{rB}
                  +Z_1\,\frac{\partial_\theta\kappa+s\partial_h\kappa}{B^2}.
@@ -318,3 +321,32 @@ of $\overline R_0-R_0(\cdot,k)$. Its angular derivative is now
 strictly positive. This contradicts Rolle's theorem since the angle
 returns modulo $2\pi$. The Lean theorem is
 \texttt{Full77.Touch.avoid}.
+
+\subsection{Partition for the global proof}
+The conic and tangency exclusions leave three cases.
+To classify an image, choose any point on its auxiliary orbit.
+Use the following conditions at that point.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+& Condition & Upper bound & Section\\
+\midrule
+Divided central & $K>0,\ E_0<f_\tau-2\eta$ & 42 & \ref{sec:uppercentral}\\
+Whole central & $K>0,\ E_0\ge f_\tau+2\eta$ & 20 & \ref{sec:uppercentral}\\
+Exterior & $K<0$ & 15 & \ref{sec:detect}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the exterior case the sign of $K$ holds along the entire image.
+In each central case we use the small oscillation of $E_0$ to extend
+bounds from the chosen point. The slack of $\eta$ leaves room to convert the energy to the different launch
+coordinates.
+
+To prove the listed bounds, we must place every orbit in the
+appropriate return construction and control the gaps between the
+previously verified brackets. In the first step the orbit supplies
+the two endpoints of a traversal on the same transverse section.
+In the second step the proofs use signs or monotonicity over
+whole intervals of heights. Summing the three bounds requires
+only coverage. Pairwise disjointness of the 77 images from the
+lower bound then gives equality and hyperbolicity of every orbit.

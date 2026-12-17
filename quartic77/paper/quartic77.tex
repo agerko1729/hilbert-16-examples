@@ -6,7 +6,7 @@
 \definecolor{ink}{RGB}{21,44,66}
 \definecolor{sea}{RGB}{0,99,97}
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Rational planar quartics with at least 77 hyperbolic limit cycles}}
+\hypersetup{pdftitle={A rational planar quartic with exactly 77 limit cycles}}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}\nouppercase{\leftmark}}
@@ -19,19 +19,23 @@
 \thispagestyle{plain}
 \noindent{\sffamily\bfseries\color{sea} HILBERT'S SIXTEENTH PROBLEM\hfill RESEARCH NOTE\par}
 \vspace{8mm}
-\noindent{\bfseries\LARGE\color{ink} Rational planar quartics with\\[3pt] at least 77 hyperbolic limit cycles\par}
+\noindent{\bfseries\LARGE\color{ink} A rational planar quartic with\\[3pt] exactly 77 limit cycles\par}
 \vspace{6mm}
-\noindent\textbf{Two coefficient prescriptions.}
-We specify two rational planar vector fields. Each has total
-degree four and at least 77 distinct hyperbolic limit cycles.
-In particular $H(4)\ge77$ for the Hilbert number.
-Both fields use the formula of Section~1. The first uses
-48 Newton steps with bounded error and rounding
-(Section~\ref{sec:recipe}, Appendix~\ref{sec:input}).
-The second uses the integer exponent $m=2789$ and rational
-arithmetic alone (Section~\ref{sec:integer}, Appendix~\ref{sec:intinputs}).
-For the second field Lean proves the lower bound of 77,
-including isolation, disjointness and hyperbolicity of the orbits.
+\noindent\textbf{Main result.}
+The field with integer exponent $m=2789$ in
+Section~\ref{sec:integer} has exactly 77 nonconstant periodic
+orbit images in the entire plane. Each is a hyperbolic limit
+cycle. Both coordinate polynomials have total degree four.
+Appendix~\ref{sec:intinputs} and a rational moment recurrence
+specify all their coefficients. Lean verifies the exact count
+for this field. In particular $H(4)\ge77$.
+
+\medskip
+\noindent\textbf{A separate lower bound.}
+The first prescription in the paper uses 48 Newton steps
+and rounding (Section~\ref{sec:recipe}, Appendix~\ref{sec:input}).
+It gives another rational quartic with at least 77 hyperbolic
+limit cycles. Its total count remains open.
 
 \medskip
 \noindent\textbf{Stability and multiplicity.}
@@ -41,7 +45,7 @@ Separately, for any partition
 $20=n_1+\cdots+n_k$, a quartic realizes $k$ cycles of
 multiplicities $n_i$ together with 57 further hyperbolic cycles.
 The multiple cycles can be split by arbitrarily small perturbations
-within degree four. We give no upper bound on the counts.
+within degree four.
 
 \subsection*{Where the improvement occurs}
 The starting point is the two-conic construction of~\cite{q75}.
@@ -71,14 +75,19 @@ Total & 45 & 32 & 77\\
 
 
 \noindent
-For the two specified fields we give computer-assisted proofs.
 Sections~1--5 prove the existence and multiplicity results.
-Sections~\ref{sec:specified}--\ref{sec:finiteother} prove
-the count for the first field. Section~\ref{sec:integer}
-gives the revised bounds for the second. Section~\ref{sec:lean}
-outlines the formal lower bound. Section~\ref{sec:exclusion} bounds
-all periodic trajectories of the second field. Section~\ref{sec:verify}
-lists the verification steps and their scope.
+Sections~\ref{sec:specified}--\ref{sec:finiteother} give the first
+lower bound. Sections~\ref{sec:integer} and~\ref{sec:lean} give
+the second field and its lower bound. The global proof for that
+field occupies Sections~\ref{sec:exclusion}--\ref{sec:detect}.
+Section~\ref{sec:verify} lists the checks and their scope.
+
+\begin{center}\small\sffamily
+\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/formal/lean/Quartic77/Exact.lean}{Lean proof}\quad$\cdot$\quad
+\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/formal/lean/Quartic77/ExactStatement.lean}{ODE statement}\quad$\cdot$\quad
+\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/verification/input.json}{Rational inputs}\quad$\cdot$\quad
+\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/checks/upper.txt}{Axiom report}
+\end{center}
 
 \newpage
 \input{core77}
@@ -96,6 +105,8 @@ lists the verification steps and their scope.
 \input{whole}
 \input{regions}
 \input{global}
+\input{uppercentral}
+\input{exterior}
 \clearpage
 \section{Verification and provenance}
 \label{sec:verify}
@@ -149,12 +160,16 @@ the integer inputs in Lean and Python.
 The Lean project defines the second field. It proves its two
 degrees, its projective formula, the contact equations, the
 moment identity and the exact reference calibration.
-The theorem \texttt{Concrete.at\_least\_77} counts at least
-$42+15+20=77$ hyperbolic cycles without hypotheses.
-The proof also gives 77 pairwise disjoint images in the same
-polynomial plane. See \texttt{formal/lean/Audit.lean} for the
-checked statements and their axioms, and Section~\ref{sec:lean}
-for the scope of the proof.
+The proof of \texttt{Concrete.exactly\_77} uses the two bounds
+$77\le\#\{\text{hyperbolic cycles}\}$ and
+$\#\{\text{periodic images}\}\le42+20+15$.
+The theorem has no hypotheses. The statement
+\texttt{Concrete.exactly\_77\_solutions} gives the corresponding
+exhaustion directly in terms of solutions of the ODE.
+To check the source with the pinned Lean and Mathlib versions,
+run \texttt{lake env python replay.py --upper} in
+\texttt{formal/lean} after fetching the Mathlib cache.
+See \texttt{UpperAudit.lean} for the types and axiom checks.
 The work, including this manuscript and the code, was produced
 with OpenAI Codex and has not been externally peer reviewed.
 
@@ -172,6 +187,7 @@ I.~Be\v{s}evi\'c (contributor),
 A.~Gerko (contributor),
 \href{https://hexagonmath.org/2612.00823v1}{\emph{Twenty-eight limit cycles of an explicit planar cubic vector field}}, Hexagon 2612.00823v1.
 \end{thebibliography}
+\markboth{Verification and provenance}{}
 \endgroup
 \input{decimal}
 \input{integers}

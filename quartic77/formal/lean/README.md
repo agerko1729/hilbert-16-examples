@@ -1,33 +1,22 @@
-# Lean verification for the integer-exponent quartic
+# Lean proof of exactly 77 limit cycles
 
-[ODE statement](Quartic77/Statement.lean) · [Proof of the count](Quartic77/Conclusion.lean) · [Field](Quartic77/Concrete.lean) · [Theorem types and axioms](../../checks/lean.txt) · [Kernel replay](../../checks/replay.md)
+[Exact theorem](Quartic77/Exact.lean) · [ODE statement](Quartic77/ExactStatement.lean) · [The field](Quartic77/Concrete.lean) · [Audit](UpperAudit.lean) · [Theorem types and axioms](../../checks/upper.txt)
 
-**Lean proves a lower bound of 77.** The integer-exponent quartic of Section 11 has at least 77 distinct hyperbolic limit cycles. The main theorem has no hypotheses.
+Import `Quartic77.Exact` for the **unconditional** count for the single field with exponent 2789.
 
 ```lean
-theorem Quartic77.Concrete.at_least_77 :
-    (77 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+import Quartic77.Exact
+
+open Quartic77 Quartic75.Dynamics
+
+example : (cycles Concrete.system).encard = 77 := Concrete.exactly_77
+example : {Γ : Set Plane | PeriodicOrbit Concrete.system Γ}.encard = 77 :=
+  Concrete.periodic_exactly_77
+example : ExactlyCycles (polyX Concrete.raw) (polyZ Concrete.raw) 77 :=
+  Concrete.exactly_77_solutions
 ```
 
-- `Quartic77.Concrete.disjoint_cycles_77` gives 77 pairwise disjoint images in the polynomial plane.
-- `Quartic77.Concrete.limit_cycles_77` gives the same lower bound for the set of all limit cycles, including any nonhyperbolic ones.
-- `Quartic77.quartic_example_77` gives two rational polynomials of degree four and 77 nonconstant periodic solutions with disjoint, isolated images. [Statement.lean](Quartic77/Statement.lean) formulates this conclusion using Mathlib alone.
-
-[Assembly.lean](Quartic77/Assembly.lean) separates the regions for the same field. The numerical hypotheses of earlier lemmas are discharged inside Lean.
-
-| Proof | Region | Cycles |
-| --- | --- | ---: |
-| [FortyTwo](Quartic77/Macro/FortyTwo.lean) | Divided central | 2 × (10 + 4 + 7) |
-| [Fifteen](Quartic77/Exterior/Fifteen.lean) | Between the conics | 2 × 3 + 8 + 1 |
-| [FOTwenty](Quartic77/Full/FOTwenty.lean) | Whole central | 20 |
-
-**We do not have an exact count for this field.** The injection of 77 labels into orbit images has no surjectivity claim. There is no upper bound on `(cycles system).encard` in this proof.
-
-## Constraints on every orbit
-
-The [separate audit](UpperAudit.lean) checks global orbit estimates for the same concrete field. The proof starts with an arbitrary nonconstant periodic orbit. A polynomial barrier excludes the chart boundary. The lifted orbit admits a simple regular parametrization, with variation at most 48 over one traversal and a continuous majorant of integral at most $96r$ for the part in a square of side $2r$. The crossing argument uses a locally constant smoothed index and a small transverse offset. The vanishing period and exact reference calibration exclude an entire band near the two conics. [`Upper.Height`](Quartic77/Upper/Height.lean) bounds the log energy between −29.75 and 0 with oscillation at most $10^{50000}\epsilon$. [`Full77.Touch.avoid`](Quartic77/Upper/TouchExclusion.lean) excludes $|E_0-f_\tau|\le 3\cdot 10^{-4000}$ pointwise on every orbit inside the ellipse. It uses a local test for closed curves, the sign of the angular derivative at contact, and a comparison with a regular oval of positive mean. These facts do not yet imply a global upper bound on the number of cycles.
-
-Run `lake env python replay.py --upper --jobs 2` to recompile this proof independently and check its axioms. The [transcript](../../checks/upper.txt) records the hypotheses and conclusions.
+The last statement uses only the [ODE definitions](Quartic77/Statement.lean) and Mathlib. It specifies two degree-four polynomials, 77 nonconstant periodic solutions with disjoint isolated images, and a unique label for the image of **every** nonconstant periodic solution. Additionally, `Concrete.periodic_eq_hyperbolic` identifies the full set of these images with the set of hyperbolic limit cycles.
 
 ## Reproduce
 
@@ -35,19 +24,37 @@ Use the pinned Lean and Mathlib 4.30.0 toolchain and keep the sibling `quartic75
 
 ```sh
 lake exe cache get
-lake build +Quartic77
-lake env python replay.py --audit-only --out transcript.txt
+lake env python replay.py --upper --jobs 2 --out transcript.txt
 ```
 
-For a clean local rebuild with limited parallelism, after fetching the Mathlib cache run
+This needs Python 3.10 or later. It rebuilds every local dependency, including the imports from `quartic75`, in a temporary directory. Allow many hours and several GB of free disk space and memory. Reduce `--jobs` to 1 if memory is limited. The integer calculations use `decide +kernel`. The audit checks the final types and permits only `propext`, `Classical.choice` and `Quot.sound`. No result from a numerical library or coefficient generator is assumed.
+
+For a persistent build using Lake, run
 
 ```sh
-lake env python replay.py --jobs 2 --out transcript.txt
+lake build +Quartic77.Exact
+lake env python replay.py --upper --audit-only --out transcript.txt
 ```
 
-This needs Python 3.10 or later. It rebuilds every local dependency, including the imports from `quartic75`, in a temporary directory and allows only `propext`, `Classical.choice` and `Quot.sound` in the theorem audit. Allow several hours. The large arithmetic checks use `decide +kernel`. Lean checks the supplied integer data directly. No Python or Arb result is assumed.
+The second command checks the theorem types and axioms using already compiled dependencies. To list the complete source graph use `python replay.py --upper --list`. Omitting `--upper` selects the [earlier lower-bound audit](Audit.lean). See the [verification record](../../checks/exact.md) for the checks performed here.
+
+## Proof structure
+
+The [lower bound](Quartic77/Conclusion.lean) provides 77 pairwise disjoint hyperbolic images. The [upper bound](Quartic77/Upper/Cover.lean) begins with an arbitrary nonconstant periodic solution. In the auxiliary plane its variation is at most 48 per traversal and at most $96r$ in any square of side $2r$. The comparison with the calibrated reference integral excludes both conics. The raw height with the logarithmic wall term has oscillation at most $10^{50000}\epsilon$. A separate argument excludes the entire central transition at contact. The three remaining cases have the following bounds.
+
+| Region | Lower bound | Upper bound | Argument |
+| --- | ---: | ---: | --- |
+| Divided central | [42](Quartic77/Macro/FortyTwo.lean) | [42](Quartic77/Upper/Chord/Conclusion.lean) | [21 fixed points on each side](Quartic77/Upper/Chord/README.md) |
+| Whole central | [20](Quartic77/Full/FOTwenty.lean) | [20](Quartic77/Upper/Full/Complete.lean) | [Comparison on the short and remaining ovals](Quartic77/Upper/Full/Guide.md) |
+| Exterior | [15](Quartic77/Exterior/Fifteen.lean) | [15](Quartic77/Upper/Exterior/LowerLaunch.lean) | [Arbitrary-orbit reduction](Quartic77/Upper/Detect/Capture.lean) and [counts on four return sections](../../verification/exterior/PROOF.md) |
+
+The three bounds are combined by the cardinality inequality for unions. [Exhaustion.lean](Quartic77/Upper/Exhaustion.lean) uses the known injection of 77 labels into the periodic images. Equality of finite cardinalities gives surjectivity. [Exact.lean](Quartic77/Exact.lean) supplies the verified arithmetic hypotheses of the coverage theorem and concludes the exact count. `Concrete.region_counts` gives the exact sizes of the three disjoint families from the lower bound. `Concrete.exterior_exactly_15` also counts all periodic images meeting the exterior, independently of the central upper bounds.
 
 ## Integer data
+
+For the upper bound see the optional proposals for the [central chords](../../verification/central/upper/README.md), [whole ovals](../../verification/generate_full_upper.py) and [exterior periods](../../verification/exterior/README.md). The Lean checks use integer polynomial residuals to bound the errors uniformly between probes.
+
+### Lower bound
 
 See the [divided central proof guide](Quartic77/Macro/README.md). The optional scripts for [chords](../../verification/chord.py), [intermediate central heights](../../verification/central/), [three peak cycles](../../verification/early/) and [six more peak cycles](../../verification/late/) regenerate the proposals and compare them with the tables in the source. Run `python -I -B verification/chord.py --check` from the quartic77 directory. The other three directories give their own commands.
 
@@ -64,7 +71,7 @@ python -I -B verification/generate_full.py --check
 
 The first command checks the tables by ordinary integer polynomial multiplication and compares the resulting period polynomials. The second regenerates the proposed data and compares every coefficient with the Lean literals. Use `--out candidate.json.gz` in place of `--check` to save a copy to a new file.
 
-## Scope
+## Other checked results
 
 All names below start with `Quartic77.`.
 

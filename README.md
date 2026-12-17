@@ -1,12 +1,12 @@
 # Examples for Hilbert's sixteenth problem
 
-## Two rational quartics with at least 77 hyperbolic limit cycles
+## A rational planar quartic with exactly 77 limit cycles
 
-[Read the paper](quartic77/quartic77.pdf) · [Browse the 77 brackets](quartic77/verification/integer77.csv) · [Reproduce the checks](quartic77/README.md) · [Inspect the Lean statements](quartic77/checks/lean.txt)
+[Paper](quartic77/quartic77.pdf) · [Exact theorem](quartic77/formal/lean/Quartic77/Exact.lean) · [Axiom report](quartic77/checks/upper.txt) · [Cycle brackets](quartic77/verification/integer77.csv) · [Reproduce the proof](quartic77/README.md)
 
-**[Lean proves that one explicit rational quartic has at least 77 hyperbolic limit cycles](quartic77/formal/lean/Quartic77/Conclusion.lean).** Both components have degree four. The 77 orbit images are pairwise disjoint and isolated. [The statement in terms of the ODE](quartic77/formal/lean/Quartic77/Statement.lean) uses only Mathlib definitions.
+**For the field with $m=2789$, Lean proves that every nonconstant periodic orbit is one of 77 distinct hyperbolic limit cycles.** Both component polynomials have degree four. The [ODE statement](quartic77/formal/lean/Quartic77/ExactStatement.lean) counts images in the entire plane. The result gives $H(4)\ge77$.
 
-The paper gives two prescriptions and a computer-assisted proof for each. Its 77 exhibited cycles include 39 attracting and 38 repelling ones. Lean covers the second field, with integer exponent 2789. **The total count is unknown.** Neither proof rules out a 78th cycle. This work was produced with OpenAI Codex and has not been externally peer reviewed.
+The paper also specifies a separate coefficient prescription by Newton iteration. For that field the result is **at least** 77. For each field the 77 listed cycles include 39 attracting and 38 repelling ones. The stability counts are outside the Lean theorem. The work was produced with OpenAI Codex and has not been externally peer reviewed.
 
 ## A planar quartic vector field with exactly 75 limit cycles
 
