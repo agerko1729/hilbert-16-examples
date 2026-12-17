@@ -1,6 +1,94 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Axiom report for 770 local modules and 57 imports from quartic75.
+Axiom report for 1338 local modules and 57 imports from quartic75.
 
+Quartic77.Concrete.exactly_77 : (Quartic75.Dynamics.cycles Quartic77.Concrete.system).encard = 77
+'Quartic77.Concrete.exactly_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.exactly_77_solutions :
+  Quartic77.ExactlyCycles (Quartic77.polyX Quartic77.Concrete.raw) (Quartic77.polyZ Quartic77.Concrete.raw) 77
+'Quartic77.Concrete.exactly_77_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.periodic_eq_hyperbolic :
+  Quartic77.Concrete.periodicImages = Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system
+'Quartic77.Concrete.periodic_eq_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.hyperbolic_exactly_77 : (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard = 77
+'Quartic77.Concrete.hyperbolic_exactly_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.periodic_exactly_77 : Quartic77.Concrete.periodicImages.encard = 77
+'Quartic77.Concrete.periodic_exactly_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.degrees :
+  MvPolynomial.totalDegree (Quartic77.polyX Quartic77.Concrete.raw) = 4 ∧
+    MvPolynomial.totalDegree (Quartic77.polyZ Quartic77.Concrete.raw) = 4
+'Quartic77.Concrete.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.at_most_77 : Quartic77.Concrete.periodicImages.encard ≤ 77
+'Quartic77.Concrete.at_most_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.at_least_77 : 77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.periodic_decomposition :
+  Quartic77.Concrete.periodicImages = Center77.Upper.divided ∪ Full77.Upper.found ∪ Quartic77.Upper.Exterior.regular
+'Quartic77.Concrete.periodic_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.region_counts :
+  Quartic77.Concrete.clipped.encard = 42 ∧ Full77.central.encard = 20 ∧ Quartic77.Concrete.exterior.encard = 15
+'Quartic77.Concrete.region_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Quartic77.PeriodicSolution : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → (ℝ → ℝ × ℝ) → Prop :=
+fun p q z =>
+  (∀ (t : ℝ), HasDerivAt z (Quartic77.evaluatePair p q (z t)) t) ∧
+    (∃ s t, z s ≠ z t) ∧ ∃ T, 0 < T ∧ ∀ (t : ℝ), z (t + T) = z t
+def Quartic77.ExactlyCycles : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → ℕ → Prop :=
+fun p q n =>
+  p.totalDegree = 4 ∧
+    q.totalDegree = 4 ∧
+      ∃ z,
+        (∀ (i : Fin n), Quartic77.PeriodicSolution p q (z i)) ∧
+          (∀ (i j : Fin n), i ≠ j → Disjoint (Set.range (z i)) (Set.range (z j))) ∧
+            (∀ (i : Fin n),
+                ∃ U,
+                  IsOpen U ∧
+                    Set.range (z i) ⊆ U ∧
+                      ∀ (u : ℝ → ℝ × ℝ),
+                        Quartic77.PeriodicSolution p q u → (Set.range u ∩ U).Nonempty → Set.range u = Set.range (z i)) ∧
+              ∀ (u : ℝ → ℝ × ℝ), Quartic77.PeriodicSolution p q u → ∃! i, Set.range u = Set.range (z i)
+Quartic77.Concrete.exterior_exactly_15 : Quartic77.Concrete.exteriorImages.encard = 15
+'Quartic77.Concrete.exterior_exactly_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.exterior_eq_hyperbolic : Quartic77.Concrete.exteriorImages = Quartic77.Concrete.exterior
+'Quartic77.Concrete.exterior_eq_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.cover (exterior : Lower77.Box.Lower.atlas.Sound)
+  (whole :
+    ∀ {Γ : Set Quartic75.Dynamics.Plane} {l : Quartic77.Upper.ChartLoop Γ} {u : ℝ},
+      Whole77.High l u → Γ ∈ Full77.Upper.found) :
+  Quartic77.Concrete.periodicImages ⊆ Center77.Upper.divided ∪ Full77.Upper.found ∪ Quartic77.Upper.Exterior.regular
+'Quartic77.Upper.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Center77.Upper.divided_count : Center77.Upper.divided.encard ≤ 42
+'Center77.Upper.divided_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.Upper.found_exact : Full77.Upper.found.encard = 20
+'Full77.Upper.found_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Whole77.High.complete {Γ : Set Quartic75.Dynamics.Plane} {l : Quartic77.Upper.ChartLoop Γ} {j : ℝ}
+  (H : Whole77.High l j) : Γ ∈ Full77.Upper.found
+'Whole77.High.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lower77.Box.Lower.checked : Lower77.Box.Lower.atlas.Sound
+'Lower77.Box.Lower.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lower77.Box.Lower.regular : Quartic77.Upper.Exterior.regular.encard ≤ 15
+'Lower77.Box.Lower.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Detect.exterior {Γ : Set Quartic75.Dynamics.Plane} (hA : Lower77.Box.Lower.atlas.Sound)
+  (l : Quartic77.Upper.ChartLoop Γ) (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ)
+  (hk : ∀ (t : ℝ), Quartic77.Upper.Detect.K (l.x t) (l.y t) < 0) : Γ ∈ Quartic77.Upper.Exterior.regular
+'Quartic77.Upper.Detect.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Detect.Trace.scalar {Γ : Set Quartic75.Dynamics.Plane} {l : Quartic77.Upper.ChartLoop Γ} {F : ℝ}
+  {i k : Bool} (p : Quartic77.Upper.Detect.Trace l F i k) {a b : ℝ} (ht : Peak77.Nominal.Turns F a b) :
+  |p.mainTerm a b + p.term false + p.term true| ≤ 1 / Center77.G
+'Quartic77.Upper.Detect.Trace.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Detect.Trace.middle {Γ : Set Quartic75.Dynamics.Plane} {l : Quartic77.Upper.ChartLoop Γ} {F : ℝ}
+  {i k : Bool} (p : Quartic77.Upper.Detect.Trace l F i k) (lo : -5541 / 1000 ≤ F) (hi : Real.exp F ≤ 4818 / 100000) :
+  False
+'Quartic77.Upper.Detect.Trace.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Detect.Trace.high_capture {Γ : Set Quartic75.Dynamics.Plane} {l : Quartic77.Upper.ChartLoop Γ} {F : ℝ}
+  {i k : Bool} (p : Quartic77.Upper.Detect.Trace l F i k) (hA : Lower77.Box.Lower.atlas.Sound)
+  (hi : 4818 / 100000 < Real.exp F) : Γ ∈ Peak77.traces i
+'Quartic77.Upper.Detect.Trace.high_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lower77.Low.margins {F a b l i j r : ℝ} (turn : Peak77.Nominal.Turns F a b) (left : Peak77.Nominal.Contacts F l i)
+  (right : Peak77.Nominal.Positive F j r) (hl : -5541 / 1000 ≤ F) (hr : Real.exp F ≤ 4818 / 100000) :
+  Lower77.Low.Margins (Peak77.Nominal.upper F a b) (Peak77.Nominal.minor F l i) (Peak77.Nominal.minor F j r)
+'Lower77.Low.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Annular77.Access.regular {Γ : Set Quartic75.Dynamics.Plane} {F : ℝ} {l : Quartic77.Upper.ChartLoop Γ}
+  (ht : Quartic77.Upper.Detect.Track l F) (he : F ≤ -5541 / 1000) : Γ ∈ Quartic77.Upper.Exterior.regular
+'Annular77.Access.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 Quartic77.Upper.confined {P : Quartic75.Dynamics.Plane} {Γ : Set Quartic75.Dynamics.Plane}
   (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (hp : P ∈ Γ) :
   P.2 ≠ 0 ∧ Quartic77.Upper.rad (Quartic77.Upper.xy P) < 3
@@ -103,7 +191,3 @@ Full77.Touch.avoid {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.Char
   (hk : ∀ (i : ℝ), 0 < Quartic77.Fixed.Chart.K (l.x i) (l.y i)) (u : ℝ) :
   3 * Quartic77.Upper.Tau.η < |Quartic77.Upper.Clear.energy (l.x u) (l.y u) - Quartic77.Fixed.Chart.T|
 'Full77.Touch.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quartic77.Concrete.exterior_exactly_15 : Quartic77.Concrete.exteriorImages.encard = 15
-'Quartic77.Concrete.exterior_exactly_15' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quartic77.Concrete.exterior_eq_hyperbolic : Quartic77.Concrete.exteriorImages = Quartic77.Concrete.exterior
-'Quartic77.Concrete.exterior_eq_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]

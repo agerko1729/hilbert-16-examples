@@ -79,8 +79,8 @@ def main():
     action.add_argument("--audit-only",action="store_true",
         help="check theorem types and axioms using existing Lean objects")
     ap.add_argument("--out",type=Path,help="write a transcript to this file")
-    ap.add_argument("--upper", action="store_true",
-        help="select the orbit exclusion results in UpperAudit.lean")
+    ap.add_argument("--upper", "--exact", action="store_true",
+        help="select the exact count and global coverage results in UpperAudit.lean")
     args=ap.parse_args()
     target="UpperAudit" if args.upper else "Audit"
     graph=closure(target)
