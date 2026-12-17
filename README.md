@@ -1,12 +1,16 @@
 # Examples for Hilbert's sixteenth problem
 
-## A rational planar quartic with exactly 77 limit cycles
+## A planar quartic vector field with rational coefficients and exactly 77 limit cycles
 
-[Paper](quartic77/quartic77.pdf) · [Exact theorem](quartic77/formal/lean/Quartic77/Exact.lean) · [Axiom report](quartic77/checks/upper.txt) · [Cycle brackets](quartic77/verification/integer77.csv) · [Reproduce the proof](quartic77/README.md)
+[Paper](quartic77/quartic77.pdf) · [arXiv source](quartic77/quartic77-arxiv.zip) · [Lean theorem](quartic77/formal/lean/Quartic77/Exact.lean) · [Axiom report](quartic77/checks/upper.txt) · [Cycle catalog](quartic77/verification/integer77.csv) · [Reproduce the proof](quartic77/README.md)
 
 **For the field with $m=2789$, Lean proves that every nonconstant periodic orbit is one of 77 distinct hyperbolic limit cycles.** Both component polynomials have degree four. The [ODE statement](quartic77/formal/lean/Quartic77/ExactStatement.lean) counts images in the entire plane. The result gives $H(4)\ge77$.
 
-The paper also specifies a separate coefficient prescription by Newton iteration. For that field the result is **at least** 77. For each field the 77 listed cycles include 39 attracting and 38 repelling ones. The stability counts are outside the Lean theorem. The work was produced with OpenAI Codex and has not been externally peer reviewed.
+![Four disjoint nests of 41, 21, 11 and 4 cycles. Solid rings attract and dashed rings repel.](quartic77/paper/configuration.png)
+
+In each nest, cycle 01 surrounds all the others and the numbers increase inwards. [Proposition 2](quartic77/paper/nesting.tex) proves these inclusions and gives the stability of every cycle. The diagram shows the order schematically.
+
+The separate Newton field has **at least** 77 cycles. The nesting and individual stability statements are outside the Lean theorem. The text is primarily AI-generated. The [three internal readability audits](quartic77/checks/readability.md) document the revisions and the limits of the checks. The work has not been externally peer reviewed.
 
 ## A planar quartic vector field with exactly 75 limit cycles
 

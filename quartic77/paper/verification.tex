@@ -1,0 +1,73 @@
+\section{Verification and provenance}\label{sec:verify}
+
+\paragraph{Scope.}
+For the field with $m=2789$, Lean verifies Theorem~\ref{thm:main}
+from the rational definition of the two polynomials. The two
+interval verifiers support the analytic lower bounds and the
+individual stability tests. The Newton field, the multiplicity
+construction, and the nesting and stability sequences in
+Proposition~\ref{prop:nesting} are outside the Lean theorem.
+
+\paragraph{Source and data.}
+See
+\archive, tag \texttt{quartic77-v1}.
+The source package of the paper includes the two sets of inputs
+and the two catalogs as ancillary files. The complete proof and
+programs are in the repository. Keep the sibling directory
+\texttt{quartic75}, since the Lean project imports general results
+from it. The field formula, the two orders of the return, the
+exclusion strategy and parts of the integration code come
+from~\cite{q75}. The coefficient equations, their solution and
+the bounds used for the new parameters are given here.
+
+\paragraph{Rechecking the exact theorem.}
+With Lean~4.30.0 and Python~3.10 or later, run the following
+in \path{quartic77/formal/lean}.
+\begin{verbatim}
+lake exe cache get
+lake env python replay.py --upper --jobs 2 --out transcript.txt
+\end{verbatim}
+The manifest pins Mathlib. This command rebuilds all the local
+Lean dependencies of \texttt{UpperAudit.lean} in a temporary
+directory. It can take many hours. The option \texttt{--audit-only}
+instead reads existing proof objects and checks the final types
+and their axiom dependencies. See the
+\codefile{checks/exact.md}{verification record} and the
+\codefile{checks/upper.txt}{axiom report}.
+The three permitted axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The theorem has
+no hypothesis about the validity of a numerical calculation.
+
+\paragraph{Rechecking the interval bounds.}
+From \path{quartic77/verification} run these commands with Python
+assertions enabled.
+\begin{verbatim}
+python -m pip install python-flint==0.9.0
+python -I -B export_input.py
+python -I -B appendix.py
+python -I -B concrete.py
+python -I -B nesting.py
+python -I -B verify77.py
+\end{verbatim}
+The first two scripts check the input integers against the Lean
+and TeX sources. For the field with $m=2789$, \texttt{concrete.py}
+checks the inequalities in Section~\ref{sec:integer} and the
+catalog \texttt{integer77.csv}. The energy ordering is checked
+by \texttt{nesting.py}. For the Newton field and the family
+of Section~\ref{sec:splitting}, \texttt{verify77.py} checks the
+coefficient equations, signs, slopes and separation bounds.
+It also checks the Newton catalog \texttt{cycles77.csv}.
+
+The Newton steps and rounding have analytic error bounds.
+The programs neither execute those steps to millions of digits
+nor integrate individual trajectories. Neither set of polynomial
+coefficients has been expanded into large integers. The optional
+\texttt{raw77.py} compares two computations of the ordinary
+return, and \texttt{field77.py} can expand a field from
+already evaluated raw parameters.
+
+\paragraph{Use of AI.}
+OpenAI Codex was used to develop the construction and proofs,
+write the verification programs and Lean code, draft the manuscript
+and carry out internal reviews. The text is primarily AI-generated.
+The work has not undergone external peer review.

@@ -13,7 +13,7 @@ labels.update({f"y{i}": r"\hat y_%d"%i for i in range(1,7)})
 
 def source():
     pages = [r"""\clearpage
-\section{Integers for the second quartic}\label{sec:intinputs}
+\section{Numerators for the field with exponent 2789}\label{sec:intinputs}
 Join the six lines in each entry and divide by $10^{410}$.
 The subscript $\mathrm{in}$ identifies each of the three values
 replaced by the formulas in Section~\ref{sec:integer}."""]
@@ -29,7 +29,7 @@ replaced by the formulas in Section~\ref{sec:integer}."""]
             for i in range(6):
                 key = "$"+labels[k]+"$" if i==0 else ""
                 pages.append(key+r" & \texttt{"+s[70*i:70*i+70]+r"}\\"+("[10pt]" if i==5 else ""))
-        pages.append(r"\end{tabular}}")
+        pages.append(r"\end{tabular}}\par")
     return "\n".join(pages)+"\n"
 
 def pdf():

@@ -1,29 +1,46 @@
 \clearpage
-\section{What the cycle count means in Lean}\label{sec:lean}
-The subject of the Lean theorem is the specific field of
-Section~\ref{sec:integer}. The definitions
-\texttt{polyX raw} and \texttt{polyZ raw} give bivariate polynomials
-over $\mathbb Q$. Their evaluation at a real pair $(X,Z)$ defines
-\texttt{Concrete.system}. Both polynomials have total degree four.
-The proofs of the contact equations and reference calibration use
-the same integers and rational operations as the coefficient
-prescription. In particular the two calibrations of $t_0$ by
-a formula and by restriction to an interval coincide.
+\section{The Lean statement and proof of the lower bound}\label{sec:lean}
+Lean gives a separate proof for the integer-exponent field.
+It constructs first returns and checks the arithmetic needed
+to exhibit 77 cycles, without assuming the Python results.
+Its sections and some of its brackets differ from those of
+Section~\ref{sec:integer}. It does not assign the CSV labels
+or prove the stability split.
+
+In \codefile{formal/lean/Quartic77/Concrete.lean}{\texttt{Concrete.lean}},
+\texttt{raw} gives the parameters
+of Section~\ref{sec:integer} after conversion to the original
+controls. The definition restricts $t_0$ to the interval
+$t_{0,\rm in}\pm10^{-390}$. The lemma
+\codefile{formal/lean/Quartic77/Reference.lean}{\texttt{t0\_eq\_calibrated}}
+proves that this restriction leaves the formula unchanged.
+The rational polynomials \texttt{polyX raw} and \texttt{polyZ raw}
+both have total degree four. Their evaluation at real $(X,Z)$
+defines \texttt{Concrete.system} on the entire plane.
+
+Three theorems in \codefile{formal/lean/Quartic77/Exact.lean}{\texttt{Exact.lean}}
+also use the upper bound of Sections~\ref{sec:exclusion}--\ref{sec:detect}.
+In the namespace \texttt{Quartic77.Concrete},
+\texttt{exactly\_77} counts limit cycles. The
+\codefile{formal/lean/Quartic77/ExactStatement.lean}{ODE statement}
+\texttt{exactly\_77\_solutions} exhibits 77 nonconstant periodic
+solutions with disjoint isolated images. Every nonconstant
+periodic solution has the image of exactly one of them.
+\texttt{periodic\_eq\_hyperbolic} gives hyperbolicity.
 
 \subsection{Orbit images and separation}
-The definitions of periodic orbit, cycle and hyperbolic return are
-from the \texttt{Dynamics} modules of~\cite{q75}. A periodic orbit
-is the image of a nonconstant differentiable solution
-$z\colon\mathbb R\to\mathbb R^2$ with a positive period. A cycle
-has an open neighborhood meeting no other periodic orbit image.
-A hyperbolic return has a regular transverse section and a local
-first-hit map with a fixed point and strict derivative $d>0$,
-$d\ne1$, there. Reparametrizations of a single orbit count once.
+A periodic orbit is the image of a nonconstant solution
+$z\colon\mathbb R\to\mathbb R^2$ with a positive period.
+Changing the time origin or taking a longer period leaves the
+image unchanged. A limit cycle has an open neighborhood meeting
+no other periodic image. The \texttt{Dynamics} modules of~\cite{q75}
+deduce this isolation from a hyperbolic return. They require
+a regular transverse section and a forward first-return map
+strictly differentiable at the fixed point, with derivative
+$d>0$, $d\ne1$. For a backward return one inverts the local map.
 
-The supersets used to distinguish the three groups have the
-following properties throughout each image. The inequalities
-refer to the energy and ellipse functions pulled back from
-the auxiliary chart.
+The following inequalities hold at every point of each exhibited
+image, using the auxiliary chart of Section~\ref{sec:field}.
 \begin{center}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -35,36 +52,32 @@ Exterior        & negative & unrestricted & 15\\
 \bottomrule
 \end{tabular}
 \end{center}
-Each image is nonempty. Two images satisfying different rows
-cannot be equal. Within a region we use the sides of the cut,
-further energy bounds and disjoint intervals on a common first
-return section. Uniqueness of solutions implies that distinct
-images are disjoint. All these comparisons concern one field.
-No count for another field enters the sum.
+These inequalities separate the rows. Within a row we separate
+images by side, by energy or by showing that each meets a
+common section just once, in its own bracket. By ODE uniqueness,
+distinct periodic images are disjoint.
 
 \subsection{From a scalar estimate to an orbit}
-For a divided central oval the formal return uses a deficit
-coordinate $h$ on either side of the cut. In this paragraph
-$h$ denotes the deficit.
-Write $P_j(h)$ for the return on side $j$ in the chosen traversal
-and $D_j=(P_j-\mathrm{id})/\sigma$. With these section and
-orientation conventions the same nominal test $B(h)$ works on
-both sides. For $2\cdot10^{-37}<h<32$ and $N=10^{50000}$ Lean proves
+\label{sec:central-lean}
+For divided central returns, Lean uses $h$ for the deficit
+$f_\tau+\epsilon\log\epsilon-E$. The nominal level is
+$F=f_\tau-h$, so the signed height $Q^mK$ of
+Section~\ref{sec:field} on that level is $e^{mF}$.
+Let $P_j(h)$ be the return on side $j$, and
+$D_j=(P_j-\mathrm{id})/\sigma$. In the auxiliary plane Lean
+traverses the upper contour clockwise and the lower one
+counterclockwise. Since the counterclockwise integrals are
+opposites and the deficit decreases as $E$ increases, both
+displacements have the same limiting test
+$B(h)=\mathcal C_+(e^{mF})$.
+
+For $2\cdot10^{-37}<h<32$ and $N=10^{50000}$,
+\codefile{formal/lean/Quartic77/Flow/Central.lean}{\texttt{Central.lean}} proves
 \[
   |D_j-B|\le1/N,\qquad |D_j'-B'|\le1/N .
 \]
-At the endpoints of a bracket the signs of $B$ are opposite
-and both moduli exceed $1/N$. At interior points with
-$|B|\le1/N$ we require $|B'|>1/N$. These tests give a crossing
-of the true displacement with multiplier different from one.
-The first-return construction converts this crossing
-into a hyperbolic cycle in the polynomial plane. The exterior
-tests use the same sign principle.
-
-\paragraph{Scope.}
-Sections~\ref{sec:exclusion}--\ref{sec:detect} supply the global
-upper bound. In \texttt{ExactStatement.lean} the ODE formulation
-requires that every nonconstant periodic solution have the image
-of exactly one of the 77 solutions. The formal proof uses its
-own sections and some different brackets. It does not identify
-the individual CSV rows or prove the stability split.
+Opposite endpoint signs of $B$ with both moduli greater than
+$1/N$ force a zero of $D_j$. There $|B|\le1/N$. The bracket
+test requires $|B'|>1/N$ wherever this occurs, so
+$P_j'=1+\sigma D_j'\ne1$. With positivity of $P_j'$ and the
+first-return property, this gives a hyperbolic cycle.

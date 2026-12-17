@@ -2,45 +2,46 @@
 \section{Exhausting the periodic orbits between the conics}
 \label{sec:detect}
 
-It remains to bound the number of periodic images with $Q>0$ and
-$K<0$. We adapt the three exterior integrals of~\cite{q75}.
-The issue is to determine which integrals to include for an
-\emph{arbitrary} orbit. We do this by following its crossings of
-$U=0$ and its passages along the two exterior intervals of the cut.
-Throughout this section a subscript $0$ means evaluation at $(x,-d)$
-when applied to a function of $(x,y)$, except for the energy $E_0$
-of Section~\ref{sec:exclusion}.
+For $Q>0$ and $K<0$ the reference levels change topology at
+the saddles (Section~\ref{sec:other37}). We cannot assume that
+an arbitrary orbit follows one of the contours used for the lower
+bound. Instead we detect crossings of $U=0$ and passages near
+each of the two exterior cut intervals. These determine which
+of three integrals from~\cite{q75} must nearly sum to zero.
+We derive the comparison and outline the Lean estimates that
+leave six annular and nine peak returns.
 
 \subsection{A reference height for one orbit}
-Take
+For a point at time zero of the given orbit take
 \[
        F=E_0(x(0),y(0))-10^{-50\,000\,001},\qquad
        D=10^{-50\,000\,000},\quad v=10^{-40\,000\,000}.
 \]
-By the oscillation estimate and the upper bound on $|L|$,
+The downward shift exceeds the sum of the oscillation in~\eqref{eq:osc77}
+and the largest possible positive correction $\epsilon\log|L|$. Thus
 \[
  -30<F\le0,\qquad |E_0-F|\le D,\qquad F<f .
 \]
 Where $|L|\ge\epsilon^2$ we also have $f-F\le2D$.
-Choosing the height slightly below the raw height is important when
-the orbit passes near a saddle.
+We will use the strict inequality $F<f$ to handle saddle passages.
 
-For $z>0$ let
+On the reference level $f=F$ with $Q=z$, the values of $-K,U^2,W^2$
+are given by
 \begin{align*}
  k(z)&=\exp(m(F-\log z)),\\
  S_U(z)&=\frac{q(1-z)-1-k(z)}{q-p},&
  S_W(z)&=\frac{1-p+pz+k(z)}{q-p}.
 \end{align*}
-Denote the nonnegative square roots of the positive parts of
-$S_U,S_W$ by $u_F,w_F$. In particular
+For all $z>0$ set $u_F=\sqrt{\max(S_U,0)}$, $w_F=\sqrt{\max(S_W,0)}$.
+On the actual orbit
 \[
     S_U(Q)=U^2+\frac{-K-k(Q)}{q-p},\qquad
     S_W(Q)=W^2-\frac{-K-k(Q)}{q-p}.
 \]
-The fraction is strictly positive. Where $|L|\ge v$, each radical
-differs from the corresponding absolute coordinate by at most
-$10^{-24\,000\,000}$. This uses clearance and the square-root
-inequality, without dividing by either radical.
+Here $-K-k(Q)=(-K)(1-e^{m(F-f)})>0$. Where $|L|\ge v$, the
+inequality $|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$ for $a,b\ge0$ bounds
+the error in either absolute coordinate by $10^{-24\,000\,000}$,
+even at a vanishing radical (\upperfile{Detect/Route.lean}).
 
 \paragraph{Stationary points.}
 Put $z_q=m(1-1/q)/(m+1)$, $r_q=\sqrt{1-z_q}$ and define
@@ -54,45 +55,52 @@ The rectangle test of Section~\ref{sec:touch} also works with
 increasing vertical velocity coefficient. Integer enclosures verify
 it on six squares of half-width $10^{-21}$ about approximations to
 the two peaks, the two saddles $(\pm r_p,0)$ and the two stationary
-points of the cut. In particular the peak-height inequality is strict.
-There are thus two radial endpoints $a<z_q<b$ with $S_U(a)=S_U(b)=0$.
+points of the cut. As $S_U$ is strictly concave, negative at both
+extremes and positive at $z_q$, it has two zeros $a<z_q<b$
+(\upperfile{Detect/PeakGap.lean}).
 
 \clearpage
 \subsection{Three possible contributions}
 \label{sec:three}
-Write $i=\operatorname{sgn}L$. At $U=0$, $iW>0$ and
-$(ir_q-W)\dot U>0$. Indeed the transverse coefficient has the sign
-given by the unperturbed equation. A failure of the sign test would
-put $F$ within $10^{-80}$ of the peak. The same estimate shows that
-an orbit missing $U=0$ has $|U|\ge10^{-120}$, by taking an extremum
-of $U$. By straight-section uniqueness, on each side of $W=ir_q$
-there is at most one crossing. If the orbit crosses the axis at all
-there is one crossing on each side. At the outer and inner crossings
-$Q$ differs from $a$ and $b$, respectively, by at most $10^{-20\,000\,000}$.
+\paragraph{Axis crossings.}
+Here $i=\operatorname{sgn}L$ denotes the side of the cut.
+At $U=0$, $iW>0$ and $(ir_q-W)\dot U>0$. A change from the
+unperturbed transverse sign would put $F$ within $10^{-80}$ of
+the peak. If the orbit misses $U=0$, the same estimate at the
+minimum of $|U|$ gives $|U|\ge10^{-120}$. By Section~\ref{sec:exclusion}
+there is at most one crossing on each side of $W=ir_q$.
+Periodicity forces both or neither. At the outer ($|W|>r_q$) and
+inner crossings $Q$ differs from $a$ and $b$, respectively, by
+at most $10^{-20\,000\,000}$ (\upperfile{Detect/TurnNear.lean}).
 
-On each of the two components of $Q_0>0,\ K_0<0$ the function $f_0$
+\paragraph{Cut passages.}
+Below, $Q_0,K_0,f_0,B_0,C_0$ denote restrictions to $y=-d$.
+On each component of $Q_0>0,\ K_0<0$ the function $f_0$
 is strictly concave. Denote the sign of $x$ by $j$ and the maximizer
 by $x_j^*$. We use the component if
 $f_0(x_j^*)>F+10^{-2\,000\,000}$ and the orbit enters $|L|<v$
 there. Its two nominal contacts $l_j<r_j$ satisfy $f_0=F$.
 At $|L|=v$ the corresponding abscissas differ from the contacts
 by at most $10^{-19\,000\,000}$, and
-$(x-x_j^*)\dot y>0$. The orbit cannot stay in the strip, and
-straight-section uniqueness gives just one passage along a used
-component. The entrance is near $l_j$ for $i=1$ and near $r_j$
-for $i=-1$. Throughout the strip $U,W,x$ have the same sign.
+$(x-x_j^*)\dot y>0$. The latter also holds for
+$\epsilon^2\le|L|\le v$ on this component. An orbit confined there
+could have no maximum of $|L|$ in that range, and if
+$|L|<\epsilon^2$ everywhere then $\dot x$ could never vanish
+(\upperfile{Detect/Exit.lean}). Thus, as on the axis, there is just
+one passage per used component. It starts near $l_j$ for $i=1$,
+near $r_j$ for $i=-1$. Throughout the strip $U,W,x$ have the same sign.
 
-Define the following two densities and rational function.
+\paragraph{A necessary condition.}
+Recall the quadratics $E_1,E_2$ of Section~\ref{sec:other37} and put
 \[
  \begin{aligned}
- E_i(z)&=(m-1)A_{i,0}+m A_{i,1}z+(m+3/2)A_{i,2}z^2,\\
  D_U(z)&=E_2(z)u_F(z)/(z^2 k(z)),&
  D_W(z)&=E_1(z)w_F(z)/(z^2 k(z)),\\
  B&=(A_1(Q)W-A_2(Q)U)/(QK)-Gm/Q .
  \end{aligned}
 \]
-Let $P$ be a primitive of $\psi_x(x,-d)$ on each cut component,
-and put $V=P-B_0$. Define
+Let $P$ be the cut primitive $C_w$ of Section~\ref{sec:other37} and
+put $V=P-B_0$. The whole term and cut corrections are
 \[
  \begin{aligned}
  N&=-2\int_a^b D_U(z)\,\dd z,\\
@@ -106,12 +114,13 @@ exist. The key estimate is
 \begin{equation}\label{eq:exterior-sum}
            | I N+I_- M_-+I_+ M_+ |\le10^{-50000}.
 \end{equation}
-The signs of all three contributions are fixed by the same
-orientation $i$. Thus there are only eight combinations to test.
+The same orientation factor $-i$ multiplies all three terms
+before taking absolute values. The three indicators give eight
+cases, including the empty sum.
 
 \clearpage
-\subsection{Proof of the comparison}
-Subtracting an exact differential gives
+\subsection{Derivation of the comparison}
+The identity behind the three terms is
 \[
  \psi=\dd B+C\,\dd f+
       \frac{E_1(Q)W-E_2(Q)U}{Q^2(-K)}\,\dd Q,\qquad
@@ -126,7 +135,7 @@ $\operatorname{sgn}(W)P_W(Q)$ vanishes in a neighborhood of each
 such zero. This lets us differentiate along the orbit through
 saddle heights with no enumeration of the crossings of $W=0$.
 
-On arcs of fixed sign $s$ of $U$ use
+On arcs of fixed sign $s$ of $U$ use the approximate primitive
 \[
       A_s=B+\operatorname{sgn}(W)P_W(Q)-sP_U(Q).
 \]
@@ -155,29 +164,30 @@ Including the rest of the loop gives an error of at most
                            \le 10^{-600\,000}.
 \]
 
-Match the primitives by constants at the finitely many switches.
-Formally, to add a correction $g$ between times $t_1,t_2$, add
-$g(\min(t_2,\max(t_1,t)))$ to the running primitive. It is
-continuous and its right derivative gives exactly the desired
-switch. Since $\oint\Theta=0$, the net increment is bounded by
-the last error estimate. The axis switch contributes $-iN$ up to
-$10^{-1\,000\,000}$ and each used cut contributes $-iM_j$ up to
-$10^{-700\,000}$. These bounds follow by the endpoint estimates
-and $|D_U|,|D_W|\le10^{110\,000}$ on $10^{-20}\le z\le1$.
-This proves~\eqref{eq:exterior-sum}.
+Match successive primitives by additive constants. At the nominal
+axis crossings their net correction is
+$2i(P_U(b)-P_U(a))=-iN$. At a cut contact the strip primitive
+minus $A_j$ equals $V+j(P_U-P_W)(Q_0)$. Taking its exit value
+minus its entrance value gives $-iM_j$, since $Q_0'=-2x$ has sign
+$-j$. Lean bounds the changes from using the actual endpoints
+by $10^{-1\,000\,000}$ for the axis and $10^{-700\,000}$ per cut
+(\upperfile{Detect/RayTerm.lean}, \upperfile{Detect/WallTerm.lean}).
+These bounds use $|D_U|,|D_W|\le10^{110\,000}$ on $10^{-20}\le z\le1$.
+Since $\oint\Theta=0$, adding the errors gives~\eqref{eq:exterior-sum}
+(\upperfile{Detect/Scalar.lean}).
 
 \clearpage
 \subsection{From the comparison to a return section}
-At low height ($F\le-5.541$) there is a direct argument. In the
-annular chart on the appropriate side of the cut, an orbit point
-has an angle and a radial coordinate in the range of the chart.
-The launch interval has room on both sides of the corresponding
-height. At the fixed angle the perturbed height varies continuously
-with the launch height, and its change is at most $10^{-4}$.
-Bracketing the desired value and using radial uniqueness gives a
-launched solution through the point. Uniqueness of solutions and
-the first-return property put the image among the three annular
-returns on that side.
+\paragraph{Low annular orbits.}
+For $F\le-5.541$ we can bypass~\eqref{eq:exterior-sum}.
+On side $i$ the annular chart uses deficit $h_*=2\epsilon\log\epsilon-E$
+at the orbit point. This lies in $[5.5405,29.8]$, so both
+$h_*\pm10^{-4}$ are admissible launches. At fixed angle the
+deficit varies continuously with the launch and drifts by
+at most $10^{-4}$. Radial uniqueness gives a traversal through
+the point, as in Section~\ref{sec:uppercentral}. Its ends must coincide
+on a transverse segment of $x=0$ (\upperfile{Exterior/AnnularCapture.lean}).
+We count its possible fixed points at the end of this section.
 
 \paragraph{Saddle range.}
 Let $F\ge-5.541$ and $e^F\le.04818$. On both exterior cut components
@@ -187,74 +197,81 @@ $S=N+M_-+M_+$.
     |S|\le10^{11},\qquad M_+\le-10^{12},\qquad N\le2M_+,
     \qquad e^F\le.013\ \Longrightarrow\ S\le-2 .
 \]
-To bound $S$, combine the integrals before estimating the large
-terms. Replace the radicals by their values on the ellipse and
-retain the differences as separate integrals. The two large
-reference terms combine by the calibration at the cut roots.
-For $e^F\le.013$ the outer endpoints have $Q$ below the first
-ellipse radical zero. This makes the outer tails nonpositive.
-A lower estimate on the mass of the $W$ density gives the last
-strict exclusion. A one-sided radical bound gives the sign of $M_+$.
-Comparing its weighted magnitude with a lower bound for the
-whole period in absolute value gives $N\le 2M_+$. See the files
-\texttt{Total}, \texttt{Right} and \texttt{Compare} in
-\texttt{Upper/Low}.
+In particular $M_-=S-N-M_+>1$ and both pairs containing it
+exceed one. The remaining single terms and pair are less than $-1$.
+For $e^F>.013$, $|W|\ge10^{-30}$ everywhere, so at most one cut
+component can be used. For $e^F\le.013$, $S\le-2$ rules out the
+triple. Thus no nonempty sum can satisfy~\eqref{eq:exterior-sum}.
 
-These bounds put every single term and every pair at distance
-greater than one from zero. For $e^F>.013$, $|W|\ge10^{-30}$ on the
-orbit. Its sign is constant, so only one cut component can be used.
-This handles the triple whenever it could occur.
+The key to these bounds is to estimate $S$ before taking absolute
+values. Replace both radicals by their ellipse values and integrate
+the differences separately. The large reference terms combine by
+the calibration at $x_\pm$. For $e^F\le.013$ the outer contacts
+have $Q<1-1/p$. The resulting outer tails are nonpositive, and
+a lower bound on the mass of the $W$ density gives $S\le-2$.
+See \upperid{Low/Exclusion.lean}{Lower77.Low.margins} and \upperfile{Low/README.md} for
+these bounds and the comparisons of $M_+$ with zero and $N$.
 
-For the empty sum, the orbit would have $|L|\ge v$ and
-$|U|\ge10^{-120}$ everywhere. Put $g=K+pQ/m$. At both extrema
-of $W(g+\eta)$ the orbit equation bounds the magnitude of
+\paragraph{The empty sum.}
+If all three indicators vanish,~\eqref{eq:exterior-sum} says nothing.
+Here $|L|\ge v$ and $|U|\ge10^{-120}$ everywhere.
+Put $g=K+pQ/m$ and $B_s=W(g+s)$. At each extremum of $B_s$
+the orbit equation makes
 \[
-             g^2+\eta g+2(q-p)(-K+pQ/m^2)W^2 .
+             g^2+sg+2(q-p)(-K+pQ/m^2)W^2
 \]
-The coefficient of $W^2$ has a positive lower bound. Taking
-$\eta=0$ and $\eta=10^{-115}$ and subtracting the two functions
-bounds $|W|$ everywhere. The raw height is then near the saddle
-height and the orbit fits inside one of the saddle squares,
-where the rectangle test applies. Thus all eight cases are excluded.
+small. The last coefficient is positive and bounded away from zero.
+For $s=0,10^{-115}$ Lean gives $|B_s|\le10^{-209}$ at both extrema,
+hence everywhere. Subtraction gives $|W|\le2\cdot10^{-94}$.
+The extremum estimates also put $F$ within the range of the saddle
+exclusion. The whole orbit must fit in one of the two saddle squares,
+which is impossible (\upperfile{Low/Saddle.lean}). This exhausts the eight
+cases (\upperfile{Detect/Middle.lean}).
 
 \clearpage
 \subsection{Separate peaks}
-Now $e^F>.04818$, so $F>-3.03284$. Put $j=\operatorname{sgn}W$,
-which is constant. A used wall interval must have sign $j$.
-If $U=0$ occurs then $j=i$. Write $\delta_0=10^{-50000}$.
+Now $e^F>.04818$, so $F>-3.03284$. The sign $j$ of $W$ is
+constant. Only cut $j$ can be used, and if $U=0$ occurs then $j=i$.
+Write $\delta_0=10^{-50000}$.
 
 \paragraph{Missing the axis.}
-In this case both extrema of $Q$ must occur in the strip. Indeed,
-outside the strip the field equation gives a nonzero $\dot Q$,
-since $|U|\ge10^{-120}$ and $|W|\ge10^{-30}$.
-If the component fails the height test at $x_j^*$ or if
-$r_j-l_j<10^{-10000}$, every strip visit has $x$ very close to
-$x_j^*$ by the concavity estimate for $f_0$. This bounds the
-variation of $Q$ over the entire orbit. Compare any point outside
-the strip with a strip endpoint. Their $f$ values differ by at
-most $2D$, so the bound on $Q$ and clearance bound their
-difference in $K$. Since $U,W$ have fixed signs, solving for
-$U^2,W^2$ from $Q,K$ now puts the entire orbit in a stationary
-cut square. This is impossible. Thus there is a used component
-of width at least $10^{-10000}$.
+If $U$ never vanishes then $|U|\ge10^{-120}$ and $|W|\ge10^{-30}$.
+Off the strip the field equation now gives $\dot Q\ne0$, so both
+extrema of $Q$ occur in the strip. If the height test at $x_j^*$
+fails or $r_j-l_j<10^{-10000}$, concavity confines every strip visit
+to a tiny neighborhood of $x_j^*$. This bounds the oscillation of $Q$
+on the entire orbit. Comparing each point off the strip with a strip
+endpoint gives a difference in $f$ of at most $2D$, hence a bound
+on the difference in $K$. Since $U,W$ have fixed signs, solving
+for them from $Q,K$ puts the orbit in a forbidden square at $x_j^*$.
+Thus cut $j$ is used and $r_j-l_j\ge10^{-10000}$ (\upperfile{Low/Width.lean}).
 
-On the positive cut $M_+\le-(r_+-l_+)^3/6$.
-Near the negative cut maximum $M_-\ge10^{-6}(r_--l_-)^3/6$.
-To see the source of these cubic bounds, on the cut put
-$g=K_0+k(Q_0)$ and $\lambda_0=-K_0/k(Q_0)$.
-Write the minor integral as a difference of endpoint values.
-Rationalizing the two radical differences in the derivative of
-this potential gives a factor $\lambda_0-1\ge(x-l_j)(r_j-x)$.
+Write $F_{\rm p}$ for \codefile{formal/lean/Quartic77/Exterior/PeakBase.lean}{\texttt{Peak77.F0}},
+the height on the cut at $U=qed/(pc^2+qe^2)-.49574$.
+Put $F_s=F_{\rm p}-5\cdot10^{-6}$, so $-.1028688<F_s<-.1028687$.
+On the positive cut $M_+\le-(r_+-l_+)^3/6$. On the negative cut
+for $F\ge F_s$, $M_-\ge10^{-6}(r_--l_-)^3/6$. In both cases
+the width bound gives $|M_j|>\delta_0$.
+
+Here is the source of the cube. Write $\lambda_0=-K_0/k(Q_0)$.
+The increment from $l_j$ to $r_j$ of
+\[
+ -V-j(P_U-P_W)(Q_0)+(\lambda_0-1)C_0/m
+                         -c_j(\lambda_0-1-\log\lambda_0)
+\]
+equals $M_j$ for any $c_j$ since $\lambda_0=1$ at the contacts.
+Choose $c_j$ to cancel the nearby pole in the derivative
+(\upperfile{Exterior/MinorWeight.lean}). Rationalizing the radical
+differences gives a factor $\lambda_0-1\ge(x-l_j)(r_j-x)$.
 On the negative cut add
-$(.6775689+1.1x)g^2/(2k(Q_0))$ to the potential.
-It vanishes at both ends. A tangent bound on the reciprocal
-of a sum of radicals reduces the sign of the remaining factor
-to two polynomial inequalities. At lower heights the bound
-$M_->\delta_0$ follows by the weighted derivative calculation below.
-Thus the minor term by itself cannot satisfy~\eqref{eq:exterior-sum}.
+$(.6775689+1.1x)(K_0+k(Q_0))^2/(2k(Q_0))$ to the potential.
+This preserves the endpoint values and yields a remaining factor
+$\ge10^{-6}$ (\upperfile{Exterior/MinorLocal.lean}). For $F<F_s$ a
+derivative estimate below gives $M_->\delta_0$. Thus a lone cut
+term never satisfies~\eqref{eq:exterior-sum}.
 
 \paragraph{Crossing the axis.}
-We have three tests left.
+For an orbit crossing the axis the conclusions are as follows.
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -266,25 +283,21 @@ $N+M_-$ & $F$ in one of eight brackets, $i=-1$\\
 \bottomrule
 \end{tabular}
 \end{center}
-A positive contact requires $F\le-1/2$, where $N<-\delta_0$.
-On the negative cut let $F_s$ be \texttt{Peak77.F0} minus
-$5\cdot10^{-6}$, with $-.1028688<F_s<-.1028687$.
-For $F\ge F_s$ we have $N>\delta_0$ and $M_->0$.
-The weighted derivative checks cover $-3.03284<F\le F_s$.
-The outer axis crossing in each surviving case lies on the peak
-return section. Its height is sufficiently close to $F$ to lie
-inside the corresponding launch interval. This last check is
-necessary to turn near-vanishing of a nominal test into a statement
-about a first return of the quartic.
+Positive contacts require $F\le-1/2$, where $N<-\delta_0$.
+For negative contacts with $F\ge F_s$ we have $N>\delta_0$
+and $M_->0$. The remaining inequalities are outlined below.
+By the orientation in Section~\ref{sec:three}, the signed tests
+$-\mathcal C$ of Section~\ref{sec:other37} are $N$ on the whole
+positive peak and $-(N+M_-)$ on the large negative piece.
 
 \clearpage
 \subsection{Counting the returns at the two peaks}
 \paragraph{Whole period.}
-Set $A=1-1/q$, $B_1(z)=z^m(A-z)$, $h=e^{mF}/q$ and
-$\kappa_h(v)=\sqrt{1-h/\max(h,v)}$. The rescaling
+Set $A=1-1/q$, $B_1(z)=z^m(A-z)$, $u=e^{mF}/q$ and
+$\kappa_u(v)=\sqrt{1-u/\max(u,v)}$. The rescaling
 \[
- I(h)=-\frac{e^{mF}N}{2\sqrt{q/(q-p)}}=
- \int_0^A z^{m-2} c_1(z)\,\kappa_h(B_1(z))\,\dd z,\qquad
+ \mathcal N(u)=-\frac{e^{mF}N}{2\sqrt{q/(q-p)}}=
+ \int_0^A z^{m-2} c_1(z)\,\kappa_u(B_1(z))\,\dd z,\qquad
  c_1(z)=E_2(z)\sqrt{A-z},
 \]
 allows a comparison across heights. There are two points on opposite
@@ -294,27 +307,31 @@ Indeed $R=A(1-t^m)/(1-t^{m+1})$ and $P=tR$ give equal values
 of $B_1$ for $0<t<1$, and
 $c_1(P)R(R-z_q)+c_1(R)P(z_q-P)$ changes sign there. Subtract
 $\rho_1 z(z_q-z)$ from $c_1(z)$. The integral is unchanged because
-the term removed is a multiple of $B_1'\kappa_h(B_1)$, and
+the term removed is a multiple of $B_1'\kappa_u(B_1)$, and
 $B_1(0)=B_1(A)$. The factors $E_2(z)/(z_q-z)$ and
 $\sqrt{A-z}/z$ decrease on each side of $z_q$ where the first
 is positive. Hence the adjusted density is nonnegative for
-$B_1\le V_1$ and nonpositive for $B_1\ge V_1$. For $h'>h$ this gives
+$B_1\le V_1$ and nonpositive for $B_1\ge V_1$.
+For $u'>u$ use $\kappa_{u'}(v)=\kappa_u(v)\kappa_{u'-u}(v-u)$.
+The last factor is nondecreasing in $v$, so
 \[
-                I(h')\le\kappa_{h'-h}(V_1-h)\,I(h).
+                \mathcal N(u')\le\kappa_{u'-u}(V_1-u)\,\mathcal N(u).
 \]
-It propagates the sign at the lower probe down to all lower
-heights. Above the upper probe a separate lower bound on the
-magnitude of the negative part near $z_q$ uses
-$h+10^{-18000}\le B_1(z_q)$, which follows from the peak-height
-gap. This confines $|N|\le\delta_0$ to the one whole bracket.
+Below the lower probe this gives $\mathcal N(u)\ge10^{-6000}$.
+Above the upper probe a bound near $z_q$ gives
+$\mathcal N(u)\le-10^{-45000}$ provided $u+10^{-18000}\le B_1(z_q)$,
+as guaranteed by the peak-height gap. Since $|\mathcal N(u)|\le|N|$,
+this confines $|N|\le\delta_0$ to the whole bracket
+(\upperfile{Exterior/WholeWindow.lean}).
 
-If $i=-1$ the cut point with $x=-.124790$ has greater height than
-this entire bracket. Its value of $Q$ is between the two axis
-crossing values. On the negative-$U$ arc take an orbit point with
-that same $Q$. If the negative wall passage were absent, the point
-would have $|L|>v$, hence smaller $f$ and smaller $-K$ than the
-cut point. This gives larger $|U|$ and smaller $|W|$. Since both
-coordinates are negative, $y=-eU+cW>-d$, a contradiction.
+Why must $i=1$ for the lone $N$? If $i=-1$, the cut point
+at $x=-.124790$ has height greater than $F+2D$ throughout
+this bracket. Its $Q$ lies between the two axis crossing values.
+Take a point with that $Q$ on the orbit's negative-$U$ arc.
+Without a negative cut passage it has $|L|\ge v$, hence smaller
+$f$ and smaller $-K$ than the cut point. Thus $|U|$ is larger
+and $|W|$ smaller. Both coordinates are negative, so
+$y=-eU+cW>-d$, a contradiction (\upperfile{Exterior/NegativeWhole.lean}).
 
 \paragraph{Divided period.}
 Write $T_-=-(N+M_-)$ and $Z_1=Q_0(l_-)$, $Y_1=Q_0(r_-)$. Define
@@ -322,8 +339,9 @@ Write $T_-=-(N+M_-)$ and $Z_1=Q_0(l_-)$, $Y_1=Q_0(r_-)$. Define
  d_u(z)=\frac{E_2(z)}{2(q-p)z^2u_F(z)},\qquad
  d_w(z)=\frac{E_1(z)}{2(q-p)z^2w_F(z)} .
 \]
-The moving endpoints cancel in the following weighted derivatives.
-With $J(x,y)=\int_x^y d_u(z)\,\dd z$ and cut contribution $\mathcal L$,
+Let $J(x,y)=\int_x^y d_u(z)\,\dd z$ and
+$\mathcal L=[V+C_0/m]_{l_-}^{r_-}$. With primes denoting
+$F$ derivatives the moving endpoint terms cancel, giving
 \[
  \begin{aligned}
  T_-+T_-'/m&=\mathcal L+\int_{Z_1}^{Y_1}(d_w-d_u)\,\dd z
@@ -331,63 +349,85 @@ With $J(x,y)=\int_x^y d_u(z)\,\dd z$ and cut contribution $\mathcal L$,
  M_-+M_-'/m&=-\mathcal L-\int_{Z_1}^{Y_1}(d_w+d_u)\,\dd z .
  \end{aligned}
 \]
-Here $\mathcal L$ is the integral of a rational function along
-the cut. Subtracting a constant multiple of $f_0'$ removes a
-pole from the integrand without changing the integral.
+Indeed $V'=C_0f_0'+(D_U-D_W)(Q_0)Q_0'$ at the contacts
+(here primes are in $x$). Since $f_0(l_-)=f_0(r_-)=F$,
+subtracting a multiple of $f_0'$ removes a pole in computing
+$\mathcal L$ (\upperfile{Exterior/DividedEdge.lean}).
 
 \clearpage
 \paragraph{Checking the signs.}
-For each of 37 intervals of the left contact we enclose the
-weighted derivatives. We use integer polynomials of two variables,
-one for the left contact and one for position on the integration
-panel. Anchor $k$ at the left contact and bound the residual
-$z\,\dd k+mk\,\dd z$. The end residuals locate the two turns and
-the far contact. In $J(x,y)$ substitute $z=x+(y-x)t^2$ to cancel
-the zero of the radical at the turn. To bound the regularized
-radical, differentiate the residual for the square and integrate
-back from the turn. This preserves the factor $t^2$ before division.
-For the middle panels direct bounds on the square suffice.
-For a primitive check the residual of its derivative multiplied
-by the positive denominator. There are 74 turn panels, 703 middle
-panels and 64 cut panels, with 3801 polynomials in all.
+For the negative cut with $-3.03284<F\le F_s$, 37 intervals
+of the left contact cover the weighted derivatives. The checks
+use polynomials in the contact and in position on a panel.
+For $k$ start at the left contact and bound $z\,\dd k+mk\,\dd z$.
+Endpoint residuals locate the turns and the right contact.
+In $J(x,y)$, $x=a$ or $b$, put $z=x+(y-x)t^2$. The Jacobian
+cancels the zero of $u_F$ at the turn. Differentiating the
+residual for its square and integrating back from the turn
+preserves a factor $t^2$ in the error before division.
+The 74 turn, 703 middle and 64 cut panels are checked in
+\upperid{Exterior/LowerLaunch.lean}{Lower77.Box.Lower.checked}.
 
-One sign test gives $(e^{mF}M_-)'<0$ over the range of this
-calculation. There are three sign tests for each of the eight
-brackets of $T_-$. Write $T$ for $T_-$ with sign chosen to run
-from negative to positive across the bracket. A bound
-$T+T'/m>\delta_0$ propagates the strict endpoint signs of
-$e^{mF}(T\pm\delta_0)$. In each gap we allow an interval
-$[c_1,d_1]$ where only $T+T'/m\ge-k_0$ is required.
-On an earlier interval $[a_1,b_1]$ after the bracket the
-bound is $2k_0$. We check
+One check gives $(e^{mF}M_-)'<0$. Since $M_-(F_s)>\delta_0$,
+this excludes a lone $M_-$ also for $F<F_s$.
+For each bracket orient $T=\pm T_-$ so it crosses from negative to
+positive as $F$ increases. Where $T+T'/m\ge\delta_0$, both
+$e^{mF}(T\pm\delta_0)$ are nondecreasing. In a gap after a bracket,
+allow $T+T'/m\ge-k_0$ on $[c_1,d_1]$ provided it is at least $2k_0$
+on an earlier interval $[a_1,b_1]$ in the gap. Lean checks
 \[
  \delta_0\le k_0,\qquad
  6(d_1-c_1)\le b_1-a_1,\qquad m(d_1-a_1)\le1 .
 \]
-Since $e^{md_1}\le3e^{ma_1}$, the gain on $[a_1,b_1]$ covers
-the possible loss for the shifted test. This confines
-$|T_-|\le\delta_0$ to the eight brackets. The return estimates
-give a unique fixed point in each.
+For $e^{mF}(T-\delta_0)$ the gain is at least
+$me^{ma_1}k_0(b_1-a_1)$ and the loss at most
+$2me^{md_1}k_0(d_1-c_1)$. Since $e^{md_1}\le3e^{ma_1}$,
+the strict sign survives. These inequalities confine
+$|T_-|\le\delta_0$ to the eight brackets (\upperfile{Exterior/SlopeLink.lean}).
+
+\paragraph{From the reference height to a fixed point.}
+On the outer axis section $U=0,\ iW>r_q$ the peak return uses
+deficit $h=F_{\rm p}-E$ for $i=1$ and
+$h=F_{\rm p}+\epsilon\log\epsilon-E$ for $i=-1$.
+All nine brackets satisfy
+\[
+  10^{-5}\le F_{\rm p}-F\le H_i-10^{-5},\qquad
+              (H_+,H_-)=(.001,2.93).
+\]
+By~\eqref{eq:clearance77} and~\eqref{eq:osc77},
+$|h-(F_{\rm p}-F)|\le10^{-6}$. Thus the crossing gives a valid
+launch $5\cdot10^{-6}<h<H_i-10^{-6}$, and uniqueness on the transverse
+section makes it a fixed point (\upperfile{Exterior/RayCapture.lean}).
+The launch need not stay in the original narrow bracket.
+We reapply the nominal tests at $F_{\rm p}-h$, where the return
+error gives the same tolerance $\delta_0$. The bracket slope
+bounds then give at most one fixed point in each of the nine
+intervals.
 
 \paragraph{Annular gaps.}
-For completeness, write $z_0=\log A-30000\log(10)/2788$.
-The annular launch parameter is $-F$. In nominal height $F$
-the three brackets on $-30<F<-5.54$ are
+Return to the two annular maps. In this paragraph $F=-h$ is
+the nominal height of a launch with deficit $h$. Write
+$z_0=\log A-30000\log(10)/2788$. On $-30<F<-5.54$ the brackets are
 \[
  (z_0,z_0+3\log(10)/2788),\quad
  (\log 10^{-9},\log(5\cdot10^{-8})),\quad
  (\log .003,\log .0039).
 \]
-Outside them \texttt{Ring77.test} has successive signs $+,-,+,-$
-and modulus greater than one. The side tests have opposite signs. To obtain the first two gaps isolate
+Outside them \codefile{formal/lean/Quartic77/Exterior/RingBase.lean}{\texttt{Ring77.test}}
+has successive signs $+,-,+,-$ and modulus greater than one.
+The side tests have opposite signs. For the first two gaps isolate
 $e^{2788(z_0-F)}$ in the test multiplied by $e^F$.
 The remainder is $e^F L_1(F)+R_1(F)$, with
 $-1052000\le L_1+185764F\le-1040000$ and
 $-.052\le R_1\le-.020$ when $e^F\le10^{-7}$.
-Separate estimates cover the rest of the interval.
 A fixed point forces the unscaled test to have modulus at most
-one. Each bracket contains a unique return on either side.
+one. For the other gaps and uniqueness on each bracket see
+\upperfile{Exterior/RingGap.lean} and \upperfile{Exterior/Capture.lean}.
 
-The four return maps thus account for at most $1+8+3+3=15$
-periodic images. The arbitrary-orbit argument places every
-exterior periodic image among these returns.
+\paragraph{Exhaustion.}
+The theorem \upperid{Detect/Capture.lean}{Quartic77.Upper.Detect.exterior} puts every
+exterior orbit in one of these four families.
+\upperid{Exterior/LowerLaunch.lean}{Lower77.Box.Lower.regular} bounds their total by
+$1+8+3+3=15$. Together with the two central bounds
+this gives at most 77 images in the entire polynomial plane,
+matching the hyperbolic lower bound of Section~\ref{sec:lean}.

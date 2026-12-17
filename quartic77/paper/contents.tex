@@ -1,0 +1,59 @@
+\clearpage
+\section*{Contents and notation}
+\phantomsection\addcontentsline{toc}{section}{Contents and notation}
+\markboth{Contents and notation}{}
+\begingroup
+\setlength{\parindent}{0pt}
+\newcommand{\guideentry}[1]{\par\noindent\hyperref[#1]{%
+\makebox[2em][r]{\ref*{#1}}\quad\nameref*{#1}\quad
+\dotfill\quad\pageref*{#1}}\par}
+\newcommand{\guidehead}[1]{\par\medskip\textbf{#1}\par\smallskip}
+\guidehead{Construction and multiplicities}
+\guideentry{sec:field}
+\guideentry{sec:tangency}
+\guideentry{sec:splitting}
+\guideentry{sec:numerics20}
+\guideentry{sec:other37}
+\guidehead{Estimates at positive perturbation and the Newton field}
+\guideentry{sec:specified}
+\guideentry{sec:finiteordinary}
+\guideentry{sec:passage77}
+\guideentry{sec:cliptests}
+\guideentry{sec:finiteother}
+\guidehead{The exact count and configuration}
+\guideentry{sec:integer}
+\guideentry{sec:lean}
+\guideentry{sec:exclusion}
+\guideentry{sec:uppercentral}
+\guideentry{sec:detect}
+\guideentry{sec:nesting}
+\guidehead{Verification and inputs}
+\guideentry{sec:verify}
+\guideentry{sec:input}
+\guideentry{sec:intinputs}
+\endgroup
+
+\subsection*{Coordinates for the return}
+\noindent
+The estimates use several functions of position and several ways
+of labeling a transverse section. The main distinctions are
+\begin{center}
+\begin{tabular}{@{}lp{.59\linewidth}@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+$h=Q^mK$ & Signed unperturbed first integral\\
+$f=m^{-1}\log|h|$ & Logarithmic height in the auxiliary plane\\
+$f_\tau$ & Maximum of $f$ on the cut inside the ellipse\\
+$F$, $s=F-f_\tau$ & Section height and its offset from tangency\\
+$u=\sqrt{s}$, $v=\sqrt{-s}$ & Local coordinates for $s>0$ and $s<0$, respectively\\
+$E=f^*+\epsilon\log|L|$ & Energy used for passage near the cut\\
+$E_0=f+\epsilon\log|L|$ & Energy used for the global bounds\\
+$\Delta(F)$ & Return value minus initial value on the stated section\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:field} defines $f^*$ using the perturbed ellipse.
+Section~\ref{sec:catalogue} gives the catalog coordinates.
+Section~\ref{sec:central-lean} explains the change from height
+to deficit in the Lean calculation.

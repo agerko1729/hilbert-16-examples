@@ -1,6 +1,6 @@
-# A rational planar quartic with exactly 77 limit cycles
+# A planar quartic vector field with rational coefficients and exactly 77 limit cycles
 
-[Paper](quartic77.pdf) · [TeX source](paper/quartic77.tex) · [Exact theorem](formal/lean/Quartic77/Exact.lean) · [Lean audit](formal/lean/UpperAudit.lean) · [Theorem types and axioms](checks/upper.txt)
+[Paper](quartic77.pdf) · [arXiv source ZIP](quartic77-arxiv.zip) · [Metadata](paper/metadata.txt) · [TeX source](paper/quartic77.tex) · [Lean theorem](formal/lean/Quartic77/Exact.lean) · [Theorem types and axioms](checks/upper.txt) · [Readability audits](checks/readability.md)
 
 **Lean proves that the field with integer exponent $m=2789$ has exactly 77 limit cycles.** These are all the nonconstant periodic orbit images in the plane. Every one has a hyperbolic first return. The only axioms in the proof are `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -48,6 +48,14 @@ Compared with the [75-cycle construction](../quartic75/README.md), the number of
 
 In the CSV files the bounds are exact strings. Read each row as an open interval in the named coordinate. U and L indicate the sign of Z. C and B indicate the central region and the region between the conics. Section 10.3 gives the change of coordinates and the forward-time stability rule.
 
+## How the cycles are nested
+
+![Nesting and stability of the 77 cycles](paper/configuration.png)
+
+[Proposition 2](paper/nesting.tex) identifies the four nests of the field with exponent 2789. In the [catalog](verification/integer77.csv), each orbit encloses every orbit with the same prefix and a higher number. It encloses no others. For instance UC21 surrounds UC22 through UC41 and is itself surrounded by UC01 through UC20. The shapes and distances on the right are schematic.
+
+The [energy check](verification/nesting.py) certifies the order of the brackets. The paper gives the geometric argument using common transverse rays. The disk inclusions and individual stability sequences are separate from the Lean count theorem.
+
 ## Replaying the interval checks
 
 Run the following commands from this directory. The recorded numerical runs used Python 3.13.5 on Linux and python-flint 0.9.0. Assertions must be enabled.
@@ -57,6 +65,7 @@ python -m pip install python-flint==0.9.0
 python -I -B verification/export_input.py
 python -I -B verification/appendix.py
 python -I -B verification/concrete.py
+python -I -B verification/nesting.py
 python -I -B verification/verify77.py
 ```
 
@@ -64,4 +73,10 @@ The first two commands after installation check the integer data in the Lean and
 
 For additional checks, run `python -I -B verification/raw77.py` to compare two expressions for the ordinary return, or `python -I -B verification/field77.py --test` to test polynomial expansion on sample data. For already evaluated raw parameters, `field77.py` accepts a JSON file with keys `w, p, q, d, m, epsilon, a, raw`. The last two are the eleven pressure coefficients in Section 4 and the six original controls followed by γ. It outputs the 15 coefficient pairs indexed by the powers of X and Z.
 
-Build the paper with `tectonic --outdir . paper/quartic77.tex`. With `pypdf` installed, `python -I -B verification/appendix.py --pdf` compares every digit of both input tables with the typeset PDF.
+## Building the paper
+
+Extract [the ZIP](quartic77-arxiv.zip) into an empty directory. From there run `pdflatex -no-shell-escape -halt-on-error quartic77.tex` three times to resolve the references. The figures are supplied as vector PDFs. Both inputs and catalogs are under `anc/`. The proof and its dependencies remain in the GitHub repository. No Lean build, bibliography processor or network access is needed to typeset the paper with TeX Live.
+
+From `quartic77/`, run `python -I -B paper/package.py --check` to compare the archive and metadata with the source. Omit `--check` to regenerate them. With `pypdf` installed, `python -I -B verification/appendix.py --pdf` checks every digit of the two input tables in `quartic77.pdf`. To recreate the vector figures from the catalog and field inputs, use `python -I -B paper/configuration.py` with ReportLab 4.4.9.
+
+The byline and author metadata are blank in this version. [arXiv requires named authors](https://info.arxiv.org/help/prep.html#authors-required). The source compiles as supplied, but a submission requires confirmed authorship. To add a byline, edit `\byline` in `paper/quartic77.tex`, regenerate the package and rebuild the PDF. The manuscript records the use of OpenAI Codex.

@@ -1,16 +1,21 @@
 \clearpage
-\subsection{Checking the period of a whole central oval}
-A separate calculation checks the ordinary period directly on
-the real ovals. The formal height is $s=10^{-32}w$ above contact,
-$10^{-7}\le w\le1$. Measure the return displacement in the
-corrected section energy \texttt{Full77.E 0}. Write
-$\mathcal P(w)$ for the limiting displacement divided by
-$\sigma\epsilon$, including the full angular factor $2\pi$.
+\subsection{The 20 whole central ovals}\label{sec:whole-lean}
+Lean checks the second-order return directly on real ovals at
+$s=f-f_\tau=\lambda^2w=10^{-32}w$, $10^{-7}\le w\le1$.
+It shifts the angular origin of Section~\ref{sec:ordinarycolumns} so that the ray
+through the contact now has angle $\pi/2$. At angle zero
+the corrected energy \texttt{Full77.E 0} is
+$E-f_\tau-\sigma I$, where $I$ is a periodic primitive of
+$\mu$ along each unperturbed oval. This removes the first-order
+oscillation. The corrected energy is strictly increasing in $s$
+on the section, so its displacement vanishes precisely at a
+fixed point. Write $\mathcal P(w)$ for the limiting displacement
+after division by $\sigma\epsilon$, retaining the factor $2\pi$
+removed in the definition of $M$.
 
-Taking the tangency ray as $\theta=\pi/2$ in the $(U,W)$ plane,
-use the direction $\theta=\pi/2+2\arctan t$ and its antipode,
-$-1\le t\le1$. The integrand has a narrow peak near the cut.
-To approximate it with polynomials we first subtract a multiple of
+Pair the ray at angle $\pi/2+2\arctan t$ with its antipode,
+$-1\le t\le1$. To remove a narrow peak near contact, subtract
+from the paired integrand a multiple of
 \[
  \mathcal K_{\beta,r}(t)=
  \frac{r}{(t-\beta)^2+r^2}+
@@ -19,42 +24,40 @@ To approximate it with polynomials we first subtract a multiple of
 Its integral over the whole interval is $\pi$ for $r>0$ and
 $|\beta|<1$. In fact $t\mapsto-1/t$ identifies the second
 summand with the tails of the first on the real line.
-A second subtraction integrates to zero. Use parameters
-$\beta=\beta(w)$ and $r=\sqrt w\,R(w)$, with polynomial
-$\beta,R$. This leaves a regular integrand. Its primitive
-on each of six angular intervals, the radial coordinate and
-an auxiliary primitive are represented by polynomials in the
-local coordinate and $w$.
+Also subtract a multiple of $\partial_t\log(d^2-y^2)$, whose
+integral vanishes by antipodal symmetry. Take $\beta=\beta(w)$
+and $r=\sqrt w\,r_0(w)$ with polynomial $\beta,r_0$.
 
-The numbers in the tables are proposals. They are tested by
-substitution in three differential identities after clearing
-denominators. The checks also cover the radial initial condition
-and the values at adjacent endpoints. The angular endpoints are
+On each of six intervals in $t$ the supplied polynomials
+approximate the radial coordinate, an auxiliary primitive
+and a primitive of the remaining integrand. Lean checks them
+in three differential equations with denominators cleared.
+It also checks the initial radius and the joins. The endpoints are
 \[
               (-128,-70,-39,-14,14,56,128)/128 .
 \]
-At each of 24 integer arguments $w=0,\ldots,23$ we check that
-each residual has modulus at most $10^{-610}$ throughout the
-angular interval. At these larger $w$ we evaluate polynomials
-only. To pass to continuous $w$ we bound the sum of the absolute
-coefficients in $w$, weighted by successive powers of $10^{28}$.
-The divided-difference estimate in \texttt{FOInterp} bounds
-each residual and its first derivative on $[0,1]$ by
+At $w=0,\ldots,23$ the three polynomial residuals have modulus
+at most $10^{-610}$ throughout each interval in $t$. Only
+polynomials are evaluated outside the oval range. To interpolate
+between samples, bound the sum of the absolute coefficients in
+$w$ weighted by successive powers of $10^{28}$. The resulting
+bound in \codefile{formal/lean/Quartic77/Full/FOInterp.lean}{\texttt{FOInterp}} on each residual and its $w$ derivative
+throughout $[0,1]$ is
 \[
               53^{24}10^{-610}+(52/10^{28})^{24}10^{50}
                     <10^{-560}.
 \]
-The variables in the differential identities and the denominators
-are then controlled on the real ovals. Integration yields two
-integer polynomials $B,V$. The value and derivative errors in
+With bounds on the denominators on real ovals, integration gives
+two integer polynomials $B,V$. For $10^{-7}\le w\le1$ the
+errors in value and $w$ derivative in
 \[
           \mathcal P(w)\simeq 2^{-2240}\big(B(w)+\pi\sqrt w\,V(w)\big)
 \]
-are each bounded by $10^{-350}$. The odd term comes from the
+are each bounded by $10^{-350}$. The term in $\sqrt w$ comes from the
 exact integral of $\mathcal K_{\beta,r}$.
 
-At $x=\sqrt w$ let $P(x)$ be the product polynomial of Section~9.
-Define
+Put $x=\sqrt w$ and take the product $P$ of Section~\ref{sec:twentyroots}.
+With the full angular normalization use
 \[
     D_{\rm L}=19\,274\,519.32986928812524068515392928,\qquad
     R(x)=10^{320}\mathcal P(x^2)-D_{\rm L}P(x).
@@ -63,16 +66,13 @@ On $[1/25,1]$ the coefficient tests give
 \[
    \max(|R(x)|,|R'(x)|)\le 10^{-10}+10^{-6}x^{20}.
 \]
-Splitting each polynomial error at degree twenty is important
-for the first few small windows.
-The bounds for the true displacement in the formal first-return
-calculation allow the same twenty windows as in
-Section~\ref{sec:integer}.
+The split at degree twenty keeps the error small in the first
+few brackets. Even after allowing for the error of the actual
+return, the endpoint signs and nonzero slopes persist in all
+twenty $x$ intervals of Section~\ref{sec:integer}.
 
-\paragraph{An independent check on the integer arithmetic.}
-The Lean calculation uses a substitution with base $2^{4800}$
-to multiply many angular coefficients at once. Its error bounds
-include each rounding to the grid $2^{-2240}\mathbb Z$. The script
-\texttt{full\_panels.py} repeats the integer computations with
-ordinary polynomial coefficients. See \texttt{checks/full.txt}
-for the largest coefficients at each of the six panels.
+\paragraph{Optional arithmetic check.}
+Lean packs angular coefficients into integers in base $2^{4800}$
+and accounts for rounding to $2^{-2240}\mathbb Z$.
+The script \codefile{verification/full_panels.py}{\texttt{full\_panels.py}} checks the same tables by
+ordinary polynomial multiplication. See \codefile{checks/full.txt}{\texttt{checks/full.txt}}.

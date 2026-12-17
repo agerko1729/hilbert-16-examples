@@ -1,95 +1,40 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
 \usepackage[margin=26mm,headheight=15pt]{geometry}
 \usepackage{fancyhdr}
 \definecolor{ink}{RGB}{21,44,66}
-\definecolor{sea}{RGB}{0,99,97}
+\definecolor{sea}{RGB}{0,93,97}
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={A rational planar quartic with exactly 77 limit cycles}}
-\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\newcommand{\papertitle}{A planar quartic vector field with rational coefficients and exactly 77 limit cycles}
+\newcommand{\byline}{}
+\title{\papertitle}
+\author{\byline}
+\date{}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\byline},bookmarksnumbered=true,
+  pdfkeywords={limit cycles, Hilbert's sixteenth problem, polynomial vector fields,
+    Poincare return map, computer-assisted proof, Lean}}
 \pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
 \fancyhead[L]{\small\sffamily\color{sea}\nouppercase{\leftmark}}
 \fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
 \newcommand{\dd}{\mathrm d}
+\newtheorem{result}{Theorem}
+\newtheorem{arrangement}[result]{Proposition}
+\numberwithin{equation}{section}
 \allowdisplaybreaks[2]
+\clubpenalty=4000
+\widowpenalty=4000
 \emergencystretch=2em
 \raggedbottom
+\newcommand{\codesite}{https://github.com/agerko1729/hilbert-16-examples}
+\newcommand{\archive}{\href{\codesite/tree/quartic77-v1/quartic77}{\texttt{hilbert-16-examples/quartic77}}}
+\newcommand{\codefile}[2]{\href{\codesite/blob/quartic77-v1/quartic77/#1}{#2}}
 \begin{document}
-\thispagestyle{plain}
-\noindent{\sffamily\bfseries\color{sea} HILBERT'S SIXTEENTH PROBLEM\hfill RESEARCH NOTE\par}
-\vspace{8mm}
-\noindent{\bfseries\LARGE\color{ink} A rational planar quartic with\\[3pt] exactly 77 limit cycles\par}
-\vspace{6mm}
-\noindent\textbf{Main result.}
-The field with integer exponent $m=2789$ in
-Section~\ref{sec:integer} has exactly 77 nonconstant periodic
-orbit images in the entire plane. Each is a hyperbolic limit
-cycle. Both coordinate polynomials have total degree four.
-Appendix~\ref{sec:intinputs} and a rational moment recurrence
-specify all their coefficients. Lean verifies the exact count
-for this field. In particular $H(4)\ge77$.
-
-\medskip
-\noindent\textbf{A separate lower bound.}
-The first prescription in the paper uses 48 Newton steps
-and rounding (Section~\ref{sec:recipe}, Appendix~\ref{sec:input}).
-It gives another rational quartic with at least 77 hyperbolic
-limit cycles. Its total count remains open.
-
-\medskip
-\noindent\textbf{Stability and multiplicity.}
-The 77 cycles persist together in an open neighborhood of
-each specified field. Of these, 39 attract and 38 repel.
-Separately, for any partition
-$20=n_1+\cdots+n_k$, a quartic realizes $k$ cycles of
-multiplicities $n_i$ together with 57 further hyperbolic cycles.
-The multiple cycles can be split by arbitrarily small perturbations
-within degree four.
-
-\subsection*{Where the improvement occurs}
-The starting point is the two-conic construction of~\cite{q75}.
-A line in an auxiliary plane divides some of its ovals.
-The tests for closed orbits on the two pieces of a central
-oval are opposites. Near the last contact with the line we
-split a degree-twenty term of the return on whole ovals.
-In total we obtain 20 cycles on whole central ovals and
-21 pairs on divided ones, compared with 16 cycles and
-22 pairs in~\cite{q75}. The net gain is two. We again
-find 15 cycles between the conics.
-\begin{center}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Cycles exhibited in the polynomial plane & $Z>0$ & $Z<0$ & Total\\
-\midrule
-Whole central ovals near tangency & 20 & 0 & 20\\
-Divided central ovals near tangency & 10 & 10 & 20\\
-Other divided central ovals & 11 & 11 & 22\\
-Divided annular contours & 3 & 3 & 6\\
-Outer peaks & 1 & 8 & 9\\
-\midrule
-Total & 45 & 32 & 77\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-
-\noindent
-Sections~1--5 prove the existence and multiplicity results.
-Sections~\ref{sec:specified}--\ref{sec:finiteother} give the first
-lower bound. Sections~\ref{sec:integer} and~\ref{sec:lean} give
-the second field and its lower bound. The global proof for that
-field occupies Sections~\ref{sec:exclusion}--\ref{sec:detect}.
-Section~\ref{sec:verify} lists the checks and their scope.
-
-\begin{center}\small\sffamily
-\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/formal/lean/Quartic77/Exact.lean}{Lean proof}\quad$\cdot$\quad
-\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/formal/lean/Quartic77/ExactStatement.lean}{ODE statement}\quad$\cdot$\quad
-\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/verification/input.json}{Rational inputs}\quad$\cdot$\quad
-\href{https://github.com/agerko1729/hilbert-16-examples/blob/43194ea726f2974ae555db6396693ae227b1529d/quartic77/checks/upper.txt}{Axiom report}
-\end{center}
-
-\newpage
+\input{introduction}
+\input{contents}
+\clearpage
 \input{core77}
 \input{numeric20}
 \input{macro20}
@@ -107,88 +52,9 @@ Section~\ref{sec:verify} lists the checks and their scope.
 \input{global}
 \input{uppercentral}
 \input{exterior}
-\clearpage
-\section{Verification and provenance}
-\label{sec:verify}
-
-The field formula, the use of two orders of the return map and
-much of the integration code come from~\cite{q75}. Here the
-21 equations give a different tangency with simultaneous control
-of 20 coefficients of the return. The sign and slope checks use
-the new geometry. A phase argument gives 10 pairs even when
-the 20 prescribed roots coalesce. For the specified rational
-field we instead check signs at a fixed list of probes and
-bound the passage along the cut and the return multipliers.
-Earlier examples include the quartic of~\cite{q29} and the
-cubic of~\cite{c28}. Pairing zeros of two period integrals
-is the useful idea from the cubic. On the divided central
-ovals here the two limiting integrals cancel exactly.
-
-To reproduce the numerical inequalities, install \texttt{python-flint}
-in the active Python environment. In the \texttt{verification} directory run
-\begin{center}
-     \texttt{python -I -B verify77.py}\qquad\texttt{python -I -B concrete.py}
-\end{center}
-The first verifier checks the coefficient equations and enclosures,
-33 regular sign and slope brackets, the two low-energy
-coefficients, the enlarged parameter window, two additional
-low signs and slopes, and 33 polynomial signs and root
-separation bounds at tangency. It also compares the supplied
-list of return brackets and forward-time stabilities
-in \texttt{cycles77.csv} with the output of \texttt{catalogue.py}. The code
-\texttt{raw77.py} additionally tests the conversion to the
-original field controls with an independent evaluation of
-the ordinary return columns. The test is optional.
-
-The proof uses analytic estimates for the accuracy of the
-48 Newton steps and the specified rounding. The verifier
-does not run those steps at millions of digits or integrate
-77 individual trajectories. The field is specified by an
-expression for its coefficients. The file \texttt{center.json}
-alone does not define a final field by direct substitution.
-For parameters already evaluated and converted to the original
-controls, \texttt{field77.py} expands the polynomial using
-rational interpolation. It checks the expansion at additional
-points.
-
-The second verifier starts from the numerators in Appendix~\ref{sec:intinputs}
-and checks the estimates of Section~\ref{sec:integer}. Neither verifier
-expands the final integers. The script \texttt{export\_input.py} compares
-the integer inputs in Lean and Python.
-
-\paragraph{Formal verification.}
-The Lean project defines the second field. It proves its two
-degrees, its projective formula, the contact equations, the
-moment identity and the exact reference calibration.
-The proof of \texttt{Concrete.exactly\_77} uses the two bounds
-$77\le\#\{\text{hyperbolic cycles}\}$ and
-$\#\{\text{periodic images}\}\le42+20+15$.
-The theorem has no hypotheses. The statement
-\texttt{Concrete.exactly\_77\_solutions} gives the corresponding
-exhaustion directly in terms of solutions of the ODE.
-To check the source with the pinned Lean and Mathlib versions,
-run \texttt{lake env python replay.py --upper} in
-\texttt{formal/lean} after fetching the Mathlib cache.
-See \texttt{UpperAudit.lean} for the types and axiom checks.
-The work, including this manuscript and the code, was produced
-with OpenAI Codex and has not been externally peer reviewed.
-
-\begingroup\raggedright
-\renewcommand{\refname}{References}
-\begin{thebibliography}{1}
-\bibitem{q75}\raggedright
-\emph{A planar quartic vector field with exactly 75 limit cycles},
-manuscript and accompanying verification code,
-\href{https://github.com/agerko1729/hilbert-16-examples/tree/quartic75-v1/quartic75}{\texttt{hilbert-16-examples/quartic75}}, version \texttt{quartic75-v1}.
-\bibitem{q29}\raggedright
-I.~Be\v{s}evi\'c (contributor),
-\href{https://hexagonmath.org/2612.00782v1}{\emph{An explicit planar quartic polynomial vector field with 29 certified limit cycles ($H(4)\ge29$)}}, Hexagon 2612.00782v1.
-\bibitem{c28}\raggedright
-A.~Gerko (contributor),
-\href{https://hexagonmath.org/2612.00823v1}{\emph{Twenty-eight limit cycles of an explicit planar cubic vector field}}, Hexagon 2612.00823v1.
-\end{thebibliography}
-\markboth{Verification and provenance}{}
-\endgroup
+\input{nesting}
+\input{verification}
+\input{references}
 \input{decimal}
 \input{integers}
 \end{document}

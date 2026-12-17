@@ -1,0 +1,115 @@
+\clearpage
+\section{Nesting and stability of the integer-exponent field}\label{sec:nesting}
+
+For an orbit $\Gamma$ write $D(\Gamma)$ for its closed Jordan disk,
+the union of the curve and its bounded interior. Use the labels
+in \codefile{verification/integer77.csv}{\texttt{integer77.csv}}.
+
+\begin{arrangement}\label{prop:nesting}
+In each row of the table, the disk of every cycle after the first
+lies strictly inside the disk of its predecessor. The four
+outermost disks are pairwise disjoint. Write $\mathrm A$ for
+attraction and $\mathrm R$ for repulsion in forward time.
+Read the sequences from outside to inside.
+\[
+\begin{array}{lcl}
+\mathrm{Labels} & \mathrm{Size} & \mathrm{Stability}\\ \midrule
+\texttt{UC01--UC41} &41&(\mathrm{AR})^{10}\mathrm A\mid(\mathrm{RA})^{10}\\
+\texttt{LC01--LC21} &21&(\mathrm{RA})^{10}\mathrm R\\
+\texttt{UB01--UB04} & 4&\mathrm{RAR}\mid\mathrm A\\
+\texttt{LB01--LB11} &11&\mathrm{ARA}\mid(\mathrm{AR})^{4}
+\end{array}
+\]
+A power repeats a pair. The bars separate the groups in
+Figure~\ref{fig:nests}.
+In total 39 cycles attract and 38 repel.
+\end{arrangement}
+
+\begin{proof}
+We adapt the ray argument of~\cite[Sec.~18]{q75}. First work in the auxiliary
+plane. A simple closed curve meeting a ray just once, transversely,
+surrounds the endpoint of that ray. Two periodic orbits cannot cross
+by uniqueness for the differential equation. Consequently, orbits
+surrounding a common point form a nest.
+
+\paragraph{Common interior points.}
+Use $\delta=10^{-40\,000}$ as in Section~\ref{sec:integer}.
+Each of the 57 orbits obtained by first-order tests crosses the
+corresponding ray in the following array exactly once.
+\[
+\begin{array}{c|cc}
+ & L>0 & L<0\\ \hline
+ K>0 & x=\xi,\quad y\ge0 & x=\xi,\quad L\le-\delta^5\\
+ K<0 & U=0,\quad W\ge r_q & U=0,\quad W\le-r_q .
+\end{array}
+\]
+Indeed, Section~\ref{sec:passage77} constructs a traversal with
+no intermediate crossing of the indicated section. In the
+exterior every axis crossing on a regular arc is within
+$\delta^{10}$ of an inner or outer nominal crossing. These
+are at least $\delta^3$ on either side of $|W|=r_q$, and
+the passage along the cut never reaches this part of the axis.
+On the lower central section the nominal crossing
+has $|L|\ge\delta^3/2$. The actual marks move by less than
+$\delta^{10}$. For the upper central section, $|\xi|<.005$
+and even the disk $x^2+y^2\le .04$ satisfies
+\[
+ f\ge\log(.96)+m^{-1}\log(.56)>-.05>f_\tau .
+\]
+Thus the nominal upper crossing is above $y=.1$ and the actual
+one is above zero.
+
+The 20 whole central orbits are radial graphs about the origin.
+By Sections~\ref{sec:finiteordinary} and~\ref{sec:integer} they have
+$f<f_\tau+10^{-5}<-.05$ throughout one turn, so they too surround
+$(\xi,0)$. Each divided upper orbit reaches $L=\epsilon^2$.
+Every whole orbit stays in $L>10^{-400}/8$, and so does its disk
+by convexity of the half-plane. Hence all 21 divided upper orbits
+surround all 20 whole ones.
+
+\paragraph{Which ring comes first?}
+Along each of the four rays the section energy $E$ decreases
+outwards at the marks, by the derivative estimates of
+Section~\ref{sec:passage77}. It is strictly concave between
+marks. In the central region this follows from concavity of
+$Q$ and $K^*$ and from the logarithm of $|L|$ on each side.
+On $U=0$, the quadratic $K^*$ in $W$ has real roots of
+opposite signs. On each outside branch $\log|K^*|$ is a sum
+of logarithms of distances to these roots and a constant.
+For whole ovals use their common initial polar ray. Here $E$ is
+strictly concave and $E(0,0)=\epsilon\log d$ exceeds all the
+mark energies, so $E$ again decreases outwards at the marks.
+
+In each group increasing the initial section energy $F$ therefore
+moves inwards. Convert both endpoints in each catalog row to $F$
+by the formulas in Section~\ref{sec:catalogue} and order the
+endpoints. For all 73 successive pairs in the four lists the next
+lower endpoint exceeds the preceding upper endpoint by more than
+$5\cdot10^{-35}$. The check in \texttt{nesting.py} also separates
+the annular and peak brackets by $M_p$, and the two upper central
+groups by $f_\tau$. This proves the stated order.
+
+\paragraph{Why the four disks are disjoint.}
+The bounded interior stays in the same half-plane as its orbit.
+For a central orbit it stays in the ellipse by convexity. For
+an exterior orbit, every point of the closed elliptic disk can
+be joined within that disk to the cut, then along the cut to
+infinity, without touching the orbit. Hence the exterior disk
+contains no part of the ellipse or its interior. The projective
+map takes each compact Jordan disk in an open half-plane
+homeomorphically to a compact disk in the polynomial plane.
+It therefore preserves all the inclusions and separations.
+
+\paragraph{Stability.}
+Apply the forward-time multiplier rule of
+Section~\ref{sec:catalogue} to the brackets of
+Section~\ref{sec:integer}. The signs in the catalog are checked by
+\texttt{concrete.py}. In particular \texttt{LB03} and \texttt{LB04}
+both attract. They lie on opposite sides of the saddle height.
+The limiting contours change topology there, so a single regular
+annulus of returns need not extend from one bracket to the other.
+\end{proof}
+
+The disk inclusions and the individual stability signs use the
+section estimates and interval checks above. They are additional
+conclusions outside the statement of the Lean count theorem.
