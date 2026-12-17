@@ -1,3 +1,4 @@
+import Quartic77.Upper.Detect.Conclusion
 import Quartic77.Upper.TouchExclusion
 
 /-! Scope of the orbit exclusions for the rational second example. -/
@@ -62,3 +63,10 @@ import Quartic77.Upper.TouchExclusion
 #print axioms Full77.Touch.mean_pos
 #check Full77.Touch.avoid
 #print axioms Full77.Touch.avoid
+
+open Quartic77.Concrete in
+example : exteriorImages.encard = 15 := exterior_exactly_15
+#check Quartic77.Concrete.exterior_exactly_15
+#print axioms Quartic77.Concrete.exterior_exactly_15
+#check Quartic77.Concrete.exterior_eq_hyperbolic
+#print axioms Quartic77.Concrete.exterior_eq_hyperbolic

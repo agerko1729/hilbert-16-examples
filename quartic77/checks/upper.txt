@@ -1,5 +1,5 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Axiom report for 332 local modules and 55 imports from quartic75.
+Axiom report for 770 local modules and 57 imports from quartic75.
 
 Quartic77.Upper.confined {P : Quartic75.Dynamics.Plane} {Γ : Set Quartic75.Dynamics.Plane}
   (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (hp : P ∈ Γ) :
@@ -103,3 +103,7 @@ Full77.Touch.avoid {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.Char
   (hk : ∀ (i : ℝ), 0 < Quartic77.Fixed.Chart.K (l.x i) (l.y i)) (u : ℝ) :
   3 * Quartic77.Upper.Tau.η < |Quartic77.Upper.Clear.energy (l.x u) (l.y u) - Quartic77.Fixed.Chart.T|
 'Full77.Touch.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.exterior_exactly_15 : Quartic77.Concrete.exteriorImages.encard = 15
+'Quartic77.Concrete.exterior_exactly_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.exterior_eq_hyperbolic : Quartic77.Concrete.exteriorImages = Quartic77.Concrete.exterior
+'Quartic77.Concrete.exterior_eq_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10,6 +10,8 @@ The paper gives a separate analytic and interval argument for each of two quarti
 
 For the second field, [Section 13](paper/global.tex) gives constraints on any nonconstant periodic orbit. Its image stays on one side of the chart boundary, and its lift lies in the disk of squared radius 3. A straight section with crossings all transverse in the same direction contains at most one point of the lifted orbit. The variation of the two coordinates sums to at most 48 in one traversal. Every orbit also stays strictly between the conics or inside the ellipse, with $Q>10^{-13}$ and $|K|>10^{-36002}$. It also proves that every orbit inside the ellipse avoids the band $|E_0-f_\tau|\le 3\cdot 10^{-4000}$ at the central tangency. See the [separate Lean audit](formal/lean/UpperAudit.lean) and its [transcript](checks/upper.txt).
 
+**Exact exterior count.** [Lean proves](formal/lean/Quartic77/Upper/Detect/Conclusion.lean) that the integer-exponent field has exactly 15 nonconstant periodic images meeting the exterior of the ellipse. All 15 are hyperbolic limit cycles. The [exterior proof guide](verification/exterior/PROOF.md) explains the orbit classification and the four exhaustive return tests.
+
 ## Two explicit examples
 
 | Coefficient prescription | Inputs | All 77 cycle brackets |

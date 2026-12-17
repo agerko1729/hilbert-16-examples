@@ -29,8 +29,8 @@ theorem some_vertical : ∃ t ∈ Icc 0 l.T, (l.V t).2 ≠ 0 := by
 namespace Rule
 variable (h : Rule a b c d s A B D v)
 include h
-theorem avoid (hx : ∀ t, l.first t ∈ Ioo a b) (hy : ∀ t, l.second t ∈ Icc c d)
-    (hv : ∀ t, ∃ r : ℝ, 0 < r ∧ (l.V t).2 = r*v (l.first t) (l.second t))
+theorem avoid_scaled {e : ℝ} (hn : e ≠ 0) (hx : ∀ t, l.first t ∈ Ioo a b) (hy : ∀ t, l.second t ∈ Icc c d)
+    (hv : ∀ t, ∃ r : ℝ, 0 < r ∧ e*(l.V t).2 = r*v (l.first t) (l.second t))
     (hz : ∫ t in (0:ℝ)..l.T, form₀ l A B t = 0) : False := by
   obtain ⟨Z,hc,hr⟩ := h.root
   let g := diff a b c d B D
@@ -56,30 +56,35 @@ theorem avoid (hx : ∀ t, l.first t ∈ Ioo a b) (hy : ∀ t, l.second t ∈ Ic
   have htot := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hd t) (hi.add hj)
   have eq : P l.T = P 0 := by unfold P Loop.first Loop.second;rw [l.ends]
   rw [intervalIntegral.integral_add hi hj,hz,eq,zero_add,sub_self] at htot
-  have sign (t : ℝ) (ht : (l.V t).2 ≠ 0) : 0 < s*N t := by
+  have sign (t : ℝ) (ht : (l.V t).2 ≠ 0) : 0 < (e*s)*N t := by
     have hx' := hx t
     have hy' := hy t
     obtain ⟨_,hp,he⟩ := hv t
     have hz := hr _ hy'
     have hm := h.diff_up hy'
     unfold N
-    rw [←mul_assoc]
-    rcases lt_or_gt_of_ne ht with hn|hn
+    rw [show ∀ a b : ℝ, (e*s)*(a*b) = (s*a)*(e*b) by intros; ring]
+    rcases lt_or_gt_of_ne (mul_ne_zero hn ht) with hn|hn
     · have hj := (hz.right _ (Ioo_subset_Ioc_self hx')).mpr (neg_of_mul_neg_right (he ▸ hn) hp.le)
       apply mul_pos_of_neg_of_neg _ hn
       rw [mul_sub];exact sub_neg.mpr (hm hz.mem (Ioo_subset_Icc_self hx') hj)
     · have hj := (hz.left _ (Ioo_subset_Ico_self hx')).mpr (pos_of_mul_pos_right (he ▸ hn) hp.le)
       apply mul_pos _ hn
       rw [mul_sub];exact sub_pos.mpr (hm (Ioo_subset_Icc_self hx') hz.mem hj)
-  have val (t : ℝ) (_ : t ∈ Ioc 0 l.T) : 0 ≤ s*N t := by
+  have val (t : ℝ) (_ : t ∈ Ioc 0 l.T) : 0 ≤ (e*s)*N t := by
     by_cases ht : (l.V t).2 = 0
     · simp only [N,ht,mul_zero,le_refl]
     · exact (sign t ht).le
   obtain ⟨t,ht,hs⟩ := some_vertical l
-  have hg : Continuous (fun t => s*N t) := continuous_const.mul cn
+  have hg : Continuous (fun t => (e*s)*N t) := continuous_const.mul cn
   have hm := intervalIntegral.integral_pos l.pos hg.continuousOn val ⟨t,ht,sign t hs⟩
   rw [intervalIntegral.integral_const_mul,htot,mul_zero] at hm
   exact lt_irrefl _ hm
+
+theorem avoid (hx : ∀ t, l.first t ∈ Ioo a b) (hy : ∀ t, l.second t ∈ Icc c d)
+    (hv : ∀ t, ∃ r : ℝ, 0 < r ∧ (l.V t).2 = r*v (l.first t) (l.second t))
+    (hz : ∫ t in (0:ℝ)..l.T, form₀ l A B t = 0) : False :=
+  h.avoid_scaled l (e:=1) one_ne_zero hx hy (by simpa only [one_mul] using hv) hz
 
 theorem no_period (l : ChartLoop Γ) (hx : ∀ t, l.x t ∈ Ioo a b) (hy : ∀ t, l.y t ∈ Icc c d)
     (hv : ∀ t, v (l.x t) (l.y t) = l.v t)

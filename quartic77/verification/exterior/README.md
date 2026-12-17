@@ -1,0 +1,7 @@
+# Optional lower exterior tables
+
+The [proof guide](PROOF.md) describes how the period estimates and return maps give the exterior count. Lean checks the 37 [tables](../../formal/lean/Quartic77/Upper/Exterior/Tables) for the weighted derivatives of the two lower period functions. The [error estimates](../../formal/lean/Quartic77/Upper/Exterior/SlopeResult.lean) apply throughout each contact interval. [LowerLaunch](../../formal/lean/Quartic77/Upper/Exterior/LowerLaunch.lean) combines the estimates with the sign tests in [SlopeRows](../../formal/lean/Quartic77/Upper/Exterior/SlopeRows.lean).
+
+To reproduce these sources, install `python-flint==0.9.0` and run `python -B regenerate.py --check` here. This compares all 38 generated files, allowing for different line endings, and the 19 fixed coefficients in `SlopeData.lean`. To check just one table, add `--cell 0` through `--cell 36`. Use `--output DIR` in place of `--check` to write a separate copy to a new directory.
+
+[atlas.json](atlas.json) records the subdivisions and precision choices. Contact endpoints, the five contacts per sign test, and the final slope threshold in each test are numerators over $2^{50}$. The middle and wall subdivisions use $2^{24}$. The script uses [the rational parameters](../params.py), Newton iteration and Fourier interpolation to propose polynomial coefficients. The Lean proof checks the polynomial residuals and interval coverage independently of the script.
