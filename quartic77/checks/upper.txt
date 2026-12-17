@@ -1,0 +1,32 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Recompiled 33 local modules and 3 imports from quartic75.
+
+Quartic77.Upper.confined {P : Quartic75.Dynamics.Plane} {Γ : Set Quartic75.Dynamics.Plane}
+  (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (hp : P ∈ Γ) :
+  P.2 ≠ 0 ∧ Quartic77.Upper.rad (Quartic77.Upper.xy P) < 3
+'Quartic77.Upper.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.side {Γ : Set Quartic75.Dynamics.Plane}
+  (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) : (∀ P ∈ Γ, 0 < P.2) ∨ ∀ P ∈ Γ, P.2 < 0
+'Quartic77.Upper.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.chart_loop {Γ : Set Quartic75.Dynamics.Plane}
+  (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) : Nonempty (Quartic77.Upper.ChartLoop Γ)
+'Quartic77.Upper.chart_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Loop.section_unique (l : Quartic77.Upper.Loop) {a b c s : ℝ} {J : Set ℝ} (hi : J.OrdConnected)
+  (hb : b ∈ J) (hc : c ∈ J) (pb : (a, b) ∈ Set.range l.z) (pc : (a, c) ∈ Set.range l.z)
+  (hs : ∀ (t : ℝ), (l.z t).1 = a → (l.z t).2 ∈ J → 0 < s * (l.V t).1) : b = c
+'Quartic77.Upper.Loop.section_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.few_x {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ) :
+  Quartic77.Upper.Loop.few l.T (fun t => (l.z t).1) (fun t => (l.V t).1) 6
+'Quartic77.Upper.ChartLoop.few_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.few_y {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ) :
+  Quartic77.Upper.Loop.few l.T (fun t => (l.z t).2) (fun t => (l.V t).2) 6
+'Quartic77.Upper.ChartLoop.few_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.length {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ) :
+  ∫ (t : ℝ) in 0..l.T, l.rate t ≤ 48
+'Quartic77.Upper.ChartLoop.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.box_rate {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  {P : Quartic75.Dynamics.Plane} {r t : ℝ} (hr : 0 < r) (h : dist (l.z t) P ≤ r) : l.rate t ≤ l.box P r t
+'Quartic77.Upper.ChartLoop.box_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.box_length {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (P : Quartic75.Dynamics.Plane) {r : ℝ} (hr : 0 < r) : ∫ (t : ℝ) in 0..l.T, l.box P r t ≤ 96 * r
+'Quartic77.Upper.ChartLoop.box_length' depends on axioms: [propext, Classical.choice, Quot.sound]

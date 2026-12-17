@@ -1,0 +1,108 @@
+\clearpage
+\section{Constraints on every periodic orbit of the second field}
+\label{sec:exclusion}
+
+The argument for 75 cycles in~\cite{q75} uses confinement and a length
+estimate before comparing arbitrary closed orbits with the listed returns.
+For the $m=2789$ field we can prove both preliminary estimates in Lean.
+In this section a periodic orbit is nonconstant. We require neither isolation
+nor hyperbolicity.
+
+\paragraph{Proposition.}
+Any periodic orbit lies in one of $Z>0$ and $Z<0$. Under
+$(x,y)=(X/Z,1/Z-d)$ it satisfies $x^2+y^2<3$. For a single traversal of
+its image in these coordinates,
+\[
+ \oint (|\dd x|+|\dd y|) \le 48 .
+\]
+The part of this integral taken inside any axis-parallel square of side
+$2r$ is at most $96r$. A straight segment on which every crossing by this
+orbit is transverse and in the same direction contains at most one point of
+the orbit.
+
+\paragraph{Confinement.}
+Put $R=X^2+(1-dZ)^2$. For each $s\in\{-1,1\}$ consider the closed set
+\[
+ sX\ge0,\qquad (1+sX)(R-2Z^2)\ge Z^2 .
+\]
+If it meets the orbit, $sX$ attains a maximum on the intersection. The
+first component $v_X$ of the polynomial field satisfies $v_X<-R^2/2$
+whenever $R\ge 2Z^2$. This estimate follows by bounding the homogeneous
+perturbation terms by their coefficient sums. Hence in the time direction
+$-s$ the derivative of $sX$ is $-v_X>0$.
+
+At equality in the second constraint, $Z\ne0$. Write $D=x^2+y^2$.
+Here $2\le D\le3$, and the boundary is $(1+sX)(D-2)=1$. The coefficient
+of the auxiliary one-form in direction $(-y,x)$ satisfies
+\[
+ s(x\alpha_y-y\alpha_x)\ge -0.08 .
+\]
+Indeed the contribution from $\epsilon H\,\dd y/L$ is nonnegative since
+$sx/L\ge0$ and $H>0$ here. In the remainder the term $K^*\dd Q$
+vanishes on $(-y,x)$. This leaves a small $\nu Q\,\dd K^*$ term and the
+perturbation. Using $(1+sX)^2 Z^2\le 10 Z^4$, the derivative of
+$(1+sX)(D-2)$ in direction $-s$, multiplied by $1+sX$, is
+\[
+ -v_X+2(1+sX)^2 Z^2s(x\alpha_y-y\alpha_x)
+ > (2-1.6)Z^4 .
+\]
+The orbit stays in the closed set for a short time as $sX$ increases,
+contradicting maximality. Excluding the two sets removes $Z=0$ and gives
+$D<2+1/(1+|X|)$.
+
+\clearpage
+\paragraph{Crossings.}
+By uniqueness of solutions and the least positive period we obtain a simple
+regular closed curve $z(t)=(x(t),y(t))$ of period $P$. Here is a direct
+argument for the segment assertion. By a linear change of coordinates we
+may take the segment vertical. Let $J_{r,a}$ be a smoothed step at $a$,
+increasing from zero to one on $[a-r,a+r]$. Its derivative is a normalized
+tent of radius $r$. For a square of radius $r$ centered at $(a,b)$ whose
+interior misses the curve, set
+\[
+ I(a,b)=\int_0^P J_{r,a}'(x(t))x'(t)J_{r,b}(y(t))\,\dd t .
+\]
+Shrinking the square, even with a change of center, gives the same value.
+Indeed for a nested square with steps $\widetilde J_x,\widetilde J_y$,
+the difference of the integrands is the derivative along the curve of
+$(J_{r,a}-\widetilde J_x) J_{r,b}$. This holds pointwise because at
+least one coordinate misses the interior of the larger interval.
+Thus $I$ is locally constant off the curve.
+
+Suppose two crossings $p=(a,b)$ and $q=(a,c)$ with $b<c$ have the same
+horizontal velocity sign $s$, and this holds throughout the segment.
+A convenient normal direction is
+\[
+ N(t)=\big(-y'(t)\|z(t)-p\|_\infty\|z(t)-q\|_\infty,\ x'(t)\big).
+\]
+It is vertical at both crossings, and $\det(z',N)>0$ everywhere.
+For sufficiently small $\delta>0$, $z-\delta sN$ misses the curve.
+Locally this follows from strict increase of $\det(z(t),N(u))$ in $t$
+near $u$. Simplicity and compactness keep the rest of the curve away
+and make the choice of $\delta$ uniform. The two displaced points
+$(a,B),(a,C)$ therefore have equal indices. But $B<b<C<c$.
+By compactness, the crossing sign still holds in a sufficiently thin
+strip around the original segment. Choosing $\delta$ and then $r$ small
+enough gives
+\[
+ s\big(I(a,B)-I(a,C)\big)>0 .
+\]
+The difference integrand with sign $s$ is nonnegative and strictly positive
+at $p$. This contradiction proves the assertion.
+
+\paragraph{Length.}
+After clearing $L$, the velocity components on coordinate lines are
+polynomials of degree at most five up to a factor of constant sign.
+Between any two regular intersections there must be a polynomial root,
+by the segment assertion. Thus each line has at most six regular
+intersections. Partition time into short intervals. On those where
+$x'$ never vanishes, the variation is the width of the image interval.
+The interiors of these intervals have overlap multiplicity at most six.
+On the others $|x'|$ is uniformly small as the mesh tends to zero.
+This gives variation at most $6\cdot4$ for each coordinate. Applying
+the same argument to $2r\arctan((x-a)/r)$ gives at most $48r$.
+Its derivative with respect to $x$ is at least one on $|x-a|\le r$.
+Adding the two coordinate bounds proves the local estimate.
+
+These exclusions still allow orbits outside the listed return domains.
+The proof of the proposition can be audited with \texttt{UpperAudit.lean}.

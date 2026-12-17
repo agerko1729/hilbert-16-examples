@@ -1,4 +1,4 @@
-"""Recompile the local sources used by Audit.lean and check its axiom report.
+"""Recompile the local sources used by the selected Lean audit and check its axiom report.
 
 Run from this directory via "lake env python replay.py".
 The Mathlib dependency cache is required. Local proof objects are rebuilt
@@ -33,7 +33,7 @@ def closure(target="Audit"):
         todo.extend(imports)
     return graph
 
-def compile_all(root,graph,jobs):
+def compile_all(root,graph,jobs,target="Audit"):
     pkg = ROOT / ".lake/packages"
     search = [root] + [p/".lake/build/lib/lean" for p in sorted(pkg.iterdir())]
     env = dict(os.environ,LEAN_NUM_THREADS="1",LEAN_PATH=os.pathsep.join(map(str,search)))
@@ -56,13 +56,13 @@ def compile_all(root,graph,jobs):
             for future in finished:
                 name=pending.pop(future)
                 result=future.result()
-                if name=="Audit": audit=result
+                if name==target: audit=result
                 sort.done(name)
                 print(name,flush=True)
     return audit
 
-def check_axioms(audit):
-    expected = re.findall(r"^#print axioms ([\w.]+)",source("Audit").read_text(encoding="utf-8"),re.M)
+def check_axioms(audit,target="Audit"):
+    expected = re.findall(r"^#print axioms ([\w.]+)",source(target).read_text(encoding="utf-8"),re.M)
     actual = re.findall(r"'([\w.]+)' depends on axioms:\s*\[([^\]]*)\]",audit)
     allowed = {"propext","Classical.choice","Quot.sound"}
     if not expected or [name for name,_ in actual]!=expected:
@@ -79,8 +79,11 @@ def main():
     action.add_argument("--audit-only",action="store_true",
         help="check theorem types and axioms using existing Lean objects")
     ap.add_argument("--out",type=Path,help="write a transcript to this file")
+    ap.add_argument("--upper", action="store_true",
+        help="select the orbit exclusion results in UpperAudit.lean")
     args=ap.parse_args()
-    graph=closure()
+    target="UpperAudit" if args.upper else "Audit"
+    graph=closure(target)
     if args.list:
         for name in sorted(graph):print(source(name).relative_to(ROOT.parents[2]).as_posix())
         return
@@ -89,13 +92,13 @@ def main():
     if args.audit_only:
         label="Axiom report for"
         audit=subprocess.check_output(
-            ["lean","-s65536","-j1","-DwarningAsError=true","Audit.lean"],
+            ["lean","-s65536","-j1","-DwarningAsError=true",str(module(target))],
             cwd=ROOT,encoding="utf-8")
     else:
         label="Recompiled"
         with TemporaryDirectory(prefix="audit-", dir=ROOT/".lake") as base:
-            audit=compile_all(Path(base),graph,args.jobs)
-    check_axioms(audit)
+            audit=compile_all(Path(base),graph,args.jobs,target)
+    check_axioms(audit,target)
     n75=sum(name.startswith("Quartic75")for name in graph)
     record=f"{version}\n{label} {len(graph)-n75} local modules and {n75} imports from quartic75.\n\n"+audit
     if args.out:args.out.write_text(record,encoding="utf-8",newline="\n")

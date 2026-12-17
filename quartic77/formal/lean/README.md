@@ -23,6 +23,12 @@ theorem Quartic77.Concrete.at_least_77 :
 
 **We do not have an exact count for this field.** The injection of 77 labels into orbit images has no surjectivity claim. There is no upper bound on `(cycles system).encard` in this proof.
 
+## Constraints on every orbit
+
+The [separate audit](UpperAudit.lean) checks global orbit estimates for the same concrete field. The proof starts with an arbitrary nonconstant periodic orbit. A polynomial barrier excludes the chart boundary. The lifted orbit admits a simple regular parametrization, with variation at most 48 over one traversal and a continuous majorant of integral at most $96r$ for the part in a square of side $2r$. The crossing argument uses a locally constant smoothed index and a small transverse offset. These facts do not yet imply a global upper bound on the number of cycles.
+
+Run `lake env python replay.py --upper --jobs 2` to recompile this proof independently and check its axioms. The [transcript](../../checks/upper.txt) records the hypotheses and conclusions.
+
 ## Reproduce
 
 Use the pinned Lean and Mathlib 4.30.0 toolchain and keep the sibling `quartic75` directory. From this directory run
