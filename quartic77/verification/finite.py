@@ -15,6 +15,7 @@ def check(g=None,y=None):
     out=raw(gg,m,om,y)
     assert all(abs(y)<50 for y in out) and arb(".5")<out[6]<1
     assert all(abs(y)<5 for y in om)
+    assert 0<gg[3]<1 and om[10]<0
     assert arb(".0011")<xi<arb(".0012")
     for k in ("K","Q"):
         assert g[k](arb("0.00115 +/- 0.00005"))>arb(".05")

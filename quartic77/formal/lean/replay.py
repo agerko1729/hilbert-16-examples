@@ -74,7 +74,10 @@ def check_axioms(audit):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--jobs",type=int,default=2)
-    ap.add_argument("--list",action="store_true")
+    action=ap.add_mutually_exclusive_group()
+    action.add_argument("--list",action="store_true")
+    action.add_argument("--audit-only",action="store_true",
+        help="check theorem types and axioms using existing Lean objects")
     ap.add_argument("--out",type=Path,help="write a transcript to this file")
     args=ap.parse_args()
     graph=closure()
@@ -83,11 +86,18 @@ def main():
         return
     version=subprocess.check_output(["lean","--version"],text=True).strip()
     print(version, flush=True)
-    with TemporaryDirectory(prefix="audit-", dir=ROOT/".lake") as base:
-        audit=compile_all(Path(base),graph,args.jobs)
+    if args.audit_only:
+        label="Axiom report for"
+        audit=subprocess.check_output(
+            ["lean","-s65536","-j1","-DwarningAsError=true","Audit.lean"],
+            cwd=ROOT,encoding="utf-8")
+    else:
+        label="Recompiled"
+        with TemporaryDirectory(prefix="audit-", dir=ROOT/".lake") as base:
+            audit=compile_all(Path(base),graph,args.jobs)
     check_axioms(audit)
     n75=sum(name.startswith("Quartic75")for name in graph)
-    record=f"{version}\nRecompiled {len(graph)-n75} local modules and {n75} imports from quartic75.\n\n"+audit
+    record=f"{version}\n{label} {len(graph)-n75} local modules and {n75} imports from quartic75.\n\n"+audit
     if args.out:args.out.write_text(record,encoding="utf-8",newline="\n")
     print("Axiom audit passed. Inspect the reported hypotheses for conditional results.")
 

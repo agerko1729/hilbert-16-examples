@@ -1,0 +1,78 @@
+\clearpage
+\subsection{Checking the period of a whole central oval}
+A separate calculation checks the ordinary period directly on
+the real ovals. The formal height is $s=10^{-32}w$ above contact,
+$10^{-7}\le w\le1$. Write $\mathcal P(w)$ for the nominal displacement
+divided by $\sigma\epsilon$ in the limit. Its normalization here
+includes the full angular factor $2\pi$.
+
+Parametrize the ovals in the direction
+$\theta=\pi/2+2\arctan t$ and its antipode, for $-1\le t\le1$.
+The thickness of the part closest to the cut goes to zero
+with $s$. A direct uniform polynomial approximation of its
+integrand would require high degree. We subtract a multiple of
+\[
+ \mathcal K_{\beta,r}(t)=
+ \frac{r}{(t-\beta)^2+r^2}+
+ \frac{r}{(1+\beta t)^2+r^2t^2}.
+\]
+Its integral over the whole interval is $\pi$ for $r>0$ and
+$|\beta|<1$. In fact $t\mapsto-1/t$ identifies the second
+summand with the tails of the first on the real line.
+A second subtraction integrates to zero. Use parameters
+$\beta=\beta(w)$ and $r=\sqrt w\,R(w)$, with polynomial
+$\beta,R$. This leaves a regular integrand. Its primitive
+on each of six angular intervals, the radial coordinate and
+an auxiliary primitive are represented by polynomials in the
+local coordinate and $w$.
+
+The numbers in the tables are proposals. They are tested by
+substitution in three differential identities after clearing
+denominators. The checks also cover the radial initial condition
+and the values at adjacent endpoints. The angular endpoints are
+\[
+              (-128,-70,-39,-14,14,56,128)/128 .
+\]
+At each of 24 integer arguments $w=0,\ldots,23$ we check that
+each residual has modulus at most $10^{-610}$ throughout the
+angular interval. At these larger $w$ we evaluate polynomials
+only. To pass to continuous $w$ we bound the sum of the absolute
+coefficients in $w$, weighted by successive powers of $10^{28}$.
+The divided-difference estimate in \texttt{FOInterp} bounds
+each residual and its first derivative on $[0,1]$ by
+\[
+              53^{24}10^{-610}+(52/10^{28})^{24}10^{50}
+                    <10^{-560}.
+\]
+The variables in the differential identities and the denominators
+are then controlled on the real ovals. Integration yields two
+integer polynomials $B,V$. The value and derivative errors in
+\[
+          \mathcal P(w)\simeq 2^{-2240}\big(B(w)+\pi\sqrt w\,V(w)\big)
+\]
+are each bounded by $10^{-350}$. The odd term comes from the
+exact integral of $\mathcal K_{\beta,r}$.
+
+At $x=\sqrt w$ let $P(x)$ be the product polynomial of Section~9.
+Define
+\[
+    D_{\rm L}=19\,274\,519.32986928812524068515392928,\qquad
+    R(x)=10^{320}\mathcal P(x^2)-D_{\rm L}P(x).
+\]
+On $[1/25,1]$ the coefficient tests give
+\[
+   \max(|R(x)|,|R'(x)|)\le 10^{-10}+10^{-6}x^{20}.
+\]
+Splitting each polynomial error at degree twenty is important
+for the first few small windows.
+The bounds for the true displacement in the formal first-return
+calculation allow the same twenty windows as in
+Section~\ref{sec:integer}.
+
+\paragraph{An independent check on the integer arithmetic.}
+The Lean calculation uses a substitution with base $2^{4800}$
+to multiply many angular coefficients at once. Its error bounds
+include each rounding to the grid $2^{-2240}\mathbb Z$. The script
+\texttt{full\_panels.py} repeats the integer computations with
+ordinary polynomial coefficients. See \texttt{checks/full.txt}
+for the largest coefficients at each of the six panels.

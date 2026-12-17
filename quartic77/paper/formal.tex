@@ -1,0 +1,70 @@
+\clearpage
+\section{What the cycle count means in Lean}\label{sec:lean}
+The subject of the Lean theorem is the specific field of
+Section~\ref{sec:integer}. The definitions
+\texttt{polyX raw} and \texttt{polyZ raw} give bivariate polynomials
+over $\mathbb Q$. Their evaluation at a real pair $(X,Z)$ defines
+\texttt{Concrete.system}. Both polynomials have total degree four.
+The proofs of the contact equations and reference calibration use
+the same integers and rational operations as the coefficient
+prescription. In particular the two calibrations of $t_0$ by
+a formula and by restriction to an interval coincide.
+
+\subsection{Orbit images and separation}
+The definitions of periodic orbit, cycle and hyperbolic return are
+from the \texttt{Dynamics} modules of~\cite{q75}. A periodic orbit
+is the image of a nonconstant differentiable solution
+$z\colon\mathbb R\to\mathbb R^2$ with a positive period. A cycle
+has an open neighborhood meeting no other periodic orbit image.
+A hyperbolic return has a regular transverse section and a local
+first-hit map with a fixed point and strict derivative $d>0$,
+$d\ne1$, there. Reparametrizations of a single orbit count once.
+
+The supersets used to distinguish the three groups have the
+following properties throughout each image. The inequalities
+refer to the energy and ellipse functions pulled back from
+the auxiliary chart.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Region & Ellipse function & Energy\\
+\midrule
+Divided central & positive & below $f_\tau$\\
+Whole central   & positive & above $f_\tau$\\
+Exterior        & negative & unrestricted\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each image is nonempty. Two images satisfying different rows
+cannot be equal. Within a region we use the sides of the cut,
+further energy bounds and disjoint intervals on a common first
+return section. Uniqueness of solutions implies that distinct
+images are disjoint. All these comparisons concern one field.
+No count for another field enters the sum.
+
+\subsection{From a scalar estimate to an orbit}
+For a divided central oval the formal return uses a deficit
+coordinate $h$ on either side of the cut. In this paragraph
+$h$ denotes the deficit.
+Write $P_j(h)$ for the return on side $j$ in the chosen traversal
+and $D_j=(P_j-\mathrm{id})/\sigma$. With these section and
+orientation conventions the same nominal test $B(h)$ works on
+both sides. With $N=10^{50000}$ Lean proves
+\[
+  |D_j-B|\le1/N,\qquad |D_j'-B'|\le1/N .
+\]
+At the endpoints of a bracket the signs of $B$ are opposite
+and both moduli exceed $1/N$. At interior points with
+$|B|\le1/N$ we require $|B'|>1/N$. These tests give a crossing
+of the true displacement with multiplier different from one.
+The first-return construction converts this crossing
+into a hyperbolic cycle in the polynomial plane. The exterior
+tests use the same sign principle.
+
+\paragraph{Scope.}
+The statement in \texttt{Statement.lean} expresses the lower bound
+directly using solutions of the differential equation. The formal
+proof chooses its own sections and some different brackets.
+It does not identify each solution with a particular CSV row
+or prove the stability split. None of the local tests gives
+an upper bound for the entire plane.

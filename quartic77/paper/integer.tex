@@ -44,7 +44,8 @@ Here $D>0$. The two linear equations give $K(x_-,-d)=0$
 and $f_x(\xi,-d)=0$ exactly. The quadratic $K$ has second
 root $x_+$ on the cut. We check $x_-<0<\xi<x_+$.
 
-Let $r(x)=Q(x)/A$. In the reference row $R(x)$ of
+Use $A=1-1/q$, $L_0=1-1/p$, $V=1-d^2$ and $r(x)=Q(x)/A$.
+In the reference row $R(x)$ of
 Section~\ref{sec:numerics20}, compute $I_s(z)=M_{s-1}(z,r)$ by
 \[
  M_0=1,\qquad M_n=\frac{r^n+2nz M_{n-1}}{2n+1}.
@@ -54,11 +55,11 @@ $t(z+(r-z)t^2)^n$ on $[0,1]$. Use it through $n=2789$.
 Write $\mathbf a^{(0)}$ for $\mathbf a$ with zero in the $t_0$ slot.
 Set
 \[
- b(x)=R(x)\mathbf a^{(0)},\qquad
- g=\frac{r(x_+)^{2788}-r(x_-)^{2788}}{2789},\qquad
- t_0=\frac{\rho-b(x_+)+b(x_-)}{g}.
+ R_0(x)=R(x)\mathbf a^{(0)},\quad
+ g_0=\frac{r(x_+)^{2788}-r(x_-)^{2788}}{2789},\quad
+ t_0=\frac{\rho-R_0(x_+)+R_0(x_-)}{g_0}.
 \]
-Since $0<r(x_+)<r(x_-)<1$, $g<0$. This gives
+Since $0<r(x_+)<r(x_-)<1$, $g_0<0$. This gives
 $\mathcal B_+=\rho A^{m-1}$ by identity. The replacement of $t_0$
 changes the input by less than $10^{-390}$. Finally convert the
 normalized controls to original controls as in Section~4.3

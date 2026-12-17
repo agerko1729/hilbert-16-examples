@@ -4,7 +4,7 @@
 
 The computer-assisted argument gives **at least 77 distinct hyperbolic limit cycles of one quartic**. It works for each of two explicitly prescribed rational fields. It gives no upper bound. Of the 77 exhibited cycles, 39 attract and 38 repel.
 
-**Lean currently proves at least 34 for the integer-exponent field.** The [unconditional theorem](formal/lean/Quartic77/ThirtyFour.lean) counts 14 central pairs and 3 annular pairs. The theorem for 77 is still conditional on estimates for three families of integrals. There is no exact-count theorem. See the [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt). This work was produced with OpenAI Codex and has not been externally peer reviewed.
+**Lean currently proves at least 54 for the integer-exponent field.** The [unconditional theorem](formal/lean/Quartic77/Conclusion.lean) counts 28 divided central cycles, 6 annular cycles and 20 whole central cycles. Seven further pairs and nine peak cycles remain conditional in Lean. See the [statement in terms of periodic solutions](formal/lean/Quartic77/Statement.lean), [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt). This work was produced with OpenAI Codex and has not been externally peer reviewed.
 
 ## Two explicit examples
 

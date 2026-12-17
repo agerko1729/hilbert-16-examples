@@ -6,7 +6,7 @@
 
 The computer-assisted proof gives at least 77 hyperbolic cycles for each of two explicitly specified rational quartics. Of the 77, 39 attract and 38 repel. The second prescription uses an integer exponent and a rational recurrence. The paper gives no upper bound.
 
-**Lean proves at least 34 for the second field.** The theorem for 77 still requires estimates for three families of integrals. The work was produced with OpenAI Codex and has not been externally peer reviewed.
+**[Lean proves at least 54](quartic77/formal/lean/Quartic77/Conclusion.lean) for the second field.** The proof for 77 in Lean still needs seven divided central pairs and nine peak cycles. The work was produced with OpenAI Codex and has not been externally peer reviewed.
 
 ## A planar quartic vector field with exactly 75 limit cycles
 

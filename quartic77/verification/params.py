@@ -34,7 +34,7 @@ def parameters():
     q=(U(xm)**2*m*xi-bp)/det
     xp=2*c*e*d*(q-p)/(p*c**2+q*e**2)-xm
     ell,A=1-1/p,1-1/q
-    assert abs(det)>arb('1e-5')
+    assert det>arb('1e-5')
     assert abs(p-z['p'])<arb('1e-402') and abs(q-z['q'])<arb('1e-402')
     assert xm<0<xi<xp and 0<ell<Q(xp)<Q(xm)<A<1
     def base(x):

@@ -74,8 +74,9 @@ For the two specified fields we give computer-assisted proofs.
 Sections~1--5 prove the existence and multiplicity results.
 Sections~\ref{sec:specified}--\ref{sec:finiteother} prove
 the count for the first field. Section~\ref{sec:integer}
-gives the revised bounds for the second. Section~\ref{sec:verify}
-describes the interval checks and the limits of the Lean verification.
+gives the revised bounds for the second. Section~\ref{sec:lean}
+outlines the formal argument. Section~\ref{sec:verify}
+lists the verification steps and their scope.
 
 \newpage
 \input{core77}
@@ -89,6 +90,8 @@ describes the interval checks and the limits of the Lean verification.
 \input{stableclip}
 \input{last}
 \input{integer}
+\input{formal}
+\input{whole}
 \clearpage
 \section{Verification and provenance}
 \label{sec:verify}
@@ -142,12 +145,11 @@ the integer inputs in Lean and Python.
 The Lean project defines the second field. It proves its two
 degrees, its projective formula, the contact equations, the
 moment identity and the exact reference calibration.
-The theorem \texttt{Concrete.at\_least\_34} counts fourteen
-central pairs and three annular pairs without hypotheses.
-The Lean theorem for 77 still requires integral estimates
-for seven more central pairs, nine peak cycles and twenty
-whole ovals. The analytic and interval proof supplies
-the argument for these 43 cycles. See
+The theorem \texttt{Concrete.at\_least\_54} counts fourteen
+central pairs, three annular pairs and twenty whole ovals
+without hypotheses. Seven further pairs and nine peak cycles
+still require integral estimates in Lean.
+The analytic and interval argument covers all 77. See
 \texttt{formal/lean/Audit.lean} for the checked statements and axioms.
 The work, including this manuscript and the code, was produced
 with OpenAI Codex and has not been externally peer reviewed.

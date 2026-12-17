@@ -42,3 +42,24 @@ import Quartic77
 #print axioms Quartic77.Concrete.lower_of_remaining
 #check Quartic77.Concrete.at_least_34
 #print axioms Quartic77.Concrete.at_least_34
+#check Full77.period_checked
+#print axioms Full77.period_checked
+#check Full77.twenty
+#print axioms Full77.twenty
+#check Quartic77.Concrete.at_least_54
+#print axioms Quartic77.Concrete.at_least_54
+#check Quartic77.Concrete.limit_cycles_54
+#print axioms Quartic77.Concrete.limit_cycles_54
+#check Quartic77.Concrete.disjoint_cycles_54
+#print axioms Quartic77.Concrete.disjoint_cycles_54
+#check Quartic77.quartic_example_54
+#print axioms Quartic77.quartic_example_54
+
+-- These two type checks would fail if the bounds required extra inputs.
+example : (54 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard :=
+  Quartic77.Concrete.at_least_54
+example : Quartic77.HasQuarticWithCycles 54 := Quartic77.quartic_example_54
+
+#print Quartic77.evaluatePair
+#print Quartic77.PeriodicSolution
+#print Quartic77.HasQuarticWithCycles
