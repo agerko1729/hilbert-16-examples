@@ -1,6 +1,6 @@
 # Lean verification for the integer-exponent quartic
 
-[ODE statement](Quartic77/Statement.lean) · [Proof of the count](Quartic77/Conclusion.lean) · [Field](Quartic77/Concrete.lean) · [Theorem types and axioms](../../checks/lean.txt)
+[ODE statement](Quartic77/Statement.lean) · [Proof of the count](Quartic77/Conclusion.lean) · [Field](Quartic77/Concrete.lean) · [Theorem types and axioms](../../checks/lean.txt) · [Kernel replay](../../checks/replay.md)
 
 **Lean proves a lower bound of 77.** The integer-exponent quartic of Section 11 has at least 77 distinct hyperbolic limit cycles. The main theorem has no hypotheses.
 
