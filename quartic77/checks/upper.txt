@@ -1,5 +1,5 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Recompiled 33 local modules and 3 imports from quartic75.
+Recompiled 74 local modules and 3 imports from quartic75.
 
 Quartic77.Upper.confined {P : Quartic75.Dynamics.Plane} {Γ : Set Quartic75.Dynamics.Plane}
   (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (hp : P ∈ Γ) :
@@ -30,3 +30,42 @@ Quartic77.Upper.ChartLoop.box_rate {Γ : Set Quartic75.Dynamics.Plane} (l : Quar
 Quartic77.Upper.ChartLoop.box_length {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
   (P : Quartic75.Dynamics.Plane) {r : ℝ} (hr : 0 < r) : ∫ (t : ℝ) in 0..l.T, l.box P r t ≤ 96 * r
 'Quartic77.Upper.ChartLoop.box_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.vanishes {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ) :
+  ∫ (t : ℝ) in 0..l.T, l.Rerr t = 0
+'Quartic77.Upper.ChartLoop.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.oscJ {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ) (u v : ℝ) :
+  |l.sumJ v - l.sumJ u| ≤ 5000000000 * Cap77.eps
+'Quartic77.Upper.ChartLoop.oscJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.clearance {Γ : Set Quartic75.Dynamics.Plane} {P : Quartic75.Dynamics.Plane}
+  (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (hP : P ∈ Γ) :
+  Quartic77.Upper.Clear.dec 36001 < Quartic77.Upper.Clear.mass (Quartic77.Upper.xy P).1 (Quartic77.Upper.xy P).2
+'Quartic77.Upper.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.safe {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (t : ℝ) :
+  Quartic77.Upper.Clear.Safe (l.x t) (l.y t)
+'Quartic77.Upper.ChartLoop.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Clear.Safe.lowerQ {x y : ℝ} (h : Quartic77.Upper.Clear.Safe x y) :
+  Quartic77.Upper.Clear.dec 13 < Quartic77.Upper.Clear.Q x y
+'Quartic77.Upper.Clear.Safe.lowerQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Clear.Safe.lowerK {x y : ℝ} (h : Quartic77.Upper.Clear.Safe x y) :
+  Quartic77.Upper.Clear.dec 36002 < |Quartic77.Upper.Clear.K x y|
+'Quartic77.Upper.Clear.Safe.lowerK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Clear.Safe.lowerKs {x y : ℝ} (h : Quartic77.Upper.Clear.Safe x y) :
+  Quartic77.Upper.Clear.dec 36003 < |Quartic77.Upper.Clear.Ks x y|
+'Quartic77.Upper.Clear.Safe.lowerKs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Clear.Safe.lowerH {x y : ℝ} (h : Quartic77.Upper.Clear.Safe x y) :
+  Quartic77.Upper.Clear.dec 36003 < |Quartic77.Upper.Clear.H x y|
+'Quartic77.Upper.Clear.Safe.lowerH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Clear.Safe.floor {x y : ℝ} (h : Quartic77.Upper.Clear.Safe x y) :
+  -(119 / 4) < Quartic77.Upper.Clear.energy x y
+'Quartic77.Upper.Clear.Safe.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Clear.Safe.ceiling {x y : ℝ} (h : Quartic77.Upper.Clear.Safe x y) : Quartic77.Upper.Clear.energy x y < 0
+'Quartic77.Upper.Clear.Safe.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.energy_osc {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (t u : ℝ) :
+  |Quartic77.Upper.Clear.energy (l.x t) (l.y t) - Quartic77.Upper.Clear.energy (l.x u) (l.y u)| ≤ 10 ^ 50000 * Cap77.eps
+'Quartic77.Upper.ChartLoop.energy_osc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.regions {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) :
+  (∀ (t : ℝ), 0 < Quartic77.Upper.Clear.K (l.x t) (l.y t)) ∨ ∀ (t : ℝ), Quartic77.Upper.Clear.K (l.x t) (l.y t) < 0
+'Quartic77.Upper.ChartLoop.regions' depends on axioms: [propext, Classical.choice, Quot.sound]

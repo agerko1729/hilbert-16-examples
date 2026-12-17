@@ -1,4 +1,4 @@
-import Quartic77.Upper.Length
+import Quartic77.Upper.Height
 
 /-! Scope of the orbit exclusions for the rational second example. -/
 
@@ -20,3 +20,27 @@ import Quartic77.Upper.Length
 #print axioms Quartic77.Upper.ChartLoop.box_rate
 #check Quartic77.Upper.ChartLoop.box_length
 #print axioms Quartic77.Upper.ChartLoop.box_length
+#check Quartic77.Upper.ChartLoop.vanishes
+#print axioms Quartic77.Upper.ChartLoop.vanishes
+#check Quartic77.Upper.ChartLoop.oscJ
+#print axioms Quartic77.Upper.ChartLoop.oscJ
+#check Quartic77.Upper.clearance
+#print axioms Quartic77.Upper.clearance
+#check Quartic77.Upper.ChartLoop.safe
+#print axioms Quartic77.Upper.ChartLoop.safe
+#check Quartic77.Upper.Clear.Safe.lowerQ
+#print axioms Quartic77.Upper.Clear.Safe.lowerQ
+#check Quartic77.Upper.Clear.Safe.lowerK
+#print axioms Quartic77.Upper.Clear.Safe.lowerK
+#check Quartic77.Upper.Clear.Safe.lowerKs
+#print axioms Quartic77.Upper.Clear.Safe.lowerKs
+#check Quartic77.Upper.Clear.Safe.lowerH
+#print axioms Quartic77.Upper.Clear.Safe.lowerH
+#check Quartic77.Upper.Clear.Safe.floor
+#print axioms Quartic77.Upper.Clear.Safe.floor
+#check Quartic77.Upper.Clear.Safe.ceiling
+#print axioms Quartic77.Upper.Clear.Safe.ceiling
+#check Quartic77.Upper.ChartLoop.energy_osc
+#print axioms Quartic77.Upper.ChartLoop.energy_osc
+#check Quartic77.Upper.ChartLoop.regions
+#print axioms Quartic77.Upper.ChartLoop.regions

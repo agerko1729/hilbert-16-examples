@@ -21,7 +21,7 @@ orbit is transverse and in the same direction contains at most one point of
 the orbit.
 
 \paragraph{Confinement.}
-Put $R=X^2+(1-dZ)^2$. For each $s\in\{-1,1\}$ consider the closed set
+Put $R=X^2+(1-dZ)^2$ and $H=QK^*-\sigma T$. For each $s\in\{-1,1\}$ consider the closed set
 \[
  sX\ge0,\qquad (1+sX)(R-2Z^2)\ge Z^2 .
 \]
@@ -104,5 +104,117 @@ the same argument to $2r\arctan((x-a)/r)$ gives at most $48r$.
 Its derivative with respect to $x$ is at least one on $|x-a|\le r$.
 Adding the two coordinate bounds proves the local estimate.
 
-These exclusions still allow orbits outside the listed return domains.
-The proof of the proposition can be audited with \texttt{UpperAudit.lean}.
+\clearpage
+\subsection*{Exclusion of both conics}
+Put $\ell=|L|$, $w=\ell^{m\epsilon}$ and $z=\max(Q,0)$. Here $m=2789$.
+The following bounds hold everywhere on any nonconstant periodic orbit
+of the second field.
+\[
+   w z^m |K| > 10^{-36001},\qquad Q>10^{-13},\qquad
+   |K|>10^{-36002},\qquad |K^*|,\,|H|>10^{-36003}.
+\]
+In particular the orbit stays wholly inside the ellipse or wholly
+between the conics. For $E_0=\log Q+\nu\log|K|+\epsilon\log\ell$,
+\[
+             -29.75<E_0<0,\qquad
+             \operatorname{osc} E_0\le 10^{50000}\epsilon .
+\]
+
+\paragraph{Vanishing integral.}
+Write $\rho=\omega^*+\epsilon b\,\dd x$. As in~\cite{q75} let
+\[
+ J=w z^{m-1}H,\qquad
+ \mathcal R=w z^{m-2}\big[Q(\rho-\nu\,\dd T)-(1-\nu)T\,\dd Q\big].
+\]
+Even across $Q=0$, differentiation along a solution gives
+$\dd J=m\sigma\mathcal R$. Thus $\oint\mathcal R=0$. On the disk
+$w\le3$, both coefficients of the bracket are bounded by $10^4$
+in magnitude, and $|J-wz^m K|\le3300\epsilon$. By the length estimate
+$\operatorname{osc}J\le5\cdot10^9\epsilon$.
+Consequently, if the first asserted bound fails anywhere then
+$w z^m|K|\le g=10^{-36000}$ everywhere. Assume this for the remainder
+of the exclusion argument.
+
+\paragraph{Forcing one passage.}
+Set $k=10^{-9}$ and $u=10^{-30300}$. Wherever $Q\ge10^{-3}$ and
+$|K|\ge k$, we have $\ell<\epsilon^2$, since otherwise $w\ge1/2$.
+Removing the common positive speed factor, we obtain
+$|x'|>10^8$ and $|y'|\le1000$ there, with $x'$ of sign $-LK$.
+Every orbit reaches $Q\ge10^{-3}$, by the strict negativity of
+$v_X$ when $Z^2\le (501/500)R$. If $K<-k$ everywhere, take a
+maximum of $Q$. Here $|x|\ge.01$, so $xx'+yy'=0$ is impossible.
+If $K>k$ everywhere, $Q\ge.01$ and $x'$ cannot vanish.
+
+In the band $|K|\le k$ we have $Q\ge.01$. If $\ell\ge u$, this
+gives $|K|\le u$. If $\ell\le u$, factoring $K(x,-d)$ places $x$
+within $|K|+50u$ of one of the two roots $x_-,x_+$.
+The signs of $y'$ at these ends are opposite. On $|K|=k$,
+following the orbit in the direction of increasing $\ell$ decreases
+$|K|$. Hence the maximum of $\ell$ in the band exceeds $u$.
+
+On $\ell\ge u$ in the band, $xy'-yx'<0$. An entire orbit there
+would have $y\ne0$, since otherwise its minimum $y$ would lie
+between $-d$ and zero, where $y'\ne0$. But then $x/y$ could
+have no extremum. Thus $\min(\ell-u,k-|K|)$ takes both signs.
+Its zeros all have $\ell=u$ and lie within $51u$ horizontally of
+a root. By the segment assertion there is at most one crossing
+at each end. There is therefore exactly one regular passage,
+with $\ell\ge u,\ |K|\le u$, joining opposite ends.
+
+\clearpage
+\paragraph{The rest of the orbit.}
+We replace a sum over small rectangles by a logarithmic variation
+estimate. Put $C=wz^{m-2}$. Splitting at $z=10^{-14}$ gives
+$C|K|\le ku$, using $w z^m|K|\le g$ above that threshold.
+At every point outside the regular passage, some $j\in\{-,+\}$
+satisfies
+\[
+   C|x-x_j|\le200u,\qquad C|y+d|\le200u .
+\]
+Indeed at $|K|\ge k$ we have $C\le u$. Otherwise $\ell\le u$
+and the cut factorization applies. For a coordinate $t$ and center
+$a$ write $P_a(t)=\operatorname{arsinh}((t-a)/u)$. Then
+\[
+   P_a'(t)=\frac{1}{\sqrt{u^2+(t-a)^2}}\ge \frac{1}{u+|t-a|}.
+\]
+Since $C\le3$, the contribution of $\mathcal R$ outside the passage
+is bounded by $3\cdot10^6 u$ times the sum of the variations of
+$P_{x_-}(x), P_{x_+}(x), P_{-d}(y)$. Each is at most
+$5\cdot10^6$ by the six-crossing bound and $|P_a|\le400000$.
+The two intervals before and after the passage each contribute
+less than $10^{14}u$. By the vanishing integral the passage
+contributes at most $2\cdot10^{14}u$ in magnitude.
+
+\paragraph{Comparison with the reference.}
+Write $A=1-1/q,\ B=1-1/p$, and use
+$z_U(t)=A-(q-p)t^2/q,\ z_W(t)=B+(q-p)t^2/p$.
+In terms of the coefficients $A_{i,j}$ of $A_i$, put
+\[
+  v_U(t)=t^{m-1}\big[A_{2,0}+(A_{2,1}+A_{2,2}A)t\big],
+  \qquad
+  v_W(t)=t^{m-1}\big[A_{1,0}+(A_{1,1}+A_{1,2}B)t\big].
+\]
+Let $g_\omega$ be the coefficient of $-\dd K$ in $\omega$. Use
+the following extension of the primitive from the ellipse.
+\[
+ \begin{aligned}
+ \mathcal P(x,y)={}&\int_0^W v_W(z_W(t))\,\dd t
+       -\int_0^U v_U(z_U(t))\,\dd t-\nu Q^{m-1}T\\
+       &-K Q^{m-1}\left[g_\omega+
+          \tfrac12 Q(A_{1,2}W/p-A_{2,2}U/q)\right].
+ \end{aligned}
+\]
+Since $Q=z_U(U)+K/q=z_W(W)+K/p$, the last term matches the
+normal derivative on the ellipse. On the passage each coefficient
+of $\mathcal R-\dd\mathcal P$ has magnitude at most $10^8 u$.
+Moving either endpoint to the exact cut root changes $\mathcal P$
+by at most $10^{10}u$. Hence the difference between root values
+has magnitude at most $10^{15}u$. But the moment identity and
+exact calibration give
+\[
+  \mathcal P(x_+,-d)-\mathcal P(x_-,-d)
+       = A^{2788}10^{-30000}\ge10^{-30140}.
+\]
+This contradiction proves clearance. Taking logarithms of $w Q^m|K|$
+and using the bound on $\operatorname{osc} J$ gives the estimates
+for $E_0$. See \texttt{UpperAudit.lean} for the formal statements.
