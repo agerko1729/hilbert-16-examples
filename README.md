@@ -1,5 +1,13 @@
 # Examples for Hilbert's sixteenth problem
 
+## Two rational quartics with at least 77 hyperbolic limit cycles
+
+[Read the paper](quartic77/quartic77.pdf) · [Browse the 77 brackets](quartic77/verification/integer77.csv) · [Reproduce the checks](quartic77/README.md) · [Inspect the Lean statements](quartic77/checks/lean.txt)
+
+The computer-assisted proof gives at least 77 hyperbolic cycles for each of two explicitly specified rational quartics. Of the 77, 39 attract and 38 repel. The second prescription uses an integer exponent and a rational recurrence. The paper gives no upper bound.
+
+**The Lean count is conditional.** The proofs cover the second field's degree and reference calibration, the tangency models and the count given estimates for the actual returns. The analytic and interval argument for those estimates remains outside Lean. The work was produced with OpenAI Codex and has not been externally peer reviewed.
+
 ## A planar quartic vector field with exactly 75 limit cycles
 
 [Read the paper](quartic75/quartic75.pdf) · [Download the arXiv source](quartic75/quartic75-arxiv.zip) · [Browse the 75 cycles](quartic75/cycles.csv) · [Reproduce the proof](quartic75/README.md)

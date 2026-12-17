@@ -1,0 +1,364 @@
+\section{An explicit bound for passage along the cut}\label{sec:passage77}
+
+The estimate below uses a short transverse flow on the regular parts
+of a contour. It avoids any exponential dependence on the travel
+time close to the cut. We adapt the three graph coordinates of the
+75-cycle construction and estimate the displacement only.
+
+Put \(f=\log Q+m^{-1}\log|K|,\ F=m^{-1}\log|h|\) and
+\(E=\log Q+m^{-1}\log|K^*|+\epsilon\log|L|\). Use the orbit equation
+\[
+ \mathrm d E=\sigma\Theta,\qquad
+ \Theta=\frac{\omega^*+\epsilon b\,\mathrm d x-T\,\mathrm d f^*}
+                  {QK^*-\sigma T},\qquad
+ \psi=\frac{\omega-T\,\mathrm d f}{QK},
+ \qquad f^*=E-\epsilon\log|L|.
+\]
+Let \(f_-,f_\tau,f_+\) be the respective maxima of \(f\) on the
+left, middle and right open intervals obtained by cutting
+\(\{Q>0,L=0\}\) at the two zeros of \(K\). Write \(\xi\) for
+the central maximizer. Put
+\[
+ r_j^2=1-\frac{m}{m+1}(1-1/j),\qquad
+ M_j=\log(1-r_j^2)+m^{-1}\log(jr_j^2-1)\quad (j=p,q).
+\]
+
+\paragraph{Range and conclusion.}
+Assume \(1.01<p<1.1,\ 10<q<11,\ 2788<m<2790,\ .2<d<.3\),
+\(c,e>0,\ c^2+e^2=1,\ c/\sqrt q-d>.001\).
+On the cut assume \(K(0,-d)>0\) and \(W<-.01,\ W>.01\) at
+the left and right zeros of \(K\), respectively.
+Require \(M_p<\min(f_-,f_+)\).
+For \(0<\delta\le10^{-100}\) take \(|h|\ge\delta\),
+\(0<\epsilon\le\delta^{1000}\) and
+\(0<|\gamma|\le\delta^{-1}\), with \(\sigma=\epsilon\gamma\).
+In either rotated coordinate system bound all polynomial
+coefficients of \(\omega,\ (\omega^*-\omega)/\epsilon,\ T,\ b\)
+and \((K^*-K)/\epsilon\) by \(\delta^{-1}\) in absolute value
+and their degrees by five.
+
+In \(Q>0,\ \operatorname{sign}K=\operatorname{sign}h\)
+use the following boundaries of \(\{f\ge F\}\), clipped to
+the indicated side of \(L=0\) and oriented counterclockwise.
+\begin{itemize}
+\item With \(h>0,\ F\le f_\tau-\delta\), take either side.
+\item With \(h<0,\ F\le M_p-\delta\), take either side of the annulus.
+\item With \(h<0,\ M_p+\delta\le F\le M_q-\delta\), take the
+\(L<0\) part of the \(W<0\) disk if \(F\le f_- -\delta\).
+Take the whole \(W>0\) oval if \(F\ge f_++\delta\).
+\end{itemize}
+There is no required gap at a tangency on the unused disk.
+
+For \(h>0\) take the section \(x=\xi,\ |L|>\delta^6\) on the
+specified side. For \(h<0\) take \(U=0,\ W>r_q\) on the upper
+side and \(U=0,\ W<-r_q\) on the lower side. Start from \(E=F\)
+near the corresponding mark \(f=F\). There is a transverse first
+return, in reversed time if needed. With \(\Delta(F)\) the
+displacement in \(E\) and \(\Gamma(F)\) the indicated boundary,
+\begin{equation}\label{eq:passage77}
+ \left|\Delta(F)/\sigma-\int_{\Gamma(F)}\psi\right|<\delta^{39}.
+\end{equation}
+On every such interval of levels the return is locally analytic.
+Every clipped traversal reaches \(|L|=\epsilon^2\).
+In particular opposite strict endpoint signs of the integral
+with absolute values greater than \(\delta^{39}\) give a limit cycle.
+No estimate of its multiplier is needed for this conclusion.
+
+\paragraph{Application to the brackets.}
+One may take \(\delta=\lambda^{10}\), \(\lambda=10^{-10^6}\),
+and any positive \(\epsilon\le\lambda^{10000}\).
+Indeed \(e^F\ge10^{-400}\) gives
+\(|h|\ge10^{-400\cdot2790}>\delta\).
+At the small central brackets \(f_\tau-F=v^2\ge\lambda^4\).
+For the exterior brackets the gaps are much larger. Here are
+coarse checks valid with errors of \(10^{-10}\) on the geometry
+entries of \texttt{center.json} and on \(m\). Write \(A=1-1/q\)
+and \(j(F)=m(F-\log A)-\log(qA/m)\). Direct substitution gives
+\begin{gather*}
+ .012<e^{M_p}<.014,\qquad .04<e^{f_+}<.06,\qquad e^{f_\tau}>.91,\\
+ e^{M_q}>.89,\qquad j(f_-)>-1.836,\qquad j(M_q)>-1.01 .
+\end{gather*}
+For the right maximum use \(x=.932953\) for the lower bound and
+\(Q<.05,\ |K|<11\) on that interval for the upper bound.
+For the central maximum use \(x=0\). At \(x=-.1247\)
+one has \(Q>.90412669,\ -K>.003027,\ A<.90468355\), so
+\[
+ j(f_-)\ge2790\log(.90412669/.90468355)
+                  +\log(.003027\cdot2788/9.492)>-1.836 .
+\]
+Also \(j(M_q)=(m+1)\log(m/(m+1))\).
+The low brackets have \(e^F<.006\). The intermediate ones
+have \(.016<e^F<.8\). The high brackets have \(e^F>.8\)
+and \(j\le0\) for \(h>0\), \(j\le-1.84\) for \(h<0\).
+These bounds imply all the required level gaps, including those
+for the high whole oval. The resulting error in
+\eqref{eq:passage77} is less than \(\lambda^{390}\).
+
+\paragraph{Geometry and bounds used in the proof.}
+Strict concavity of \(f\) in the inner ellipse gives a convex
+disk for positive levels. For negative levels put
+\(J=p\cos^2\theta+q\sin^2\theta\) in principal polar coordinates.
+The maximum on each ray occurs at radius \(r_J\), and increases
+strictly with \(J\) by the expression \(Q^m(J(1-Q)-1)\) for
+\(|h|\). Thus the negative superlevel set is an annulus below
+\(M_p\) and two disks above it. The cut restriction \(f_w\) is
+strictly concave on each interval, as a positive combination of
+logarithms of absolute distances to four distinct roots.
+Its outer intervals belong to opposite signs of \(W\).
+Below \(M_p\) the two cut segments each join the inner and outer
+boundary ovals. This holds at very low levels by convergence to
+the conics and persists by transversality. The peak marks are on
+the claimed sides by \(c/\sqrt q-d>.001\).
+
+Each full level and each cut segment has \(Q,|K|\ge\delta/11\),
+since \(Q^m|K|\ge\delta\) and \(Q\le1,\ |K|\le11\).
+Use the following bounds throughout their \(\delta^4\)-neighborhoods,
+\[
+ |\mathrm d f|\le\delta^{-2},\quad |D^2 f|\le\delta^{-3},
+ \quad \|\psi\|_{C^1}\le\delta^{-7},\quad
+ |\Theta-\psi|+\|f^*-f\|_{C^1}\le\epsilon\delta^{-15}.
+\]
+Indeed \(Q,|K|,|K^*|\ge\delta/30\) there. The first two derivatives
+and values of \(Q,K\) are bounded by 200, and those of the other
+polynomials by \(10^6\delta^{-1}\) by summing monomials at
+coordinate moduli at most two. With \(D_0=QK,\ D_1=QK^*-\sigma T\)
+we have \(|D_i|>\delta^2/2000\) and
+\(|D_1-D_0|<10^9\epsilon\delta^{-2}\).
+For the bounds apply the quotient rule, using
+\[
+ f^*-f=m^{-1}\log(1+(K^*-K)/K),\qquad
+ D_1(\Theta-\psi)=\omega^*-\omega+\epsilon b\,\mathrm d x
+ -T\,\mathrm d(f^*-f)-(D_1-D_0)\psi .
+\]
+On one side of the cut, set \(r=|L|\). The orbit equation becomes
+\[
+ \mathrm d f+\epsilon\,\mathrm d r/r=R,\qquad
+ R=\sigma\Theta-\mathrm d(f^*-f),\qquad |R|\le\epsilon\delta^{-16}.
+\]
+
+On each full level \(|\nabla f|>\delta^2\).
+For \(K>0\) the radial derivative has modulus at least twice
+the radius, and the ball of radius \(.01\) has \(f>-.01>f_\tau\).
+For \(K<0\), if the gradient bound failed, choose the larger
+coordinate in modulus, necessarily \(>1/6\), call its coefficient
+in \(1-K\) by \(j\), and denote the other coordinate and coefficient
+by \(z,i\). The two components of the gradient give
+\[
+ |K+jQ/m|\le 3\delta^2 Q|K|,\qquad
+ |z|\,|K+iQ/m|\le\delta^2 Q|K|/2.
+\]
+Hence \(jQ/(2m)<|K|<2jQ/m\).
+Since \(J(1-Q)=1+|K|\), this implies \(Q>10^{-4},\ |K|>10^{-8}\).
+By subtraction \(|z|<10^4\delta^2\). Substitution into
+\(K+jQ/m=1-j+j(1+1/m)Q+(j-i)z^2\)
+then puts the point within \(10^6\delta^2\) of the axis critical
+point of radius \(r_j\) with the same coordinate sign.
+On the joining segment \(|\nabla f|<10^{12}\) by the last
+lower bounds on \(Q,|K|\). This contradicts \(|F-M_j|\ge\delta\).
+
+The total length of the full level curves is at most 32.
+In each quadrant use \(Q\) as parameter and
+\[
+ (q-p)U^2=q-1-qQ+hQ^{-m},\qquad
+ (q-p)W^2=1-p+pQ-hQ^{-m}.
+\]
+Both right sides are monotone for positive \(h\). For negative
+\(h\) they are strictly concave and strictly convex, respectively.
+Their simultaneous nonnegativity gives at most two intervals.
+On each the variation of each coordinate is at most two.
+
+\paragraph{Contacts and sections.}
+Set \(\eta=\delta^{60}\). In a cut segment \([a,b_1]\) the
+endpoints have slopes \(f_w'(a)\ge\delta/2\) and
+\(f_w'(b_1)\le-\delta/2\) by the chords to the maximum.
+Wherever \(|f_w-F|\le\delta/2\) on either branch the slope
+has modulus at least \(\delta/4\) by the same argument.
+Endpoint separation is at least \(2\delta^3\) by the gradient
+bound on the segment. Endpoints on different segments are
+separated by at least \(.02\) by their values of \(W\).
+
+A level point in \(0\le r\le3\eta\) projects to the same conic
+region on the cut, with height changed by at most
+\(3\eta\delta^{-2}\). For a negative disk, the opposite cut
+interval is excluded by its \(W\) clearance. For a full upper
+oval there is no such point by the gap above \(f_+\).
+Otherwise the projected abscissa is within \(20\eta\delta^{-3}\)
+of an endpoint. In the rectangle of half-width \(\delta^{10}\)
+about each endpoint and height \(3\eta\), the Hessian bound
+ensures \(|f_x|\ge\delta/3\) with the endpoint sign.
+The level arc is a unique graph in \(r\) there, extending to
+\(3\eta\) since \(|\mathrm d x/\mathrm d r|\le3\delta^{-3}\).
+
+For \(h>0\) and \(|x-\xi|\le\delta^{80}\), the cut height
+exceeds \(F+\delta/2\). Concavity in \(y\) gives one level graph
+on each side, with \(|f_y|\ge\delta/4\) by the chord to the cut
+and \(r\ge\delta^3/2\) by the gradient bound along that chord.
+For \(h<0\) the strip \(|U|\le\delta^{80}\) on the full level
+has \(|f_U|\le\delta^{78}\), \(|f_W|>\delta^2/2\).
+Every graph there continues to the axis with
+\(|\mathrm d W/\mathrm d U|<1\) by compactness and transversality.
+The two marks of each sign of \(W\) there are on opposite
+sides of \(|W|=r_q\), with distances at least \(\delta^3\)
+by the gradient bound along the radial interval to the peak.
+Only the outer mark of the chosen sign belongs to the section.
+It has \(r>.001\).
+
+On the section within distance \(\delta^{10}\) of the nominal
+mark, \(r>\delta^4\), and the section derivative of \(f\)
+retains its sign and modulus \(>\delta^4\).
+There \(\|E-f\|_{C^1}<\epsilon\delta^{-16}\).
+Thus \(E=F\) has a unique solution in this neighborhood,
+within \(2\epsilon\delta^{-20}\) of the nominal mark.
+
+\paragraph{Regular portions.}
+Parametrize each full level curve by oriented arclength \(s\)
+as \(z(s)\). Let \(\Xi(s,w)\) be the flow for time \(w\)
+from \(z(s)\) of \(N=\nabla f/|\nabla f|^2\).
+On the \(\delta^8\)-neighborhood of the curve,
+\(|N|\le\delta^{-3}\) and \(\|DN\|\le\delta^{-9}\) by the
+gradient and Hessian bounds. For \(|w|\le\delta^{300}\) the
+flow stays in this neighborhood and \(f(\Xi)=F+w\).
+The coordinates are unique modulo the oval length, by reversing
+the flow. The short-time variational equation gives
+\[
+ |\Xi-z|\le\delta^{-3}|w|,\quad |\Xi_w|\le\delta^{-3},
+ \qquad |\Xi_s-z'|\le e^{\delta^{-9}|w|}-1
+                              \le2\delta^{-9}|w|.
+\]
+The initial mark projects onto the unique nominal graph near
+the section by this flow for time \(-(f-F)\).
+
+On nominal arcs with \(r\ge\eta/2\) the chart has \(r>\eta/3\).
+Write \(S=R-\epsilon\,\mathrm d r/r\). The orbit is a graph with
+\[
+ \frac{\mathrm d w}{\mathrm d s}
+      =\frac{S(\Xi_s)}{1-S(\Xi_w)},\qquad
+ |S|\le\epsilon\delta^{-62},\qquad
+ |\mathrm d w/\mathrm d s|\le\epsilon\delta^{-64}.
+\]
+While \(|w|\le\delta^{400}\), the trajectory and its \(s\)
+derivative differ from \(z,z'\) by less than \(\delta^{380}\).
+We verify this height bound below. At a crossing of \(r=\eta\)
+the nominal derivative of \(r\) has modulus at least \(\delta^4\)
+throughout the patch \(\eta/2\le r\le2\eta\), by the bound on
+\(|f_x|/|\nabla f|\). At a section crossing the derivative of
+the section-defining coordinate has modulus at least
+\(\delta^5\) throughout its strip. Each perturbed crossing
+therefore exists uniquely, extending along the nominal graph
+past the crossing if necessary. Its \(s\) changes by less than
+\(\delta^{370}\). The displacement bound excludes further
+crossings outside the corresponding patches and strips.
+In particular the negative inner graph cannot cross the section.
+
+\paragraph{Joining successive portions.}
+Reverse the abscissa if necessary so the traversal of a cut
+segment is from left to right, and again call its endpoints
+\(a,b_1\). The incoming arc has decreasing \(r\).
+In either endpoint rectangle, for \(\epsilon^2\le r\le\eta\)
+use
+\[
+ \frac{\mathrm d x}{\mathrm d r}
+       =-\frac{f_r-R_r+\epsilon/r}{f_x-R_x}.
+\]
+The denominator has modulus at least \(\delta/4\).
+The slope has modulus at most \(\delta^{-4}(1+\epsilon/r)\).
+Either piece therefore has length less than
+\(2\delta^{-4}(\eta+2\epsilon|\log\epsilon|)<\delta^{50}\).
+Starting near the endpoint as above or from the exit described
+below, the graph remains inside its rectangle. By integrating
+the orbit equation, the change of \(f\) on any part of the
+piece is at most \(\epsilon\delta^{-16}+2\epsilon|\log\epsilon|\).
+Provided \(|f-F|\le\delta^{400}\) at entry to \(r=\epsilon^2\),
+projection to the line and the cut slope bound put the
+entry abscissa \(x_i\) within \(\delta^{390}\) of \(a\).
+
+For \(0<r\le\epsilon^2,\ a-\delta^{100}<x<b_1+\delta^{100}\)
+continue as a graph with
+\[
+ \epsilon\,\frac{\mathrm d\log r}{\mathrm d x}
+ =-\frac{f_x-R_x}{1+r(f_r-R_r)/\epsilon},\qquad
+ |\mathrm d r/\mathrm d x|<\epsilon\delta^{-3}.
+\]
+The denominator exceeds \(1/2\). The graph enters with decreasing
+\(r\), has length at most four until exit, and cannot reach zero
+because \(\log r\) has bounded derivative at fixed \(\epsilon\).
+Integrating gives
+\[
+ \epsilon\log(r/\epsilon^2)=f(x_i,\epsilon^2)-f(x,r)+\int R,
+ \qquad |\textstyle\int R|\le4\epsilon\delta^{-16}.
+\]
+At \(x=b_1+\delta^{100}\), concavity gives
+\(f_w(x)\le F-\delta^{101}/2\), whereas
+\(|f(x,r)-f_w(x)|\le\epsilon^2\delta^{-2}\).
+The right side would be positive. Hence a first exit back to
+\(r=\epsilon^2\) occurs earlier. At that exit the net change
+of \(f\) is at most \(4\epsilon\delta^{-16}\).
+The slope bound on \(f_w\) puts its abscissa within
+\(\delta^{390}\) of an endpoint. The sign of \(\mathrm d r/\mathrm d x\)
+excludes \(a\), so the graph exits near \(b_1\) transversely.
+Follow the outgoing endpoint graph back to \(r=\eta\).
+Its abscissa there is within \(3|f-F|/\delta\) of the nominal
+one by the bound on \(f_x\). Projection by the short \(N\) flow
+therefore returns to the unique nominal arc in this rectangle.
+No section is reached during the passage. For the negative
+section this also follows since \(U=0,\ |L|\le\eta\) imply
+\(|W|\le(d+\eta)/c<1/\sqrt q<r_q\).
+
+Counting the interior of each passage only by its net height
+change, the total bound on \(|f-F|\) up to a first failure of
+\(|f-F|\le\delta^{400}\) is
+\[
+ 100\epsilon\delta^{-64}+13\epsilon\delta^{-16}
+                   +8\epsilon|\log\epsilon|<\delta^{400}.
+\]
+Indeed regular parameter lengths including extensions are less
+than 100, there are at most four end pieces and two passages,
+and the initial error is at most \(\epsilon\delta^{-16}\).
+Use \(\epsilon|\log\epsilon|\le\sqrt\epsilon\).
+This excludes failure, also at a passage exit. The height
+bound is only used outside open middle passages.
+
+\paragraph{Return and comparison.}
+The three nonsingular graph equations continue one trajectory.
+The regular arcs use the boundary orientation, with the
+superlevel set on the left. This fixes the time direction
+consistently since \(QK^*-\sigma T\) has the sign of \(K\).
+The crossing estimates give the first return. The path has
+length below 300, is compactly contained in \(r>0\), and the
+field never vanishes there. Travel time is finite even in
+the polynomial plane. Transversality and analytic dependence
+of the flow give a locally analytic return. The final mark
+lies within \(\delta^{10}\) of the nominal one by the chart
+and section estimates. Thus zero displacement in \(E\) closes
+the trajectory by local uniqueness on the section.
+
+On overlapping regular parameter intervals, the two integrands
+of \(\psi\) differ by at most \(4\delta^{-7}\delta^{380}\)
+by the position and derivative bounds. Each unmatched endpoint
+interval costs at most \(2\delta^{-7}\delta^{370}\).
+Each actual end piece and its nominal portion down to the line
+has length less than \(\delta^{50}\).
+On each middle graph the position and slope differences from
+the cut are bounded by \(\epsilon^2,\epsilon\delta^{-3}\),
+with abscissa errors at the ends below \(\delta^{390}\).
+Using the same \(C^1\) bound for \(\psi\), these errors sum to
+less than \(\delta^{40}\).
+Replacing \(\psi\) by \(\Theta\) on the actual path costs at most
+\(300\epsilon\delta^{-15}\). Now integrate \(\mathrm d E=\sigma\Theta\)
+to obtain \eqref{eq:passage77}. Analyticity and opposite strict
+signs ensure an isolated zero on a bracket. A transverse first
+return near a closed orbit is increasing, so this isolated
+fixed point gives a limit cycle. Disjoint brackets within a
+section give distinct cycles because each constructed path
+meets that section only at its ends. The two signs of \(K\)
+and the two sides of \(L=0\) give disjoint regions. Within each
+region the section is the same for every included family.
+In addition the whole traversal, including the middle passage,
+satisfies
+\[
+ |E-F|\le 300|\sigma|\sup|\Theta|<\epsilon\delta^{-10}.
+\]
+Thus clipped central cycles at \(F\le f_\tau-\delta\) cannot meet
+an ordinary cycle marked at \(E\ge f_\tau\). They also reach
+\(|L|=\epsilon^2\), which distinguishes them from a whole
+central traversal staying farther from the cut.

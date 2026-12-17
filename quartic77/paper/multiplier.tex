@@ -1,0 +1,113 @@
+\subsection{Multipliers at the closed orbits}\label{sec:multiplier77}
+
+Keep the hypotheses and orientation of Section~\ref{sec:passage77}.
+Write \(\mathcal R(F)=F+\Delta(F)\) and
+\(\mathcal C(F)=\int_{\Gamma(F)}\psi\), using \(F\) as the
+independent variable in both functions. At every fixed point
+\(\mathcal R(F)=F\) of the indicated first return,
+\begin{equation}\label{eq:multiplier77}
+ \mathcal R'(F)>0,\qquad
+ \left|\frac{\log\mathcal R'(F)}{\sigma}
+                    -\mathcal C'(F)\right|<\delta^{25}.
+\end{equation}
+Thus \(|\mathcal C'(F)|>\delta^{25}\) at such a point suffices
+for hyperbolicity. With \(\delta=\lambda^{10}\) the error bound
+is \(\lambda^{250}\).
+
+\paragraph{Two integral formulas.}
+For a one-form \(\eta\) put
+\(k_\eta=\partial_x\eta_y-\partial_y\eta_x\), where
+\(\eta_x,\eta_y\) are its coefficients. Use the field
+\(V=(\beta_y,-\beta_x)\), with \(\beta=\mathrm d E-\sigma\Theta\).
+On a regular portion it points in the boundary direction
+since \(\beta=\mathrm d f-S\) and \(|S|<|\nabla f|\) there.
+It never vanishes during the traversal. Its divergence is
+\(-\sigma k_\Theta\). The return on a closed traversal
+\(\Gamma^*\) therefore satisfies
+\[
+ \frac{\log\mathcal R'(F)}{\sigma}
+                  =-\int_{\Gamma^*}\frac{k_\Theta}{|\beta|}
+                          \,\mathrm d\ell ,
+\]
+where \(\ell\) denotes arclength. Indeed the flow derivative
+over one period has determinant equal to the exponential of
+the time integral of the divergence, by the variational
+equation. It fixes the tangent vector \(V\) at the mark.
+On the quotient by this tangent direction it acts by
+\(\mathcal R'(F)\), since differentiating the return time adds
+only a tangent vector. The determinant is thus exactly this
+positive multiplier. The time element is \(\mathrm d\ell/|\beta|\).
+Reversing time takes the reciprocal multiplier and preserves
+hyperbolicity.
+
+For the nominal contour,
+\[
+ \mathcal C'(F)=-\int_{\Gamma(F)\setminus\{L=0\}}
+                   \frac{k_\psi}{|\nabla f|}\,\mathrm d\ell .
+\]
+Indeed differentiate the integral on each moving piece. The
+endpoint terms cancel at every join. On a cut segment the
+variation and the tangent are both parallel to the cut, so
+\(\mathrm d\psi\) on this pair vanishes. On a level arc
+the variation has \(\mathrm d f\) equal to one and the
+oriented unit tangent is \((f_y,-f_x)/|\nabla f|\).
+The determinant of the variation and this tangent is
+\(-1/|\nabla f|\), proving the formula.
+
+\paragraph{Bounds on the integrands.}
+Throughout the real neighborhoods used in the passage proof,
+\[
+ |k_\psi|,\ |k_\Theta|<\delta^{-10},\qquad
+ |\nabla k_\psi|<\delta^{-13},\qquad
+ |k_\Theta-k_\psi|<\epsilon\delta^{-18}.
+\]
+For example, on a complex polydisc of radius \(\delta^2\)
+centered at any such point, \(|Q|,|K|,|K^*|>\delta/40\)
+by the polynomial increment bounds.
+Both denominators \(D_0,D_1\) have modulus \(>\delta^2/5000\).
+The same polynomial bounds as on the real neighborhoods
+give \(|\mathrm d f|<10^6\delta^{-1}\) and
+\(|\mathrm d(f^*-f)|<10^{16}\epsilon\delta^{-3}\) by
+the logarithmic derivative formula. Thus
+\(|\psi|<\delta^{-6}\), \(|\Theta-\psi|<\epsilon\delta^{-13}\)
+by the displayed identity for \(D_1(\Theta-\psi)\) in the
+passage proof. These forms extend across the cut.
+Cauchy's inequality costs at most \(100\delta^{-2i}\) for
+derivatives of order \(i=1,2\), giving the asserted bounds.
+
+On corresponding regular portions let \(s\) be nominal
+arclength, and let \(z,z^*\) be the two positions at \(s\).
+Both position and tangent differences are \(<\delta^{380}\).
+In particular \(|\mathrm d\ell^*/\mathrm d s-1|<\delta^{380}\).
+The Hessian estimate and \(\beta=\mathrm d f-S\) imply
+\[
+ \big||\beta(z^*)|-|\nabla f(z)|\big|
+    \le\delta^{-3}\delta^{380}+\epsilon\delta^{-62}.
+\]
+Since \(|\nabla f(z)|>\delta^2\), division to compare their
+reciprocals costs at most \(2\delta^{-4}\).
+The difference of the two curls is bounded by
+\(\epsilon\delta^{-18}+\delta^{-13}\delta^{380}\).
+Consequently the integrands in \(s\) differ by less than
+\(\delta^{350}\) on the common intervals, of total length below 100.
+The unmatched regular pieces have total length below
+\(100\delta^{370}\) by the crossing estimates. On these pieces
+both arclength integrands are bounded by \(\delta^{-13}\),
+using the same comparison with the extended nominal graph.
+
+In an endpoint rectangle \(|\beta_x|=|f_x-R_x|\ge\delta/4\).
+Each of the at most four short end pieces and its nominal
+counterpart has length \(<\delta^{50}\), and on both the
+arclength integrands have modulus below \(\delta^{-13}\).
+Finally, on \(r=|L|\le\epsilon^2\),
+\[
+ |\beta|\ge |f_r-R_r+\epsilon/r|
+                  \ge \epsilon/(2r),\qquad
+ |\beta|^{-1}\le2\epsilon .
+\]
+The two middle graphs have total length at most eight.
+Their total contribution is bounded by
+\(16\epsilon\delta^{-10}\), while the nominal cut segments
+contribute zero. Summing these errors proves
+\eqref{eq:multiplier77} without a lower bound on the minimum
+distance of the closed orbit to the cut.

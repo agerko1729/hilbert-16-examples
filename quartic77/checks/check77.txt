@@ -1,0 +1,51 @@
+Python 3.13.5 python-flint 0.9.0
+Pressure inverse bound [2.67113810e+13 +/- 4.85e+4]
+Raw pressure domain [396.58528 +/- 4.99e-7]
+Rouche lower bound [7.330446e-5 +/- 1.86e-12]
+Residual [4.54457e-185 +/- 3.86e-191] D10 [3067190.345 +/- 1.43e-4] c23 7225885.967517732
+Differentiating coordinate 0
+Differentiating coordinate 1
+Differentiating coordinate 2
+Differentiating coordinate 3
+Differentiating coordinate 4
+Inverse norm [6.08044e+17 +/- 4.17e+11] Lipschitz bound [7.01051e-20 +/- 1.11e-26] Newton correction [1.54975e-187 +/- 3.25e-193]
+E at axial critical point 0 [1450.97451 +/- 2.11e-6]
+E at axial critical point 1 [-1.42104303e-5 +/- 4.77e-14]
+Contraction, Jacobian, coefficient signs and solution boxes passed.
+Low tail coefficients [185802.94 +/- 1.58e-3] [-0.030486929 +/- 1.46e-10]
+Low values and scaled slope -1 4e-9 4e-8 [-5075285.5 +/- 2.63e+6] [1357670.4 +/- 2.64e+5] [0.026404426 +/- 0.0148]
+Low values and scaled slope 1 .0032 .0041 [21442.817 +/- 1.02e+4] [-24605.871 +/- 1.02e+4] [-678.18074 +/- 83.7]
+Low values and scaled slope -1 .0032 .0041 [21393.811 +/- 1.02e+4] [-24686.662 +/- 1.02e+4] [-678.62699 +/- 84.4]
+Middle 1 0.0166493711700218819 I'(h) [-105.369170 +/- 1.27e-6]
+Middle 1 0.04784237233832305230 I'(h) [42.3349274 +/- 1.09e-7]
+Middle 1 0.472342580518199585 I'(h) [-0.000227401748 +/- 3.95e-9]
+Middle 1 0.789350311371866614 I'(h) [6.49214871e-7 +/- 5.83e-10]
+Middle -1 0.0490285314997135886 I'(h) [-3447.45459 +/- 4.02e-6]
+Middle -1 0.470633805431320507 I'(h) [0.000234703778 +/- 3.83e-10]
+Middle -1 0.787712289580709887 I'(h) [-7.05799691e-7 +/- 1.16e-10]
+High 1 0 -123.94201228412842898753 I'(h) [-2.6992373e-8 +/- 2.05e-16]
+High 1 0 -49.060218430034714106296 I'(h) [4.5000875e-9 +/- 4.07e-17]
+High 1 0 -19.427877691197056173863 I'(h) [-1.8926069e-9 +/- 5.22e-17]
+High 1 0 -6.5452400312469317348110 I'(h) [1.5149630e-9 +/- 3.34e-17]
+High 1 0 -0.21152950436199852393398 I'(h) [-2.3036383e-10 +/- 8.62e-18]
+High -1 0 -127.40867104506514250044 I'(h) [3.1833311e-8 +/- 9.68e-17]
+High -1 0 -51.151812923315336188023 I'(h) [-6.0331148e-9 +/- 4.49e-17]
+High -1 0 -20.540343655228704664921 I'(h) [3.2135865e-9 +/- 3.32e-17]
+High -1 0 -6.9552584511202166917645 I'(h) [-4.9859533e-9 +/- 2.42e-17]
+High -1 0 -1.9650172233390883733622 I'(h) [5.8761672e-8 +/- 4.11e-16]
+High -1 1 -1.8966051652261107688113 I'(h) [1.9703849e-7 +/- 4.15e-15]
+33 simple finite brackets passed. Both signs for the low pairs passed.
+inner cap 1/25 1/10 9/50 7/25 21/50 3/5 9/10 3/2 3 5
+signs +-+-+-+-+-
+ordinary 1/42 1/14 5/42 1/6 3/14 11/42 13/42 5/14 17/42 19/42 1/2 23/42 25/42 9/14 29/42 31/42 11/14 5/6 37/42 13/14 41/42
+signs +-+-+-+-+-+-+-+-+-+-+
+outer cap 1/2 1
+signs -+
+All 33 limiting signs have absolute margins above 1e-10.
+Tangency slope bounds passed for 10 clipped pairs and 20 whole ovals.
+Extra low signs, t=1e-6 central, 3e-9 annular [1.5e+6 +/- 3.12e+4] [-7.5629e+6 +/- 3.51e+6]
+Extra low slopes, central and scaled annular [-185802.94 +/- 1.58e-3] [0.030214472 +/- 0.0117]
+Enlarged geometry window and raw field controls passed.
+77 return brackets in cycles77.csv, 39 attracting and 38 repelling.
+All interval and rational checks for 77 hyperbolic cycles and the multiplicity construction passed.
+For the coefficient formula and analytic estimates, see quartic77.pdf.

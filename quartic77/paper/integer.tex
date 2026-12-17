@@ -1,0 +1,166 @@
+\clearpage
+\begingroup
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\section{A second quartic with an integer exponent}
+\label{sec:integer}
+Here we give a different choice of all the parameters. Its definition
+uses rational arithmetic alone and is convenient for formal verification.
+In this section set
+\[
+ m=2789,\qquad \lambda=10^{-16},\qquad
+ \rho=-10^{-30\,000},\qquad \epsilon=10^{-125\,000\,000}.
+\]
+In particular $\rho$ is independent of the scale $\lambda$ for
+splitting the tangency. The other symbols retain their definitions
+in Sections~1--5.
+
+\paragraph{Theorem.}
+The single quartic prescribed below has at least 77 distinct
+hyperbolic limit cycles, with the same counts by region and stability
+as in Section~\ref{sec:finiteother}. Its rational coefficients require
+no Newton iteration, choice of a limiting zero or rounding operation.
+
+\subsection{Coefficients}
+Divide each numerator in Appendix~\ref{sec:intinputs} by $10^{410}$.
+Use the resulting numbers as parameters with three exceptions.
+Replace $p,q,t_0$ as follows. The listed entries for these three
+serve only to check the replacements. In the formulas for the cut
+write
+\[
+c=\frac{1-w_0^2}{1+w_0^2},\quad e=\frac{2w_0}{1+w_0^2},\quad
+ Q(x)=1-d^2-x^2,\quad U(x)=cx+ed,\quad W(x)=ex-cd .
+\]
+Set
+\begin{align*}
+b_p &= U(\xi)\big(m\xi U(\xi)-cQ(\xi)\big),&
+b_q &= W(\xi)\big(m\xi W(\xi)-eQ(\xi)\big),\\
+D &= U(x_-)^2 b_q-W(x_-)^2 b_p,&
+x_+&= \frac{2ced(q-p)}{pc^2+qe^2}-x_-,\\
+p &= (b_q-m\xi W(x_-)^2)/D,&
+q &= (m\xi U(x_-)^2-b_p)/D .
+\end{align*}
+Here $D>0$. The two linear equations give $K(x_-,-d)=0$
+and $f_x(\xi,-d)=0$ exactly. The quadratic $K$ has second
+root $x_+$ on the cut. We check $x_-<0<\xi<x_+$.
+
+Let $r(x)=Q(x)/A$. In the reference row $R(x)$ of
+Section~\ref{sec:numerics20}, compute $I_s(z)=M_{s-1}(z,r)$ by
+\[
+ M_0=1,\qquad M_n=\frac{r^n+2nz M_{n-1}}{2n+1}.
+\]
+Indeed the recurrence follows by integrating the derivative of
+$t(z+(r-z)t^2)^n$ on $[0,1]$. Use it through $n=2789$.
+Write $\mathbf a^{(0)}$ for $\mathbf a$ with zero in the $t_0$ slot.
+Set
+\[
+ b(x)=R(x)\mathbf a^{(0)},\qquad
+ g=\frac{r(x_+)^{2788}-r(x_-)^{2788}}{2789},\qquad
+ t_0=\frac{\rho-b(x_+)+b(x_-)}{g}.
+\]
+Since $0<r(x_+)<r(x_-)<1$, $g<0$. This gives
+$\mathcal B_+=\rho A^{m-1}$ by identity. The replacement of $t_0$
+changes the input by less than $10^{-390}$. Finally convert the
+normalized controls to original controls as in Section~4.3
+and use the polynomial field of Section~1.
+
+\subsection{The 37 cycles away from tangency}
+The verifier \texttt{concrete.py} encloses the parameters directly.
+It repeats the geometry checks, the low tests and the displaced
+angular contour bounds. For the middle and high tests it uses
+new centers and the same radii and margins. The file
+\texttt{integer77.csv} gives all endpoints. The two low
+coefficients now lie in $(185762,185765)$ and $(-.031,-.030)$.
+The two additional low slope estimates and the bounds at
+$10^{-6},3\cdot10^{-9}$ in Section~\ref{sec:finiteother} hold unchanged.
+
+Use $\delta=10^{-40\,000}$ in Sections~\ref{sec:passage77}
+and~\ref{sec:multiplier77}, and use $t_{\min}=10^{-12}$ for the
+left end of each additional low bracket. Then
+$|h|\ge10^{-33468}>\delta$, $\epsilon<\delta^{1000}$, and all
+required energy gaps exceed $\delta$. For $t\ge3\cdot10^{-9}$
+the omitted reference is bounded in modulus by
+$10^{-30000+9m}=10^{-4899}$. At $t_{\min}$ its modulus exceeds
+$10^{-30000-3000+12m}=10^{468}$ since $A>.9$. The bounds
+$10^{23},10^{420}$ for the residual terms still hold there.
+Indeed the logarithms at the inner poles are smaller than
+$10^7$ and outer pole distances exceed $t_{\min}/3$.
+Thus the proof of Section~\ref{sec:finiteother} with
+$\delta^{39}$ for the passage error gives the same 37 crossings
+and multiplier signs.
+
+\subsection{The 40 cycles near tangency}
+We now use $D_*=D_{10}$ and $c_*=c_{23}$ at the parameters just
+specified. We find $3060000<D_*<3080000$ and
+$7200000<c_*<7300000$. The comparisons $A,S,B$ are as in
+Section~\ref{sec:stableclip77}. Here we bound the scaled coefficient
+differences directly. For the clipped test we compute the odd
+coefficients through degree 39 using the same power series operations
+as in Section~\ref{sec:numerics20}, including the substitution
+$w_1=v\sqrt{(1-\exp(-v^2))/v^2}$. The degree in the normalized
+integration variable is at most 39, so the 20-node Gauss rule is
+exact for these coefficients. For the ordinary test use
+\eqref{eq:ordinarycoeff} and the displaced contour through $D_{15}$
+with 1968 nodes per quarter-turn. The rechecked strip bounds give
+the same Cauchy and quadrature error estimates as before.
+
+For the ordinary row take the degree-30 truncation of
+$\lambda^{-20}M(\lambda^2x^2)-D_*P(x)$ with coefficients $d_j$.
+Interval arithmetic gives
+\[
+ \sum_{j=0}^{20}(1+j)|d_j|<10^{-14},\qquad
+ \sum_{j=21}^{30}(1+j)|d_j|<10^{-7}.
+\]
+For $0\le x\le1$ the absolute value plus the absolute derivative
+is therefore below $10^{-14}+10^{-7}x^{20}$.
+For the two clipped rows apply the same calculation to the
+limiting tests through degree 39. On $[0,a]$ weight each coefficient
+difference of degree $j$ by $(a+j)a^{j-1}$. The bounds for the
+first row are $5\cdot10^{-7}$ at $a=1$ and $5\cdot10^6$ at $a=4$.
+For the second row the bound is 1 at $a=1$.
+
+Section~\ref{sec:finiteordinary} bounds the degree-$k$ coefficients
+of both unscaled series by $10^{24}200^k$. With argument $sx$,
+division by $s^b$ and first omitted degree $n$, the geometric
+sum for the tail and its $x$ derivative is bounded by
+\[
+ 4(n+1)10^{24}(200as)^n/s^b<10^{-18}
+\]
+for $(n,a,s,b)=(31,1,\lambda,20),(41,4,\lambda,22),
+(41,1,\sqrt\lambda,23)$. For the actual ordinary return use
+$10^{-100}$ as the auxiliary small bound called $\lambda$
+in \eqref{eq:finiteordinary}. The interval of energies satisfies
+$10^{-400}<F-f_\tau<10^{-5}$. Even after division by $\lambda^{20}$
+and differentiation in $x$ the additional error is below $10^{-18}$.
+In the clipped rows the passage error in value divided by either
+scale is also below $10^{-18}$.
+
+For the ordinary row use intervals of radius $6/2100$ centered at
+$j/21$, $1\le j\le20$. For the first clipped row use the same
+radius about the following numbers divided by 2100,
+\[
+ 126,\quad257,\quad426,\quad649,\quad948,\quad1373,\quad
+ 2041,\quad3301,\quad6901 .
+\]
+For the other clipped row use $(.89,.91)$. The rational checks
+in \texttt{windows.py} prove opposite signs at the two endpoints
+and bound $|B'|$ from below throughout each closed interval.
+For an interval with right endpoint $b$ the margins for both
+the endpoint moduli and $|B'|$ exceed
+\[
+\begin{array}{l|l}
+\text{ordinary} & 2\cdot10^{-10}+2\cdot10^{-6} b^{20}\\
+\text{first clipped} & 10^{-6}\ (b\le1),\quad 10^7\ (b>1)\\
+\text{second clipped} &1000 .
+\end{array}
+\]
+For example the code centers the derivative polynomial at the midpoint
+and bounds all terms of positive degree by their absolute sum
+at the radius. These margins dominate $|A-B|+|S'-B'|$.
+For the clipped rows at a crossing, $|S'|>10^{-8}$, hence
+$|\mathcal C'(F)|>\lambda^{22}10^{-8}/10>\delta^{25}$
+by the change of variable. Equation~\eqref{eq:multiplier77} gives
+the multiplier sign. In the ordinary row $S'=A'$ directly.
+The separation argument in Section~\ref{sec:finiteother} now uses
+$L>10^{-400}/8$ along the ordinary cycles. This proves the theorem.
+\par\endgroup

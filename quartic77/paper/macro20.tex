@@ -1,0 +1,271 @@
+\section{The other 37 hyperbolic cycles}
+
+We give the formulas for the remaining interval checks.
+Write $t=\exp F$, $i=\operatorname{sign}(h)$, $\Delta_q=q-p$,
+$I=h\mathcal C$ and $P_i=I/|h|$. The choice of contour
+will always be specified. We first set $\rho=0$ at the joint zero of~\eqref{eq:coord20}.
+Use $x_p=x_+$ and $x_m=x_-$ in the cut formulas.
+
+\subsection{Regular contours and the arithmetic tests}
+In the central region the two complementary contours exist
+for $F<f_\tau$. In the band $K<0<Q$ put
+$J=p+\Delta_q\sin^2\theta$ in ordinary polar coordinates.
+Then $|h|=Q^m(J(1-Q)-1)$ on $0<Q<1-1/J$.
+Its maximum on each ray is attained at
+$Q=m(1-1/J)/(m+1)$ and increases with $J$.
+Below the minimum of these maxima, that is for
+\[
+ t<t_s=\frac{m L_0}{m+1}\left(\frac{pL_0}{m+1}\right)^\nu ,
+\]
+the level has two components, and the superlevel annulus is
+cut into two disks. Indeed the cut has one maximum of $|h|$
+on each of its exterior intervals in the circle, both above
+$t_s^m$. Between the two maxima on the angular axes the superlevel
+has two disks of opposite signs of $W$. On the $W<0$ disk the
+larger part is on the $L<0$ side. In particular its entire
+$U\ge0$ half is below the cut, since
+\[
+ eU+c|W|\ge \min(e/\sqrt p,c/\sqrt q)\sqrt{pU^2+qW^2}>d .
+\]
+Here the geometry inequalities are checked in \texttt{low20.py}.
+The three extrema along the cut are simple and ordered, since
+the numerator of $f_x$ there is cubic with a root in each
+interval between consecutive zeros of $QK$. As on the central
+oval, the two annular tests are opposites by the half-turn on
+each oval and cancellation along the cut. The two full peak
+periods are also opposites. This last relation is used only
+to evaluate the full contour on the $W>0$ disk at a height
+where it avoids the cut.
+
+Here are the numbers of simple roots checked by \texttt{macro20.py}.
+The upper central and annular tests use $t$ at low heights.
+We use lower contours at intermediate heights and the coordinate
+$j=\log(|h|m/(qA^{m+1}))$ for $t>.8$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Range & Central pairs & Annular pairs & Single peak roots & Cycles\\
+\midrule
+$t<t_s$ &1&2&0&6\\
+$t_s<t<.8$ &4&0&3&11\\
+$t>.8$ &5&0&$5+1$&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scripts list disjoint brackets for each individual family,
+check the endpoint signs of $P_i$, and bound a derivative
+away from zero throughout each bracket. The derivative used
+is $\partial_F P_i$ for low tests and $I'(h)$ for the others.
+The latter suffices since $|h|>0$. The highest central bracket is near $j=-0.212$,
+whereas tangency is at $j>49$. The six high peak brackets
+consist of five for the larger lower part and one for the
+full upper peak. The smaller peak cut has a maximum at
+$t<.8$, while the larger one has a maximum at $j>-1.85$.
+All the contacts used for these tests are transverse. These tests leave a uniform
+neighborhood of the central tangency unused.
+
+\subsection{The cut primitive}
+For a function restricted to $y=-d$ let the prime denote
+$x$ differentiation. Put $Y_j=Q(x_j)$ for $j=p,m$, and
+$N=Q(\omega_x-\nu T')-(1-\nu)TQ'$. On the cut a primitive of
+$\psi$ is
+\[
+ C_w=F_w+\nu T/(QK),\qquad F_w'=N/(Q^2K).
+\]
+Use partial fractions with the same real logarithms of absolute
+distances on every interval. In \texttt{contours20.py} the list
+\texttt{RR} gives pole positions and double- and simple-pole
+coefficients for $F_w'$. The last two simple-pole coefficients
+correspond to $x_p,x_m$ and are denoted by $r_p,r_m$.
+For nearby wall contacts $x_{j,h}=x_j+u$ solve
+\[
+ u=\frac{h}{Y_j^m}
+ \frac{1}{(Q(x_j+u)/Y_j)^m(K'(x_j)+[x^2]K\cdot u)} .
+\]
+The check bounds the second factor in modulus by 2
+on $|u|\le b$ and verifies $2|h|/Y_j^m<b$, using
+$b=10^{-60}$ at low heights and either $10^{-60}$ or
+$10^{-29}$ in the middle range. This proves inclusion by
+the intermediate value theorem and gives a stable formula
+for $\log|u|$.
+
+\subsection{Low contours and the four additional roots}
+On the inner arc from right to left above the cut put
+\[
+ \Phi(h)=\int Q^{m-1}\omega-\nu[Q^{m-1}T]_{\rm start}^{\rm end}.
+\]
+Both upper tests contain
+$\Phi(h)/h+F_w(x_{p,h})-F_w(x_{m,h})$.
+This is the entire central test. The annular one adds
+$B_o=-\int\mu+[C_w]_a^b$ on the outer arc, from right $a$
+to left $b$. Indeed the inner arc is reversed for the annular
+contour and $i=-1$ there. Both $\Phi$ and the inner contacts
+are analytic through $h=0$. We have $\Phi(0)=\mathcal B_+$.
+
+For clarity, the leading terms as $t\downarrow0$ on these same
+upper contours at arbitrary nearby data are
+\begin{align*}
+ P_+&=\mathcal B_+/t^m+a_0\log(1/t)+O(1),\\
+ P_-&=-\mathcal B_+/t^m+d_0/t+O(\log(1/t)),\\
+ a_0&=m(r_m-r_p).
+\end{align*}
+The notation $P_\pm$ here denotes the sign of $h$ only.
+The outer arc has $Q=t(J-1)^{-\nu}+O(t^2)$ analytically
+in $t$, with analytic contacts. At either end, the polar part
+of $C_w$ is $T/(QK)$, as is seen from its derivative.
+Writing $\theta_a,\theta_b$ for the limiting outer angles in
+increasing order, one obtains
+\[
+ d_0=\int_{\theta_a}^{\theta_b}
+ \big(A_{1,0}\cos\theta+A_{2,0}\sin\theta+
+     2G\Delta_q\cos\theta\sin\theta\big)(J-1)^{\nu-1}\dd\theta
+ -\left[T(J-1)^{\nu-1}\right]_a^b
+\]
+with the endpoints now at $Q=0$. After removing the displayed
+poles the remainders consist of constants, logarithms and
+analytic functions of $t$ and $h$. In particular the same
+orders bound their logarithmic derivatives uniformly.
+The script gives $a_0\simeq185802.94$ and $d_0\simeq-0.030487$.
+
+Take $\mathcal B_+=-\eta<0$ sufficiently small. At
+$t=(\eta/\log(1/\eta))^{1/m} z$ the first test divided by
+$\log(1/\eta)$ converges in $C^1$ on compact positive
+$z$ intervals to $a_0/m-z^{-m}$, with coefficients evaluated
+at $\rho=0$. At $t=\eta^{1/(m-1)}z$ the second test multiplied
+by $t$ tends in the same sense to $z^{1-m}+d_0$.
+Both functions have a simple positive zero. The estimates
+are uniform for parameters near the joint zero, so they apply with
+$\eta=-\rho A^{m-1}$ along the prescribed curve.
+This gives two more pairs, below the finite brackets, while
+the 33 simple finite roots persist. This gives 37 regular zeros for all sufficiently small
+$\lambda>0$ in either splitting construction.
+
+\subsection{Checking values and slopes at finite heights}
+We detail the quadrature to specify the precision requirements.
+Define
+\[
+ E_i(z)=(m-1)A_i(z)+zA_i'(z)+A_{i,2}z^2/2,\qquad
+ D=U E_1(Q)+W E_2(Q)+2(m-1)G\Delta_q UW.
+\]
+Then $\dd(Q^{m-1}\omega)=-2Q^{m-2}D\,\dd U\wedge\dd W$.
+At low heights, in polar coordinates for $(\sqrt p U,\sqrt q W)$
+put $Y=L_0+(A-L_0)\sin^2\theta$. We have $Q=Y+(1-Y)K$.
+Varying the inner arc through height $k$ gives
+\[
+ \Phi'(k)=\mathcal A(k)+[\mathcal E]_{\rm start}^{\rm end},\quad
+ \mathcal A(k)=\int\frac{D\,\dd\theta}
+ {\sqrt{pq}\,Q(Q+m(1-Y)K)},\quad
+ \mathcal E=\frac{N}{Q(QK'+mKQ')}.
+\]
+The bulk term uses the Jacobian $-1/(2\sqrt{pq})$ in $(K,\theta)$.
+The end terms follow by differentiating the cut contacts.
+For $\rho=0$, $\Phi(h)/h=\Phi'(k)$ at an intermediate height.
+Also $h\,\dd F_w(x_{j,h})/\dd h=\mathcal E(x_{j,h})$.
+The common part of the slope in $F$ is therefore
+$m(\mathcal A(h)-\mathcal A(k)+\mathcal E(x_{p,k})-\mathcal E(x_{m,k}))$.
+
+The inner root stays within $|K|\le10^{-60}$, since
+$(t/(L_0-10^{-60}))^m<10^{-66}$. Both denominator factors
+involving $Q$ exceed $.012$. The coefficient sums of $E_i$
+are below $2\cdot10^4$, $|G|<1$, $m<2790$, $q<11$.
+Thus $|D|,|\partial_K D|<10^7$ at fixed angle, and the
+integrand and its $K$ derivative have modulus below $10^{18}$.
+The two endpoint angles move by at most $8\cdot10^{-60}$
+each, using $|\theta_x|=\sqrt{pq}\,d/(1-K)$.
+This bounds $|\mathcal A(h)-\mathcal A(k)|<10^{-35}$.
+
+On the outer arc the script encloses $Q=t(-K)^{-\nu}$
+by substitution starting with $[.99t,1.01t]$, checking inclusion
+and $K+\nu JQ<0$. With $\omega=B\,\dd U+C\,\dd W$ and
+$S=\partial_U C-\partial_W B$, varying the outer arc gives
+\[
+ t\,\partial_F B_o=\int
+ \frac{t(S+2(pUC-qWB)/K)+2|K|^\nu(UC-WB)}
+ {2(K+\nu JQ)}\,\dd\theta-\left[|K|^\nu T/K\right]_a^b .
+\]
+Indeed the bulk derivative uses $\partial_F Q=QK/(K+\nu JQ)$
+and the contact derivative uses $\psi-\mu=-\tau\dd f$.
+The low integrals use direct interval ranges on 2048 or 32768 pieces.
+The scaled slope $t\,\partial_F P_i$ is in $(.011,.042)$
+on the annular interval $[4\cdot10^{-9},4\cdot10^{-8}]$
+and in $(-764,-593)$ on $[.0032,.0041]$ for both signs of $h$.
+
+\paragraph{Disk contours.}
+Put $B_w=(WA_1-UA_2-\nu T)/Q$, $H_w=mG/Q+F_w$.
+For the curved arc from $a$ to $b$, integration by parts gives
+\begin{align*}
+ I&=[Q^m B_w-hH_w]_a^b+
+          \int Q^{m-2}(UE_2(Q)-WE_1(Q))\,\dd Q,\\
+ I'&=[G/Q-H_w]_a^b+
+          \int\frac{E_2(Q)/U+E_1(Q)/W}{2\Delta_q Q^2}\,\dd Q .
+\end{align*}
+The bracket is absent on a full oval. For the second formula
+use $\dd h\wedge\dd Q=-4\Delta_q UW Q^m\,\dd U\wedge\dd W$
+and the identity $Q^{m-1}\omega_x-\nu(Q^{m-1}T)'=h F_w'$ at
+a contact, which cancels the moving endpoint terms.
+The radicals needed at $z=Q$ are
+\[
+ \Delta_q U^2=q(A-z)+h/z^m,\qquad
+ \Delta_q W^2=p(z-L_0)-h/z^m.
+\]
+Thus the integrals reduce to one-dimensional quadratures.
+For the central contour we use the arc below the line.
+For the larger lower peak contour we subtract the omitted
+$U<0$ arc from the full contour. Hulls of wall contacts and
+radical thresholds at the ends of a bracket enclose all
+intermediate values by monotonicity on individual branches.
+At an axis turn $r$ a radical numerator is
+$d(z)-d(r)(r/z)^m$ for a linear $d$. Substituting
+$z=r+(b-r)v^2$ removes the inverse square root.
+For small $w=(z-r)/r$ the divided difference
+$(1-(1+w)^{-m})/w=m\,{}_2 F_1(1,m+1;2;-w)$
+is evaluated by its analytic continuation at zero.
+All adaptive integrals use complex balls with branch checks.
+
+\paragraph{Very close contacts in the middle range.}
+We include the subtraction used by \texttt{middle} to
+avoid losing precision. Let $\mathcal U_h,\mathcal W_h$
+be primitives from zero of $z^{m-2}E_2|U|$ and
+$z^{m-2}E_1|W|$, setting the radical to zero wherever
+its square is negative. Let $r$ be the greatest $z$
+on the oval, and $s_p=1,s_m=-1$. For a contact close
+to $x_j$ put
+\[
+ S_j(x,h)=Q^m B_w+s_j(\mathcal U_h(Q)-\mathcal W_h(Q))
+               +(1-s_j)\mathcal U_h(r).
+\]
+These signs follow by splitting the arcs at axis turns.
+In particular $S_p(x_p,0)-S_m(x_m,0)=-\mathcal B_+=0$
+by integration along the lower half of the divided ellipse.
+At a close contact compute $(S_j(x_{j,h},h)-S_j(x_j,0))/|h|$
+by first varying $h$ at fixed $x_j$, then using the mean
+value theorem in $x$. For a remote contact use the direct
+formula subtracting the reference $S_p(x_p,0)$.
+The subtracted terms cancel exactly. Above the larger
+threshold, or above $(1-2/m)t$ for an increased radical, rationalize
+the difference of the radicals by dividing their squared
+difference by their sum.
+
+Two small error bounds used here are explicit.
+The normalized direct integrands below $b=.005$ are bounded
+by $10^5(z/t)^{m/2}/z^2$. Omitting this interval in a direct
+integral thus costs less than
+$10^5(b/.016)^{m/2}/(b(m/2-1))<10^{-140}$.
+For the doubled change of $\mathcal U_k(r)-\mathcal U_k(Y_m)$
+at an intermediate height $k$, differentiate under the integral.
+The endpoint term vanishes. On $Y_m\le z<r$ we have
+\[
+ q(A-z)+k/z^m=(r-z)(q+mk/\zeta^{m+1}),\qquad z<\zeta<r .
+\]
+The second factor is within $10^{-61}$ of $q$ since
+$(.8/Y_m)^m<10^{-65}$, and $|r-A|<10^{-61}$ by opposite
+signs at the endpoints. Substituting $z=r-(r-Y_m)v^2$,
+replacing the second factor by $q$ costs less than
+$4\cdot10^4\cdot10^{-61}/Y_m^2<10^{-50}$ in the normalized
+change. The interval checks include both errors.
+
+This proves the claimed count on regular compact bands.
+For sufficiently small $\lambda>0$ with $\rho=-\lambda$,
+then sufficiently small $\epsilon>0$, the
+implicit choices in the splitting argument give all the
+stated orbits in the same degree-four field.

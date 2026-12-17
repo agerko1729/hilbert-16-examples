@@ -1,0 +1,4 @@
+Reference raw controls 0.0132223304641, -1.62891404468, -0.141305350417, 2.93869712585, 0.195661974032, -30.0647185984, 0.520392572391
+Raw maximum residual through D9 [3.7520e-91 +/- 4.10e-96]
+Raw D10 [3067190.345 +/- 1.43e-4]
+Optional direct calculation agrees.

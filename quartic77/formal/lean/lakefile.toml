@@ -1,0 +1,10 @@
+name = "quartic77"
+version = "0.1.0"
+defaultTargets = ["Quartic77"]
+
+[[require]]
+name = "quartic75"
+path = "../../../quartic75/formal/lean"
+
+[[lean_lib]]
+name = "Quartic77"

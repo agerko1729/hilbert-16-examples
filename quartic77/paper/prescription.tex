@@ -1,0 +1,222 @@
+\section{One specified rational quartic}\label{sec:specified}
+
+We now fix both small parameters and give a finite mathematical
+definition of the coefficients. The field uses \texttt{center.json},
+elementary functions, definite integrals and rounding. The
+individual integers in the rational coefficients can be very
+large. Our certificate proves the required accuracy of the
+prescription without evaluating those integers.
+
+\subsection{The coefficient recipe}\label{sec:recipe}
+Set exactly
+\[
+       \lambda=10^{-1\,000\,000},\qquad
+       \epsilon=\lambda^{10000}=10^{-10\,000\,000\,000}.
+\]
+Use the twenty-root polynomial $P$ from Section~3.1.
+Let $z_{\rm in}$ be the exact decimal entries of
+\texttt{v}, followed by \texttt{y}, in \texttt{center.json}.
+Denote a vector in this order by
+\[
+       z=(C,D,\xi,m,a,\hat y_1,\ldots,\hat y_6,\gamma).
+\]
+In the following operations set $B=57.1693$ exactly.
+For a target vector $b$ ordered as
+$(\rho,c_3,\ldots,c_{21},D_0,\ldots,D_9)$,
+let $b^\rho,b^c_j,b^D_j$ denote its entries, with
+$b^c_j$ the target for $c_{2j+1}$. Define
+\[
+ h_0=b^\rho,\qquad
+ h_i=-\frac{[w^{2i+1}]}{2\cdot 8^{2i+1}}
+     \sum_{j=1}^{10} b^c_j w^{2j+1}
+     \left(\frac{-\log(1-w^2)}{w^2}\right)^{(2j+1)/2}
+                  \quad(1\le i\le10).
+\]
+Here the coefficient operator applies to the sum, with the
+power series branch equal to one at zero.
+
+At $z$ compute the formal rows of Section~\ref{sec:numerics20},
+using the indicated extension off the tangency equation. With
+$A_{1,2}=1$ solve rows zero through nine for the other ten
+entries of $\mathbf a$, now with right sides $h_0,\ldots,h_9$.
+Call the answer $\mathbf a_b(z)$. Define the twelve-component
+function $\mathcal F_b(z)$, in order, by
+\begin{enumerate}
+\item the cut value $QKf_x$ at $\xi$,
+\item row ten applied to $\mathbf a_b(z)$ minus $h_{10}$,
+\item the ten shifted-contour coefficients $D_j-b^D_j$ for
+$0\le j\le9$, with the same pressure vector and the controls in $z$.
+\end{enumerate}
+For this definition the shifted-contour formulas mean the
+\emph{exact} integrals, also when $\xi$ is a free coordinate
+and the offset is measured from $f(\xi,-d)$. Neither the
+quadrature samples nor interval midpoints enter the definition.
+Write
+\[
+       \mathcal N_b(z)=z-\mathcal F_b'(z)^{-1}\mathcal F_b(z),
+       \qquad z_b^{[24]}=\mathcal N_b^{\circ24}(z_{\rm in}).
+\]
+These are ordinary Newton steps with the exact derivatives of
+the specified functions.
+
+\begin{enumerate}
+\item First use target zero. Define $d_*$ as the tenth analytic
+coefficient $D_{10}$ evaluated at $z_0^{[24]}$ and
+$\mathbf a_0(z_0^{[24]})$ by the shifted-contour formula.
+\item Now set
+\[
+ \begin{split}
+ b^\rho=-\lambda,\qquad
+ b^D_j&=d_*P_{2j}\lambda^{20-2j},\\
+ b^c_j&=4(-1)^j d_* P_{2j-1}\lambda^{21-2j}/(2j+1).
+ \end{split}
+\]
+Start again at $z_{\rm in}$. Compute the geometry and
+$\mathbf a_b$ at $z_b^{[24]}$.
+\item Replace each entry in the following list by
+$\lambda^{40}\lfloor u/\lambda^{40}+1/2\rfloor$, where
+$u$ is the entry before rounding,
+\[
+ \frac{e}{1+c},\quad p,\ q,\ d,\ m,\quad
+ \mathbf a_b,\quad \hat y_1,\ldots,\hat y_6,\ \gamma .
+\]
+The normalization $A_{1,2}=1$ remains exact. Call the first
+rounded entry $w_0$ and set
+\[
+ c=(1-w_0^2)/(1+w_0^2),\quad e=2w_0/(1+w_0^2),\quad \nu=1/m.
+\]
+Convert $\hat y$ to $y$ by the formulas of Section~4.3
+\emph{after} rounding. Use these values and
+$\sigma=\epsilon\gamma$ in the polynomial field in Section~1.
+\end{enumerate}
+This defines one rational field. There is no search for a
+successful parameter, and no stopping criterion depending on
+the number of cycles. For example, the reference geometry
+has $p\simeq1.01321,\ q\simeq10.4914,\ m\simeq2788.94$.
+Five significant figures would not resolve the perturbation.
+Any other rounding errors at most $\lambda^{40}$ in the same
+entries, with the normalization kept, give the same lower bound.
+In particular a realization can round a certified approximation
+within $\lambda^{40}/4$ to the nearest grid value. Realizing
+the bound this way avoids having to resolve a possible exact
+tie in the specified floor convention.
+
+\subsection{Accuracy of the 48 Newton steps}
+All norms below are maximum norms and their induced operator
+norms. Work first on the complex polydisc of radius $10^{-30}$
+about $z_{\rm in}$. The ten-column inverse has norm below
+$6\cdot10^{13}$ on it and the zero-target pressure coefficients
+have modulus below $5.1$. These follow from the bounds on
+the matrix variation in Section~\ref{sec:numerics20}.
+Use $|d_*|<4\cdot10^6$ for the nonzero target, as justified
+by the zero-target iteration below.
+
+The $b$ entries are bounded by $10^{14}\lambda$ since
+$\sum_j|P_j|<2^{20}$. On $|w|=1/2$ the factor
+$-\log(1-w^2)/w^2$ has modulus at most $4/3$.
+Cauchy's inequality in $w$ gives $|h_i|<10^{50}\lambda$.
+Thus $\|\mathbf a_b-\mathbf a_0\|<10^{65}\lambda$ there.
+The coefficients through $D_{10}$ are bounded by $10^{70}$
+while the eleven pressure entries have modulus below six.
+Applying Cauchy's inequality with radius $0.1$ in each
+pressure argument and using the formal row bounds yields
+\[
+       \|\mathcal F_b-\mathcal F_0\|<10^{140}\lambda .
+\]
+The same bound holds for the change in $D_{10}$ and the
+eleventh formal row applied to the pressure.
+Each component of either system is bounded by $2\cdot10^{70}$.
+
+On the real cube of radius $R=10^{-170}$ the second partial
+derivatives of either system are bounded by $10^{132}$,
+using Cauchy radius $5\cdot10^{-31}$. The first partials of
+the difference are below $10^{171}\lambda$. The checker bounds
+$\|U_{\rm pre}\|<10^{18}$, the original contraction constant
+by $.01$, and $\|U_{\rm pre}\mathcal F_0(z_{\rm in})\|<10^{-186}$.
+Thus for either target the preconditioned fixed point map has
+Lipschitz constant below $.02$, its displacement at the center
+is less than $2\cdot10^{-186}$, and
+$\|\mathcal F_b'(z)^{-1}\|<2\cdot10^{18}$ throughout the cube.
+The exact solution $z_b$ is within $3\cdot10^{-186}$ of the
+center. The two exact solutions differ by at most
+$10^{159}\lambda$, by the same contraction bound.
+
+If $E_i$ is the error in the $i$th Newton iterate, Taylor's
+formula on the segment to the exact solution gives
+\[
+ E_{i+1}\le \tfrac12\,12^2\cdot2\cdot10^{18}
+                       \cdot10^{132} E_i^2 <10^{154}E_i^2.
+\]
+The iterates stay in the cube by induction from the center.
+Since $10^{154}E_0<10^{-16}$, one has
+$10^{154}E_{24}<(10^{-16})^{2^{24}}$, hence
+$E_{24}<\lambda^{200}$. For target zero this implies
+$|d_*-D_*|<\lambda^{80}$ by the Cauchy bounds, proving
+the assumed size of $d_*$. The same estimates then apply
+to the nonzero target. At its exact solution the reference,
+the ten lower odd coefficients and the ten analytic coefficients
+equal their targets by the triangular formula for $h_i$.
+The two leading coefficients differ from those at the reference
+point by less than $10^{330}\lambda$. Indeed the Cauchy
+first partials of the reduced analytic rows are below
+$10^{102}$ and the changes at fixed $z$ are below
+$10^{140}\lambda$. Converting the formal rows to the $c_j$
+costs a factor below $10^{50}$ through degree 23.
+For this last bound substitute
+$w=v\sqrt{(1-\exp(-v^2))/v^2}$ into the odd polynomial
+with coefficients $-2\cdot8^{2i+1}$ times the formal rows and
+use Cauchy's inequality at $|v|=1/2$, where $|w|<1$.
+
+\subsection{Rounding in physical parameters}
+At $z_b^{[24]}$ the physical inputs before rounding differ
+from those at $z_b$ by less than $\lambda^{100}$, using the
+same Cauchy radius for the geometry and pressure. For
+$e/(1+c)$ this also follows directly from the bounds on $c,e$.
+The rounded inputs are consequently within $2\lambda^{40}$
+of the exact perturbed inputs.
+
+Here are details for transporting that error to the coefficient
+equations. Rounding need not preserve $B$. Recover $V=1-d^2$,
+$L_0=1-1/p$, $A=1-1/q$ and the two roots $x_\pm$ of
+$K(x,-d)=0$ from the rounded geometry. Then
+\[
+ C=x_+^2/V,\quad B=x_+^2/x_-^2,\quad
+ D=x_+^2/(V-A)-B,\qquad a=x_+^2/(V-L_0).
+\]
+These invert the geometry formula on this branch, since the
+two ellipse angles and their signs determine its cut uniquely.
+The abscissa $\xi$ is recovered by solving $f_x(\xi,-d)=0$.
+
+All changes in $C,D,\xi,m,a,B$ are below $10^{20}\lambda^{40}$.
+For example the changes in $c,e$ are below $20\lambda^{40}$
+by the rotation formulas. On $|x|\le1$ the cut polynomials
+$Q,K$ and their first derivatives change by less than
+$10^5\lambda^{40}$ by substitution. At either ellipse root
+$|K'|>1$ and $|K''|<30$, so testing at distance
+$10^6\lambda^{40}$ on either side encloses the changed root.
+Use $|x_-|>.1$, $V-A>.01$, $V-L_0>.8$ in the inverse formulas.
+At the old $\xi$ in $[.0011,.0012]$ both conics exceed $.05$
+and the change of $f_x$ is less than $10^{10}\lambda^{40}$.
+Since $f_{xx}<-2$ throughout the new central cut interval,
+the mean value theorem bounds the shift of $\xi$.
+These strict geometry conditions have ample
+margins and are checked in \texttt{finite.py} and \texttt{low20.py}.
+
+For the final transfer use $\mathbf a,\hat y,\gamma$ independently
+of the elimination step. The complex domain checks in
+\texttt{cert20.py} include the additional coordinate $B$ in
+both polydiscs for the formal and angular rows. On radius
+$10^{-30}$ all the needed rows, applied to the pressure and
+controls, have modulus below $10^{70}$, with
+$|\mathbf a_j|<6$, $|\hat y_j|,|\gamma|<5$.
+Cauchy's inequality and the triangular change above now
+bound the changes in $\rho,c_3,\ldots,c_{23},D_0,\ldots,D_{10}$
+caused by taking 24 steps and rounding by
+$10^{180}\lambda^{40}<\lambda^{28}$ each.
+Approximation of $d_*$ in the targets thus costs less than
+$\lambda^{28}$ more. For $c_{23},D_{10}$ the total change
+from the joint zero is less than $\sqrt\lambda$.
+All geometric, pressure and normalized entries stay inside
+the $10^{-110}$ boxes about \texttt{center.json}, also for
+the displaced $B$. The absolute values of the raw controls
+are below 50 and $1/2<\gamma<1$ by \texttt{finite.py}.
