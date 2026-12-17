@@ -1,10 +1,10 @@
 # Lean verification for the integer-exponent quartic
 
-[Theorem statements and axioms](../../checks/lean.txt) · [Field definition](Quartic77/Concrete.lean) · [Count](Quartic77/Results.lean)
+[Theorem statements and axioms](../../checks/lean.txt) · [Field definition](Quartic77/Concrete.lean) · [Count](Quartic77/ThirtyFour.lean)
 
-**Unconditional lower bound of 20.** [Center77.twenty](Quartic77/Flow/Twenty.lean) proves that the second field has at least 20 distinct hyperbolic limit cycles. It uses the ten pairs at tangency. [SignedTen](Quartic77/Model/SignedTen.lean) certifies the signs and derivatives of the limiting integrals. [Central](Quartic77/Flow/Central.lean) transfers these estimates to periodic solutions of the actual vector field and separates their images.
+**Unconditional lower bound of 34.** [Concrete.at_least_34](Quartic77/ThirtyFour.lean) counts distinct hyperbolic limit cycles for the integer-exponent quartic. [SignedTen](Quartic77/Model/SignedTen.lean) and [FirstFour](Quartic77/Macro/FirstFour.lean) cover 14 pairs on divided central ovals. [AnnularSix](Quartic77/Exterior/AnnularSix.lean) supplies the three annular pairs.
 
-**The theorem for 77 remains conditional.** The parameter `h : Count.ReturnData Concrete.system` in `Concrete.count_of_returns` has no supplied witness. Neither theorem rules out additional cycles.
+**The theorem for 77 remains conditional.** [Concrete.lower_of_remaining](Quartic77/ThirtyFour.lean) reduces the count to signed intervals for seven more pairs and nine peak cycles, and a bound on the full-oval period and its first derivative. The latter would give twenty more cycles. [Assembly](Quartic77/Assembly.lean) proves the regions are disjoint. The first-return arguments use the specified field. There is no global exclusion theorem.
 
 ## Reproduce
 
@@ -32,4 +32,4 @@ All names below start with `Quartic77.`.
 | `Tangency.forty_transfer`, `Count.with_models` | Transfer and counting results with explicit hypotheses for the actual maps. |
 | `Concrete.count_of_returns` | Given seven suitable sections, their crossings and separation, at least 77 distinct orbit images of the specified quartic have hyperbolic returns. |
 
-The output uses [the dynamical definitions in the 75 project](../../../quartic75/formal/lean/Quartic75/DynamicsReturn.lean). The groups missing from the unconditional theorem are the other 11 central pairs, the 15 exterior cycles and the 20 whole central cycles. The 39/38 stability split and the multiplicity family are also outside the Lean result.
+The output uses [the dynamical definitions in the 75 project](../../../quartic75/formal/lean/Quartic75/DynamicsReturn.lean). The 39/38 stability split and the multiplicity family are outside the Lean result.

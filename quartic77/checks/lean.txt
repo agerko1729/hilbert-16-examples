@@ -1,5 +1,5 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Axiom report for 102 local modules and 51 imports from quartic75.
+Axiom report for 243 local modules and 53 imports from quartic75.
 
 Quartic77.Concrete.degrees :
   MvPolynomial.totalDegree (Quartic77.polyX Quartic77.Concrete.raw) = 4 ∧
@@ -79,3 +79,21 @@ Center77.twenty_images :
 'Center77.twenty_images' depends on axioms: [propext, Classical.choice, Quot.sound]
 Center77.twenty : 20 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
 'Center77.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.at_least_28 : 28 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Exterior.six :
+  6 ≤
+    {Γ |
+        Γ ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system ∧
+          ∀ p ∈ Γ, Quartic77.Fixed.Chart.ellipse p < 0}.encard
+'Quartic77.Exterior.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.twenty_images_of_evidence (h : Full77.Rescale.Evidence) :
+  ∃ v, Function.Injective v ∧ ∀ (i : Fin 20), Full77.Image i (v i)
+'Full77.twenty_images_of_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.lower_of_remaining (a : Center77.SignedWindows 7) (ha : ∀ (i : Fin 7), 1 / 10000 ≤ (a.window i).left)
+  (hb : ∀ (i : Fin 7), (a.window i).right ≤ Quartic77.Fixed.Chart.T - Low77.g4) (b : Peak77.WindowData false 8)
+  (c : Peak77.WindowData true 1) (d : Full77.Rescale.Evidence) :
+  77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.lower_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.at_least_34 : 34 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_34' depends on axioms: [propext, Classical.choice, Quot.sound]

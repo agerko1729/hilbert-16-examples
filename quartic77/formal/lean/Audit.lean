@@ -32,3 +32,13 @@ import Quartic77
 #print axioms Center77.twenty_images
 #check Center77.twenty
 #print axioms Center77.twenty
+#check Quartic77.Concrete.at_least_28
+#print axioms Quartic77.Concrete.at_least_28
+#check Quartic77.Exterior.six
+#print axioms Quartic77.Exterior.six
+#check Full77.twenty_images_of_evidence
+#print axioms Full77.twenty_images_of_evidence
+#check Quartic77.Concrete.lower_of_remaining
+#print axioms Quartic77.Concrete.lower_of_remaining
+#check Quartic77.Concrete.at_least_34
+#print axioms Quartic77.Concrete.at_least_34
