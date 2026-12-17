@@ -57,8 +57,8 @@ class P(dict):
         return P(((i, j-1), j*v) for (i, j), v in self.items() if j > 0)
 
 
-def primitive(g):
-    """Solve the polynomial transport equation up to weighted degree 26."""
+def primitive(g, degree=26):
+    """Solve the transport equation through the requested weighted degree."""
     c, e, p, q = g['c'], g['e'], g['p'], g['q']
     m = 2789
     x = P({(1, 0): Decimal(1)}) + g['xi']
@@ -84,7 +84,7 @@ def primitive(g):
     # operator is a*d/dx + b*(x-xi)*d/dy. At each degree, solve its
     # triangular system, setting even pure powers of x-xi to zero.
     result = P()
-    for n in range(1, 27):
+    for n in range(1, degree + 1):
         row = P()
         if n % 2:
             for j in range(0, n, 2):
