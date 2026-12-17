@@ -1,4 +1,4 @@
-import Quartic77.Upper.Height
+import Quartic77.Upper.TouchExclusion
 
 /-! Scope of the orbit exclusions for the rational second example. -/
 
@@ -44,3 +44,21 @@ import Quartic77.Upper.Height
 #print axioms Quartic77.Upper.ChartLoop.energy_osc
 #check Quartic77.Upper.ChartLoop.regions
 #print axioms Quartic77.Upper.ChartLoop.regions
+#check Quartic77.Upper.ChartLoop.turn_cont
+#print axioms Quartic77.Upper.ChartLoop.turn_cont
+#check Quartic77.Upper.ChartLoop.turn_zero
+#print axioms Quartic77.Upper.ChartLoop.turn_zero
+#check Quartic77.Upper.Null.Rule.avoid
+#print axioms Quartic77.Upper.Null.Rule.avoid
+#check Quartic77.Upper.Tau.above
+#print axioms Quartic77.Upper.Tau.above
+#check Full77.Touch.ka_negative
+#print axioms Full77.Touch.ka_negative
+#check Full77.Touch.speed_size
+#print axioms Full77.Touch.speed_size
+#check Full77.Touch.comparison
+#print axioms Full77.Touch.comparison
+#check Full77.Touch.mean_pos
+#print axioms Full77.Touch.mean_pos
+#check Full77.Touch.avoid
+#print axioms Full77.Touch.avoid

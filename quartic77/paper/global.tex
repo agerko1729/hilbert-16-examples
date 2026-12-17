@@ -218,3 +218,103 @@ exact calibration give
 This contradiction proves clearance. Taking logarithms of $w Q^m|K|$
 and using the bound on $\operatorname{osc} J$ gives the estimates
 for $E_0$. See \texttt{UpperAudit.lean} for the formal statements.
+
+
+\clearpage
+\subsection{Excluding the central tangency}
+\label{sec:touch}
+
+Write $h=f-f_\tau$, where $f_\tau=f(\xi,-d)$ is the height at
+contact. Every periodic orbit with $K>0$ satisfies
+\begin{equation}\label{eq:touch77}
+                 |E_0-f_\tau|>3\cdot10^{-4000}
+\end{equation}
+at every point. This part of the upper-bound argument has a simpler
+proof for the second field than the sector comparison in~\cite{q75}.
+The sign of a coefficient suffices where $\log |L|$ is unbounded.
+
+\paragraph{Small closed curves.}
+We use the following local test. On a rectangle let the vertical
+velocity have the sign of $v(x,y)$, strictly decreasing in $x$.
+Let $A\,\dd x+B\,\dd y$ have zero integral around the orbit, with
+$\partial_x B-\partial_y A$ of strict constant sign on the rectangle.
+For each fixed $y$ take the zero $z(y)$ of $v(\cdot,y)$, clamped at
+an endpoint if there is no zero. It is continuous by strict
+monotonicity. Subtract the differential of
+$\int_{x_0}^x A(s,y)\,\dd s$, with $x_0$ fixed. Then subtract from
+the remaining vertical coefficient its value at $x=z(y)$. This too
+subtracts an exact differential. The new coefficient vanishes at
+$z(y)$ and is strictly monotone in $x$. Its product with the vertical
+velocity has constant sign and is nonzero wherever the latter is
+nonzero in the interior. A nonconstant regular closed orbit cannot
+have identically zero vertical velocity. This proves the test for
+orbits strictly between the two vertical sides.
+
+If \eqref{eq:touch77} fails at one point, set $\eta=10^{-4000}$.
+In the ellipse the supporting plane gives
+\[
+              h+(x-\xi)^2+L^2\le\max(L,0).
+\]
+The oscillation bound then gives $|h|\le5\eta$ on the orbit.
+Indeed, for $|L|\ge\epsilon^2$ the logarithmic correction is small,
+and for $|L|<\epsilon^2$ the supporting plane bounds $h$ from above.
+If $L<0$ the whole curve lies in the rectangle
+$|x-\xi|,|L|<10^{-380}$. The test applies there to
+$\Theta$ and $v=\alpha_x$. Both $\partial_x v$ and the curl of
+$\Theta$ are strictly negative by integer interval enclosures.
+
+\paragraph{Above the cut.}
+Parametrize the raw ovals by angle $\theta$ and $h$. These
+coordinates are smooth on both sides of $h=0$. Use the periodic
+primitive $I$ and scalar $g$ defined by $\dd I=\mu-g\,\dd h$.
+They are obtained by integrating the odd part over a half turn and
+adding the even term $-Gm/Q$. Define
+\[
+ S=(y_5 U+y_6 W)/K,\quad a=S-\gamma\tau,\quad
+ r=1+\epsilon a,\quad \kappa=g-\tau,\quad B=1-\sigma\kappa,
+\]
+\[
+ v=\mu-\dd S/(\gamma m)-\tau\,\dd h,\qquad
+ P=\frac{(\omega^*-\omega)/\epsilon+b\,\dd x}{QK},
+ \qquad C=P-av .
+\]
+After division by $QK$ the orbit equation reads
+\[
+          r(\dd h+\epsilon\,\dd\log L)=\sigma(v+\epsilon P).
+\]
+Both $r$ and $B$ differ from one by at most $10^{-1000}$.
+After multiplying the equation by $L$, its $\dd h$ coefficient is
+positive. For $L\le10^{-2400}$ this uses $y_h\ge10^{-5}$, and
+stationarity at the cut gives $|y_\theta|\le10^{-1050}$. For larger
+$L$ the term $Lr$ dominates. Thus $\dot\theta\ne0$ and
+$|s|\le10^{-1000}$, where $s=\dd h/\dd\theta$.
+
+Put $Z_1=\log L+S/m-\gamma I$. The derivative of
+$h+\epsilon Z_1/B$ along the orbit, divided by $\sigma\epsilon$, is
+\[
+ R=\frac{C_\theta+C_hs}{rB}
+                 +Z_1\,\frac{\partial_\theta\kappa+s\partial_h\kappa}{B^2}.
+\]
+Compare this with $R_0=C_\theta+Z_1\partial_\theta\kappa$ at
+$k=10^{-3900}$. On this taller oval $R_0$ differs from the nominal
+angular integrand by the derivative of the periodic function
+$\kappa Z_1+S^2/(2\gamma m)$. The six-interval calculation of the
+whole period extends down to $10^{-5000}$ and gives mean
+$\overline R_0>10^{-331}$ at $k$.
+
+For $L>10^{-2400}$, the change in $\log L$ at the same angle between
+$h$ and $k$ has magnitude at most $10^{-1100}$. For smaller $L$ the
+supporting plane puts $(x,y)$ in the contact rectangle, and
+$L(\theta,h)\le L(\theta,k)$. There a kernel computation of a
+polynomial numerator gives $\partial_\theta\kappa\le-10^{-324}$.
+As $|\partial_h\kappa|\le10^{152}$, decreasing the logarithm
+can only increase its contribution to $R$. In both cases bounds
+on the smooth factors and their variation with height give
+\[
+                  R(\theta,h)\ge R_0(\theta,k)-10^{-400}.
+\]
+Add to the orbit function $\sigma\epsilon$ times a periodic primitive
+of $\overline R_0-R_0(\cdot,k)$. Its angular derivative is now
+strictly positive. This contradicts Rolle's theorem since the angle
+returns modulo $2\pi$. The Lean theorem is
+\texttt{Full77.Touch.avoid}.

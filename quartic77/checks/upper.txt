@@ -1,5 +1,5 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Recompiled 74 local modules and 3 imports from quartic75.
+Axiom report for 332 local modules and 55 imports from quartic75.
 
 Quartic77.Upper.confined {P : Quartic75.Dynamics.Plane} {Γ : Set Quartic75.Dynamics.Plane}
   (h : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) (hp : P ∈ Γ) :
@@ -69,3 +69,37 @@ Quartic77.Upper.ChartLoop.regions {Γ : Set Quartic75.Dynamics.Plane} (l : Quart
   (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) :
   (∀ (t : ℝ), 0 < Quartic77.Upper.Clear.K (l.x t) (l.y t)) ∨ ∀ (t : ℝ), Quartic77.Upper.Clear.K (l.x t) (l.y t) < 0
 'Quartic77.Upper.ChartLoop.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.turn_cont {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) : Continuous l.turn
+'Quartic77.Upper.ChartLoop.turn_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.ChartLoop.turn_zero {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ) : ∫ (t : ℝ) in 0..l.T, l.turn t = 0
+'Quartic77.Upper.ChartLoop.turn_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Null.Rule.avoid {a b c d s : ℝ} {A B D v : ℝ → ℝ → ℝ} (l : Quartic77.Upper.Loop)
+  (h : Quartic77.Upper.Null.Rule a b c d s A B D v) (hx : ∀ (t : ℝ), l.first t ∈ Set.Ioo a b)
+  (hy : ∀ (t : ℝ), l.second t ∈ Set.Icc c d) (hv : ∀ (t : ℝ), ∃ r, 0 < r ∧ (l.V t).2 = r * v (l.first t) (l.second t))
+  (hz : ∫ (t : ℝ) in 0..l.T, Quartic77.Upper.Null.form₀ l A B t = 0) : False
+'Quartic77.Upper.Null.Rule.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Upper.Tau.above {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ)
+  (hk : ∀ (t : ℝ), 0 < Quartic77.Upper.Clear.K (l.x t) (l.y t)) {t : ℝ}
+  (ht : Quartic77.Fixed.Chart.T - 3 * Quartic77.Upper.Tau.η ≤ Quartic77.Upper.Clear.energy (l.x t) (l.y t)) (i : ℝ) :
+  0 < Quartic77.Upper.Clear.L (l.y i)
+'Quartic77.Upper.Tau.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.Touch.ka_negative (t : ℝ) {h : ℝ} (hh : h ∈ Full77.band)
+  (hn : Quartic77.Upper.Tau.Near (Full77.x t h) (Full77.y t h)) : Full77.Touch.ka t h ≤ -Quartic77.Upper.Clear.dec 324
+'Full77.Touch.ka_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.Touch.speed_size (t : ℝ) {h : ℝ} (hh : h ∈ Full77.band) (hl : 0 < Full77.Touch.L t h)
+  (hv : |h| ≤ Quartic77.Upper.Clear.dec 3999) : |Full77.Touch.speed t h| ≤ Quartic77.Upper.Clear.dec 1000
+'Full77.Touch.speed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.Touch.comparison (t : ℝ) {h : ℝ} (hh : h ∈ Full77.band) (hl : 0 < Full77.Touch.L t h)
+  (hv : |h| ≤ Quartic77.Upper.Clear.dec 3999) :
+  Full77.Touch.ideal t Full77.Touch.ref - Quartic77.Upper.Clear.dec 400 ≤ Full77.Touch.rate t h
+'Full77.Touch.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.Touch.mean_pos : Quartic77.Upper.Clear.dec 331 < Full77.Touch.mean Full77.Touch.ref
+'Full77.Touch.mean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.Touch.avoid {Γ : Set Quartic75.Dynamics.Plane} (l : Quartic77.Upper.ChartLoop Γ)
+  (hp : Quartic75.Dynamics.PeriodicOrbit Quartic77.Concrete.system Γ)
+  (hk : ∀ (i : ℝ), 0 < Quartic77.Fixed.Chart.K (l.x i) (l.y i)) (u : ℝ) :
+  3 * Quartic77.Upper.Tau.η < |Quartic77.Upper.Clear.energy (l.x u) (l.y u) - Quartic77.Fixed.Chart.T|
+'Full77.Touch.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
