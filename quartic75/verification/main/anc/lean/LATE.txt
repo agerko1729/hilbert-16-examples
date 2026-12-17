@@ -1,0 +1,118 @@
+At least 34 hyperbolic limit cycles of the fixed rational quartic
+
+What Lean proves
+----------------
+The theorem LateChord.thirty_four in Quartic75/Late/LLThirtyFour.lean
+has no hypotheses. Its statement is
+
+  (34 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+LateChord.thirty_four_images gives an injective family of periodic
+orbit images. Each is isolated among periodic orbits and has a
+transverse first return with positive derivative different from one.
+
+The extension uses the central column of the paper's late slope
+table, in reverse order, with narrower windows and a different
+parameter. The twelve short-chord pairs from CENTER.txt and these
+five pairs belong to the same fixed quartic. The windows are
+separated in physical energy. Each yields two distinct periodic
+orbit images with transverse first returns, one on each side of
+the cut.
+
+The count is included in the scope of the paper's lower bound of
+75. The bounds cannot be added. This extension does not identify
+its individual orbit images with witnesses in the conditional
+theorems of Audit.lean.
+
+How to check
+------------
+In lean/, use Lean 4.30.0 and the pinned mathlib v4.30.0.
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditLate.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The first command is optional if mathlib is already built. The audit
+checks the type of the count and prints the axioms for both theorems.
+Only propext, Classical.choice and Quot.sound are used. The last
+command compares the field inputs with the article's coefficient file.
+
+Coordinates
+-----------
+LLData uses the value tau of the ellipse conic K where the rotated
+coordinate U vanishes. Write l = log(tau), r = (q-1+tau)/q and
+h = T - log(r) - l/m. Here h is the deficit from the cut tangency.
+As l increases, h decreases. In order of increasing deficit the
+windows have the following approximate locations.
+
+    deficit       tau          arc panels     tolerance exponent
+    .01515265     .028118           8                  75
+    .02435436     .00019214        11                  75
+    .03375985     1.934e-7         13                  75
+    .05491546     3.411e-14        19                  89
+    .11463466     2.942e-33        50                 125
+
+The panel counts are per endpoint. Each endpoint also has one
+wall panel. LLProbeData specifies the exact dyadic probes in r.
+On the level arc use a signed coordinate s with
+
+    Q = r(1-s^2),   J = (1-s^2)^m,   K = tau/J.
+
+U changes sign with s and W stays negative. LLArc and LLGeometry
+handle the turn at s = 0. LLReduction identifies the rescaled test
+N(l) = tau * Center75.Nominal.test(h) with a wall contribution
+plus an arc integral. The factor tau converts 1/K on the arc to J.
+
+Where to look
+-------------
+1. LLAnchor checks contact positions from approximate Q and K*J
+   identities. LLContact bounds the derivatives of the moving
+   endpoints. The open domain of the estimates contains each
+   complete closed window.
+
+2. LLWallEq removes a boundary derivative from the wall integral.
+   Subtracting any constant multiple of the derivative of the
+   height leaves the integral unchanged because the endpoints have
+   equal height. Choosing the constant close to a residue permits
+   a single polynomial approximation even near the ellipse. The
+   certificate needs no exact formula or special property of the
+   chosen constant. LLWallModel checks the residual after clearing
+   the conic denominators. LLWallCheck bounds the total wall error.
+
+3. LLPanelJ propagates the error for J using the equation
+   (1-s^2) J' + 2ms J = 0. LLPanelPoint uses the squared radical
+   identities multiplied by J. The factor s^2 in the U contribution
+   also occurs in its residual, so the estimate does not divide by
+   s at the turn. The arc calculation pairs the negative portion
+   with its reflection to cancel the odd term.
+
+4. LLValid and LLCollect turn integer polynomial inequalities into
+   ordered panels. LLTotal bounds the error in N by 2*10^11 times
+   the tolerance 10^(-exponent). The values at opposite ends have
+   opposite signs. Their absolute values exceed 10^(-57) for each
+   of the first three windows, 10^(-70) for the fourth and
+   10^(-106) for the fifth. The arithmetic relies on the checked
+   rational inputs, the dyadic model and kernel reduction.
+
+5. LLWall and LLIntegral bound the two second derivatives in l by
+   10^19 each. LLSecant combines these bounds with the endpoint
+   differences and a zero in each window. It proves
+   |N'(l)-N(l)| > 10^(-43) throughout. LLLabel transfers the
+   estimate to the physical deficit and establishes separation
+   from the last short chord. CCNominalCount supplies the first
+   return and counting argument described in CENTER.txt.
+
+Numerical proposals
+-------------------
+The working script residuals.py uses python-flint and the archived
+ancillary verifier to choose narrow probes, propose polynomials
+and compare the normalized values with independent quadrature.
+The optional --emit flag writes files with dyadic coefficients
+for the Lean data generators. The formal argument uses integer
+inequalities for the resulting coefficients. It requires no
+accuracy assumption on the proposal procedure or its quadrature.
+
+This extension was developed with OpenAI Codex. See README.txt,
+FLOW.txt, MEDIUM.txt, CENTER.txt and the paper for the earlier
+constructions and software references.

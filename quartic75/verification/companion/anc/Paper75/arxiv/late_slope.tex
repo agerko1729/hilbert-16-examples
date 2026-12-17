@@ -1,0 +1,88 @@
+\subsection{Seventeen brackets above the 0.72 probe}
+\label{sec:lateslope75}
+
+We refine the remaining brackets of Section~\ref{sec:fixedlow}
+using the coordinate $j=\log(m|h|/(qA^{m+1}))$. Each
+refined interval has radius $10^{-17}$ in $j$.
+The table gives its exact midpoint.
+\[
+\begin{array}{r|r|r}
+\text{Central (both sides)}&\text{Lower major}&\text{Upper full}\\ \hline
+-70.75121607108002293&-75.70627064038781675&-1.29522955479054395\\
+-26.85428891877860788&-29.93241527904676026&\\
+-11.30374217221328449&-13.28538683087913432&\\
+ -4.39018633382740870& -5.88916958413717102&\\
+  2.37358024111391233& -2.51829202018896993&\\
+                     & -1.29645157246499150&
+\end{array}
+\]
+For the lower central and lower major tests, the signs of
+$I/|h|$ at the right endpoints alternate down each column,
+starting positive. The upper central signs are the opposite
+of the lower central signs. The upper full test is positive
+at the right endpoint. In all cases the left endpoint has
+the opposite sign.
+
+The routine \texttt{late\_slope.check} verifies strict inclusion
+in the original brackets, the indicated signs, magnitudes
+above $10^{-32}$ at both ends and
+\[
+                       |I'(h)|>4\cdot10^{-15}
+\]
+throughout each interval. For the first two columns it
+evaluates $I/|h|$ and $I'(h)$ on the lower central and
+lower major contours. The upper central test and derivative
+have the opposite signs. For the last column the full oval
+around the lower maximum crosses the cut. Integrating around
+this entire oval gives an auxiliary period. The half-turn of
+Section~\ref{sec:contours75} takes this oval to the full upper
+oval and reverses the signs of both $I/|h|$ and $I'(h)$.
+This gives $2\cdot5+6+1=17$ brackets.
+
+Each turning point $r$ in $Q$ with $U=0$ solves
+$q(r-A)r^m=h$. The function on the left is strictly monotone
+on each side of $mA/(m+1)$. Each wall contact is also monotone
+in $j$ on its own branch by strict concavity of $f$ there.
+The routine bisects at the ends of the $j$ interval and takes
+the interval hull of each pair of enclosures. These hulls
+and the hull for $|h|/A^m$ therefore enclose all the
+parameters in the integral \eqref{eq:diskprime75}.
+
+Off the turning points, the routine maps each interval of
+integration affinely to $[0,1]$. To integrate up to a simple
+radical zero $r$, write the radicand as
+\[
+ R(z)=D(z)-D(r)(r/z)^m,\qquad
+ D(z)=q(A-z)\quad\text{or}\quad p(z-L_0).
+\]
+For the other endpoint $b$ put $k=b-r$, $z=r+kv^2$,
+$w=kv^2/r$, and define
+\[
+ S(v)=D'k+D(r)\frac{k}{r}\frac{1-(1+w)^{-m}}{w}.
+\]
+Then $R(z)=v^2 S(v)$, and the derivative quadrature
+\texttt{rad} uses
+\begin{equation}\label{eq:rad75}
+ \int_{\min(r,b)}^{\max(r,b)}
+    \frac{E(z)\,dz}{2z^2\sqrt{\Delta R(z)}}
+ = \frac{|k|}{\sqrt\Delta}\int_0^1
+    \frac{E(z)\,dv}{z^2\sqrt{S(v)}} .
+\end{equation}
+Here $E$ is $E_2$ for the $U$ radical and $E_1$ for $W$.
+The sign from differentiation and the direction of integration
+are applied separately. For the value quadrature replace
+$1/\sqrt{S(v)}$ on the right by
+$2v^2 z^m\sqrt{S(v)}/|h|$. If both endpoints are turning
+points, split at their midpoint first. For $|w|<.001$ the
+quotient in $S$ is evaluated as
+$m\,{}_2F_1(1,m+1;2;-w)$, by the binomial series.
+This expression includes the removable value $m$ at zero.
+Acb checks the branches of the other powers and square roots.
+For the derivative, both endpoints and all intervening
+heights are covered by one evaluation with interval parameters.
+
+Applying the slope test of Section~\ref{sec:low_slopes75}
+with $\beta=4\cdot10^{-15}$ gives the lower bound
+$4m\cdot10^{-15}-(m+1)\delta$ for the absolute derivative
+of the actual normalized displacement in $\log t$ at any
+zero in these intervals.

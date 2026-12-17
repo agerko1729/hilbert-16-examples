@@ -1,0 +1,4338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{24,44,65}
+\definecolor{teal}{RGB}{0,90,104}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A planar quartic vector field with exactly 75 limit cycles},
+  pdfauthor={},pdfkeywords={limit cycles, Hilbert's sixteenth problem,
+  polynomial vector fields, slow-fast systems, computer-assisted proof},
+  bookmarksnumbered=true}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=4000
+\widowpenalty=4000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\proofrepo}{\href{https://github.com/agerko1729/hilbert-16-examples/tree/quartic75-v1/quartic75}{\texttt{agerko1729/hilbert-16-examples}}}
+\title{A planar quartic vector field with exactly 75 limit cycles}
+\author{}
+\date{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A planar quartic vector field\\[2pt]
+with exactly 75 limit cycles\par}
+
+\end{center}
+\begin{abstract}
+We construct a planar polynomial vector field of degree four with rational
+coefficients and prove that it has exactly 75 nonconstant periodic orbits.
+All are hyperbolic. They form four disjoint nests of 38, 22, 11 and 4
+cycles. This gives $H(4)\ge 75$ in Hilbert's sixteenth problem.
+In an auxiliary plane, a line representing infinity cuts the ovals
+of a first integral. On divided central ovals the two first-order
+displacements are opposites. Each of 22 zeros yields one cycle on
+each side of the line. A second-order calculation gives 16 more
+on uncut ovals, where the first-order displacement vanishes. The remaining
+15 lie between two conics. To exclude further orbits, we bound the
+variation of energy along an arbitrary periodic orbit and compare its
+interior with explicit superlevel regions, even at a saddle connection.
+The exact count persists on an open set of coefficients. The proof
+uses interval arithmetic. A separate Lean proof covers existence and
+hyperbolicity of 75 cycles.
+\end{abstract}
+
+\section{The result and its scope}\label{sec:result}
+
+\begin{theorem}\label{thm:main}
+The vector field \eqref{field75} with the rational data of
+Section~\ref{sec:inputs} and $\epsilon=10^{-50\,000\,000}$ has total
+degree four. Its nonconstant periodic solutions have exactly $75$
+distinct images in the plane, all hyperbolic limit cycles.
+They form four nests of sizes $38,22,11,4$ with disjoint outer
+interiors. Of the cycles, $38$ are attracting and $37$ repelling.
+\end{theorem}
+
+We count a closed orbit once, regardless of its starting point or the
+number of times a solution traverses it. A \emph{limit cycle} is an
+isolated periodic orbit. It is \emph{hyperbolic} if the derivative
+of its transverse first return differs from one. A \emph{nest} is a
+family of cycles whose bounded interiors are ordered by inclusion.
+
+Let $H(n)$ be the supremum of the number of limit cycles of a
+real planar polynomial field of degree at most $n$. The theorem gives
+a lower bound on $H(4)$. The upper bound of 75 is for the specified
+field. Corollary~\ref{cor:open} extends the count to an open
+neighborhood of that field without giving a radius.
+
+\medskip\noindent\textbf{Guide to the proof}\par\smallskip
+\noindent
+\begin{tabular}{@{}ll@{}}
+\toprule
+Sections & Main steps\\
+\midrule
+\ref{sec:field}--\ref{sec:contours75}
+  & Define the rational field and identify the limiting contours.\\
+\ref{sec:calibration}--\ref{sec:fulltest}
+  & Bracket 59 cycles at first order and 16 at second order.\\
+\ref{sec:exteriorquant}--\ref{sec:proof}
+  & Transfer the sign and slope bounds to actual returns.\\
+\ref{sec:clearance}--\ref{sec:interp}
+  & Confine every orbit and exclude additional fixed points.\\
+\ref{sec:configuration}--\ref{sec:open}
+  & Prove the configuration in Figure~\ref{fig:configuration} and its persistence.\\
+\ref{sec:verify}
+  & Reproduce the arithmetic and identify the scope of the Lean proof.\\
+\bottomrule
+\end{tabular}
+
+\newpage
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{configuration.pdf}
+\caption{The configuration of all 75 cycles. On the left, the
+ellipse $K=0$ and the cut $L=0$ divide the disk $Q>0$ into four
+regions in the auxiliary $(x,y)$ plane. On the right, each ring
+represents one cycle. The rings show containment and forward-time
+stability, with a wider gap between groups in the table. Their
+shapes and distances are schematic. The nests of 4 and 11 each
+have three annular cycles surrounding the cycles near one peak.
+Section~\ref{sec:configuration} proves the configuration.}
+\label{fig:configuration}
+\end{figure}
+
+\subsection{How the four nests arise}
+Write $(X,Z)$ for the polynomial coordinates. In the auxiliary
+plane, $L=y+d=1/Z$, so the two sides of the cut $L=0$ correspond
+to the two signs of $Z$. The disk $Q>0$ contains the ellipse $K=0$.
+In both planes the outermost cycles of different nests enclose
+disjoint disks.
+
+Inside the ellipse, a cut through a level oval leaves two arcs.
+Join each arc to the intervening segment on the cut to form two
+\emph{clipped} contours. Their leading return displacements are
+opposites. The same 22 sign changes therefore give 22 cycles on
+each side. The 16 cycles from uncut ovals lie inside the upper
+group of 22, giving the largest nest.
+
+Between the conics, low levels bound annuli. The cut divides each
+annulus in two. Three cycles arise on each side. At higher levels
+there are two peaks, each surrounded by its own ovals. The three
+upper annular cycles enclose one peak cycle. The three lower ones
+enclose eight. This accounts for the two smaller nests.
+
+\newpage
+\subsection{From limiting contours to actual returns}
+The segment on the cut is a limiting path. Actual trajectories
+approach the cut, travel close to it and leave on the same side.
+The limiting period includes contributions from the arcs and
+the connecting segments. It controls the displacement to first
+order for $44+6+9=59$ cycles. The same integral around an
+uncut central oval vanishes identically.
+
+The key to the remaining 16 cycles is what happens when a
+central oval becomes tangent to the cut. Write $s$ for the
+logarithmic level measured from tangency. As $s$ increases to
+zero, the lower arc and its chord enclose a shrinking cap.
+The period of this cap determines the fractional powers of $s$
+in the next displacement coefficient on the uncut side, $s>0$.
+After adjusting the integer powers, we obtain an approximation
+to a degree-16 Chebyshev polynomial in a rescaled $\sqrt{s}$.
+
+To pass from these calculations to hyperbolic cycles, we control
+the error in the return and its derivative. Close to the cut the
+traversal can take a very long time. We estimate the multiplier
+by a variational equation along the path in
+Section~\ref{sec:exteriorquant}. On the uncut ovals we use
+analyticity in the parameters in Section~\ref{sec:mixbound75}.
+A \emph{bracket} below is an interval of section energies with
+opposite displacement signs at its ends.
+
+For the upper bound, the starting point is an unknown orbit.
+We prove it stays in one of the four regions of the figure.
+Inside the ellipse, concavity supplies sections and a direct
+estimate excludes the tangency band. Between the conics, a
+return near a saddle need not follow a single regular oval.
+We compare the Jordan interior of the orbit with one or two
+explicit regions in area. Stokes' theorem then gives a necessary
+inequality for the corresponding contour integrals. Uniform
+estimates exclude all but the original brackets.
+
+\subsection{Relation to earlier work}
+Bounding $H(n)$ and describing the possible arrangements of the cycles are
+the dynamical part of Hilbert's sixteenth problem~\cite{hilbert}.
+By simultaneous bifurcation from three
+centers, Christopher~\cite{christopher} obtained $22$ cycles in
+degree four and Prohens and Torregrosa~\cite{prohens} obtained
+$8+12+8=28$. A computational precedent is Johnson's use of
+pseudo-Abelian integrals for a symmetric quartic~\cite{johnson}.
+Br\'ehard, Brisebarre, Joldes and Tucker~\cite[Sec.~7.1]{brehard}
+found an implementation error in the argument for $26$ cycles and
+proved a lower bound of $24$ with different perturbation coefficients.
+
+Recent unrefereed preprints contributed by Gerko~\cite{ag28,ag30}
+report cubics with at least $28$ and exactly $30$ cycles, respectively. Those contributed by
+Be\v{s}evi\'c~\cite{iv29,iv40} report quartics with at least $29$ and at least $40$
+hyperbolic cycles. The latter construction adds ten distant
+cycles to a variant~\cite{iv30} of the cubic in~\cite{ag30}.
+
+In degree two, Galias and Tucker~\cite{songling} proved an
+exact count of four for the Songling system. In degree three,
+Chen, He and Jia~\cite{chen} exhibit three configurations of
+25 cycles. The cubic constructions in~\cite{ag28,ag30} pair zeros on two
+families of ovals by making the sum of two period integrals small.
+Here the two integrals on opposite sides of the line sum to zero
+identically for the divided central ovals. As in~\cite{ag30},
+we also use path length to control displacement errors when
+return times can be very large.
+
+The integrable part has the slow-fast Darboux form studied by
+Bobie\'nski, Marde\v{s}i\'c and Novikov~\cite[Eq.~(1.3)]{bmn}.
+In the notation of Section~\ref{sec:field}, set $\sigma=0$,
+multiply $\alpha$ by $L$ and hold the conic $K^*$ fixed.
+The slow curve is $L=0$ and the fast first integral on each
+sign component is $Q|K^*|^\nu$. Their bound on isolated zeros
+of the first variation assumes a single quadratic contact and
+no interior singularity of the fast foliation. Our upper central
+region contains a fast center. In Section~5, item~(2) and
+Figure~5.1 of \cite{bmn}, the authors discuss precisely such
+a slow curve cutting a nest of periodic orbits. We prove the return estimates
+separately. Huzak~\cite{huzak} studies finite cyclicity near
+nilpotent contact points in this setting.
+
+On regular uncut ovals the second-order calculation in
+Section~\ref{sec:ordinary75} uses the decomposition underlying
+Fran\c{c}oise's algorithm~\cite{francoise,annulus}. We also
+compute how the first variation changes as the slow-fast
+parameter varies. The fractional powers in this term link
+the displacements on the two sides of the tangency.
+
+\subsection{Exact specification of the example}\label{sec:inputs}
+The exact inputs are $\epsilon=10^{-50\,000\,000}$ and the
+decimal strings in \texttt{coefficients.json}, read as rationals.
+Some cancellations use thousands of digits. The rounded values
+in Section~\ref{sec:field} convey the geometry only. The file
+is supplied with the source under \texttt{anc/} and in the
+\href{https://github.com/agerko1729/hilbert-16-examples/tree/quartic75-v1/quartic75}{versioned proof archive}. Its SHA-256 digest is
+\begin{center}\small\ttfamily
+03fc939d94dda083a793f327e14f0083d85da8abf5c72116df6ea37075f3d19c
+\end{center}
+For a direct polynomial specification, each row of
+\texttt{monomials.txt} in the proof archive gives a component
+and $(i,j,a_0,a_1,a_2)$. Its contribution is
+$(a_0+a_1\epsilon+a_2\epsilon^2)X^i Z^j$.
+The verifier expands \eqref{field75} and checks every row.
+
+\section{The rational vector field}
+\label{sec:field}
+We first specify the field by a differential in an auxiliary
+plane. Two cancellations make its projective transform polynomial.
+In \texttt{coefficients.json} denote the entries of
+\texttt{geometry} by $p,q,d,t_{\rm rot},m$ in order. Put
+\[
+ c=(1-t_{\rm rot}^2)/(1+t_{\rm rot}^2),\qquad e=2t_{\rm rot}/(1+t_{\rm rot}^2),\qquad \nu=1/m .
+\]
+They give $p\simeq1.02575,\ q\simeq 12.5318,\ d\simeq.25762,\ t_{\rm rot}\simeq.1889045$
+and $m\simeq735.05549$. The value of $m$ only enters
+the equations as a scalar. In auxiliary coordinates put
+\[
+ U=cx-ey,\quad W=ex+cy,\quad L=y+d,\quad
+ Q=1-U^2-W^2,\quad K=1-pU^2-qW^2 .
+\]
+The eleven entries of \texttt{omega} in order are
+\[
+ (A_{1,0},A_{1,1},A_{1,2},A_{2,0},A_{2,1},A_{2,2},
+  G,t_0,t_1,t_3,t_5).
+\]
+Take $A_i(z)=\sum_{j=0}^2 A_{i,j}z^j$. Define
+\begin{align*}
+ \omega&= A_1(Q)dW - A_2(Q)dU
+  -\tfrac12 Q(A_{1,2}W-A_{2,2}U)dQ-G\,dK,\\
+ T(x)&=t_0+t_1x+t_3x^3+t_5x^5,\qquad b(x)=-t_5x^4 .
+\end{align*}
+The seven entries of \texttt{Y} are $y_1,\ldots,y_6,\gamma$.
+Use the six $y_j$ in the exact formulas of
+Section~\ref{sec:controls} to set
+\[
+ K^*=K+\epsilon(u_U U+u_W W),\quad
+ \omega^*=\omega+\epsilon\omega_1,\quad
+ \epsilon=10^{-50\,000\,000},\quad \sigma=\epsilon\gamma .
+\]
+The appearances of $K$ in $\omega$ and $\omega_1$
+remain centered. Put
+\[
+ \alpha=K^*dQ+\nu Q\,dK^*+\epsilon QK^*dL/L
+ -\sigma(\omega^*+\epsilon b\,dx+\epsilon T\,dL/L).
+\]
+The actual field in coordinates $(X,Z)$ is
+\begin{equation}\label{field75}
+ (\dot X,\dot Z)=Z^4(-x\alpha_x-L\alpha_y,-\alpha_x),\qquad
+ x=X/Z,\qquad y=1/Z-d .
+\end{equation}
+Here $\alpha_x,\alpha_y$ are coefficients of the form.
+The homogeneous part of degree four in $\omega$ annihilates
+the radial vector $(x,y)$, and $xb+T$ has degree at most four. Thus both
+entries in parentheses are polynomials of total degree
+at most four in $x,L$, with powers of $\epsilon$ at most
+two. Each $x^iL^j$ becomes $X^iZ^{4-i-j}$ after the
+substitution and multiplication by $Z^4$.
+In particular the formula extends polynomially to $Z=0$.
+The script \texttt{plane.py} expands it over the rationals,
+checks the table, and finds a coefficient of degree four
+whose constant part in $\epsilon$ has magnitude above one.
+All parts have magnitude below $10^{22}$, proving exact
+degree four. On $Z\ne0$ the auxiliary equations are
+$Z^2(-\alpha_y,\alpha_x)$. Each half-plane of fixed
+sign of $L$ maps diffeomorphically to the half-plane with
+that sign of $Z$.
+
+\subsection{Six rational perturbation directions}
+\label{sec:controls}
+The entries $y_1,\ldots,y_6$ select six perturbation directions.
+The last two displace the center of $K$ and modify the
+differential as well. The choice of the corrections is explained
+in Section~\ref{sec:controlverify}.
+
+Apply the following formulas to the two rows
+\[
+\begin{array}{c|ccccc}
+ P&R&k&\rho&a(Q)&y\\ \hline
+ U&W&p& 1&A_1(Q)&y_5\\
+ W&U&q&-1&A_2(Q)&y_6
+\end{array}
+\]
+Write $a(Q)=a_0+a_1 Q+a_2 Q^2$ and set
+\begin{align*}
+ t_k&=\frac{m(k-1)}{k(m+1)},&
+ E(Q)&=(m-1)a_0+ma_1 Q+(m+3/2)a_2 Q^2,\\
+ u_P&=\frac{(m-1)y}{E(t_k)},&
+ C_0+C_1Q&=\frac{u_P}{k(m+1)}
+        \big[ma_1+(m+3/2)a_2(Q+t_k)\big],\\
+ A_P(Q)&=\frac{m-2}{2(m-1)}C_0+\frac{C_1}2 Q,&
+ B_P(Q)&=-\frac{m}{2(m-1)}C_0-\frac{C_1}2 Q .
+\end{align*}
+Each row requires $E(t_k)\ne0$. With
+$\chi=y_1K+y_2+y_3(1-Q)$, take
+\begin{align*}
+ r_0+r_1Q+r_2K&=-\chi+B_U(Q)-A_W(Q),\\
+ s_0+s_1Q+s_2K&=\chi+y_4+A_U(Q)-B_W(Q),\\
+ \omega_1&=W(r_0+r_1Q+r_2K)\,dU+U(s_0+s_1Q+s_2K)\,dW .
+\end{align*}
+These coefficients are rational for rational data. The differential
+has degree at most three. The function \texttt{regular} in
+\texttt{regular.py} returns $u_U,u_W,(r_0,r_1,r_2),(s_0,s_1,s_2)$.
+
+\section{Energy levels and limiting contours}
+\label{sec:contours75}
+Where the expressions are defined in $Q>0$, put
+\begin{gather*}
+ h=Q^m K,\qquad f=\log Q+\nu\log|K|,\qquad f_\epsilon=f+\epsilon\log|L|,\\
+ \mu=\omega/(QK),\qquad \tau=T/(QK),\qquad \psi=\mu-\tau\,df .
+\end{gather*}
+Use a star when replacing $K$ by $K^*$ and $\omega$ by
+$\omega^*$. Along trajectories with the denominators
+nonzero we have
+\begin{equation}\label{id}
+ df_\epsilon^*=\sigma\Theta,\qquad
+ \Theta=\frac{\omega^*+\epsilon b\,dx-T\,df^*}{QK^*-\sigma T}.
+\end{equation}
+We also write $E=f_\epsilon^*$. The identity follows by substituting $\epsilon\,dL/L=df_\epsilon^*-df^*$
+in $\alpha=0$.
+
+Multiplying the auxiliary field by $L^3$ gives
+$(-L\alpha_y,L\alpha_x)$, analytic across the line and equal to
+$(-\epsilon(QK^*-\sigma T),0)$ there. At
+$\epsilon=\sigma=0$ the line consists of equilibria.
+Where $QK\ne0$, the transverse eigenvalue is $QKf_x$.
+Dividing it by the leading slow speed $-QK$ gives
+$-f_x(x,-d)$. Its integral between two points on the
+line vanishes precisely when their heights agree. This
+balance of contraction and expansion is an entry--exit
+relation (compare~\cite{entryexit}). Section~\ref{sec:exteriorquant}
+proves the passage estimates directly.
+
+In a chosen component of $Q>0$ with $K$ of either fixed sign,
+take the superlevel sets $|Q^mK|\ge |h|$. Intersect them with
+either closed half-plane bounded by $L=0$. Orient each boundary
+of a clipped disk counterclockwise, with the superlevel region
+on the left. Take the first return
+in this orientation, using negative time where necessary.
+A return and its inverse have the same fixed points.
+A piece following the cut
+joins two points where $f$ on the cut has the same value, with
+strictly larger values in between. Define the contour integral by
+\[
+                  I_\pm(h)=h\oint\psi ,
+\]
+for the indicated boundary in $L\gtrless0$, including its
+segments on $L=0$. If several components occur, specify
+the component when using this notation. We allow an
+ordinary oval to have no cut segment. On an ordinary arc
+$df=0$, while on the line one uses the full $\psi$. We call $I/h$ the
+normalized integral. If $\Delta(F)$ is the change of
+$f_\epsilon^*$ from a section mark of energy $F=\log|h|/m$
+to its return, the two estimates we need are
+\[
+ \begin{array}{ll}
+ \Delta(F)/\sigma=I(h)/h+R_1(F)
+    &\text{on the first-order families},\\
+ \Delta(F)/(\sigma\epsilon)=M(F-f_\tau)+R_2(F)
+    &\text{on the uncut central family}.
+ \end{array}
+\]
+Here $f_\tau$ is defined below and $M$ in \eqref{mix}.
+Both $R_i$ and $R_i'$ are smaller than $10^{-50\,000}$
+in absolute value on the brackets used in the proof.
+
+\subsection{Which paths close}
+For $K>0$ the function $f$ is strictly concave and
+has one maximum at the origin. Its regular ovals bound convex
+disks. A cut across a disk gives one arc and a line segment
+on each side. Let $x_\tau$ be the maximizer of $f$ on the cut
+between the two roots $x_-<x_+$ of $K$ there. Write $f_\tau$
+for its value. Near the tangency use $s=f-f_\tau$ as the
+signed level offset. For small $s>0$ the full oval lies above
+the cut. For $s<0$ near zero the lower part is a short cap (Figure~\ref{fig:contours}).
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{contours.pdf}
+\caption{On the left, the cut crosses the ellipse at $x_-$ and
+$x_+$. The red point is $(x_\tau,-d)$. The disk inside the ellipse has $K>0$. On the right,
+arcs of three central ovals near the maximizer $x_\tau$ on the cut,
+with level offsets $s=-0.004,0,+0.004$. The shaded cap belongs
+to the lowest level. Vertical distances in the detail are
+magnified by a factor of about $2.86$. The sixteen uncut cycles
+and the nearest seven pairs have much smaller absolute offsets.}
+\label{fig:contours}
+\end{figure}
+
+For $K<0$ write $(U,W)=r(\cos\theta,\sin\theta)$ and
+$J=p\cos^2\theta+q\sin^2\theta$. On this ray
+\[
+       |h|=Q^m[J(1-Q)-1],\qquad 0<Q<1-1/J .
+\]
+The unique maximum occurs at $Q=m(1-1/J)/(m+1)$ and
+increases strictly with $J$. At heights below the maximum
+for $J=p$, the uncut region is an annulus bounded by two
+radial graphs. Above it and below the maximum for $J=q$,
+there are two disks near the two $W$ semiaxes. The graphs
+join smoothly at their ends since $J'$ is nonzero there.
+On either disk the indicated semiaxis passes through
+the center, where $|h|$ takes its maximum. For existence we avoid
+the separating level with saddle points. For the upper bound
+we treat it in Section~\ref{sec:detect}.
+
+Put $V=1-d^2$. Between the roots
+$-\sqrt V,x_-,x_+,\sqrt V$ on the cut, $f$ is strictly
+concave on each of the three intervals. This follows by
+factoring both quadratics and differentiating
+$\log|x-x_j|$ twice. In the checked geometry
+$W(x_-)<0<W(x_+)$ on the cut, and $W$ increases there.
+The two exterior intervals thus correspond to opposite
+signs of $W$. At small negative heights the annulus has
+two cut intervals, each joining the inner and outer
+boundaries. Each oval crosses the cut transversely twice
+and contributes one connected arc on each side. The two
+cut segments pair the four ends into a single circuit on
+each side. The inner arc runs clockwise around the hole. This description persists below
+the saddle level when both cut maxima are higher, as checked
+below. Above the saddle level each peak disk can have
+only one cut interval. The part on the side containing
+its center is called the major part. The whole radial segment
+through the peak stays on this side, including the outer
+mark of the circuit. The other part, if present,
+is the minor part. The major part continues into a full oval
+as the cut interval shrinks to a point. Indeed the $+W$
+semiaxis is above the cut outside $K=0$ and the $-W$
+semiaxis is below it since $d<c/\sqrt q$. The cut maxima
+are strictly below the disk maxima. The vanishing
+cut interval therefore gives a regular tangency, with
+the normal derivative of $f$ into the major side positive.
+
+\subsection{Cancellation on full contours}
+Under the half-turn $(U,W)\mapsto(-U,-W)$ the first three
+terms in $\omega$ change sign. The last term divided by
+$QK$ integrates to zero on any full level since
+$dK/(QK)=-m\,dQ/Q^2$ there. Thus the full central and
+annular boundary periods vanish. Splitting their boundaries
+with the cut gives opposite tests on opposite sides since
+the line contributions cancel. The two perturbed return maps
+can have their zeros at different heights in a common bracket.
+The two peak disks are
+exchanged by the half-turn, so their full periods are
+negatives of one another. We write $x_p=x_+$ and $x_m=x_-$.
+The upper reference $\mathcal B_+$ is the integral of
+$Q^{m-1}\omega$ along the upper arc of $K=0$ from
+$x_p$ to $x_m$, minus $\nu[Q^{m-1}T]_{x_p}^{x_m}$.
+The term $\mathcal B_+/|h|$ dominates the test at the very
+smallest levels and rapidly becomes negligible as $|h|$ grows.
+Its prescribed small size accounts for the exceptional precision
+of one of the input coefficients.
+
+For reference, the numerical tests use the following level
+coordinates, with $A=1-1/q$.
+\[
+\begin{array}{c|l}
+ F=\log|h|/m                 &\text{logarithmic energy}\\
+ t=e^F                       &\text{low and middle levels}\\
+ j=\log(m|h|/(qA^{m+1}))     &\text{levels near the exterior maxima}\\
+ s=F-f_\tau                  &\text{offset from central tangency}\\
+ v=\sqrt{-s},\quad u=\sqrt{s}&\text{cut and uncut sides, respectively}
+\end{array}
+\]
+In these tests the geometry, including the rotation parameter
+$t_{\rm rot}$ in Section~\ref{sec:field}, is held fixed.
+
+\section{Computing the reference integral on the ellipse}\label{sec:calibration}
+
+Write $L_0=1-1/p$, $A=1-1/q$, $V=1-d^2$. On $y=-d$ we have
+$U=cx+ed$, $W=ex-cd$, $Q=V-x^2$ and $K=-ax^2+2bx+f_0$,
+where
+\[
+ a=pc^2+qe^2,\qquad b=(q-p)ced,\qquad
+ f_0=1-(pe^2+qc^2)d^2 .
+\]
+Thus our two abscissas are $x_p=(b+\sqrt{b^2+af_0})/a$ and
+$x_m=(b-\sqrt{b^2+af_0})/a$. This calculation uses the rational
+parameters directly, with $c^2+e^2=1$ imposed exactly.
+
+For either abscissa $x$ put $r=Q(x)/A$, $k=L_0/A$ and
+\[
+ J_j(z)=\int_0^1\big[z+(r-z)t^2\big]^{j-1}\,dt .
+\]
+Assume $0<k<r<1$, $m>0$ and $\cos(\pi m)\ne0$. Define
+\[
+ C_m=\sqrt{\pi}\,\Gamma(m)/\Gamma(m+1/2),\qquad s=1/2-m.
+\]
+Then the two moments needed at $x$ are
+\begin{align*}
+ J_m(k)&=\frac{k^{-s}}{2\sqrt{r-k}}
+          \big[C_m\tan(\pi m)-\mathrm B_{k/r}(s,1/2)\big],\\
+ J_m(1)&=\frac{\mathrm B_{1-r}(1/2,m)}{2\sqrt{1-r}}.
+\end{align*}
+Here $\mathrm B_z$ denotes the lower incomplete beta function with
+analytic continuation in its parameters. Indeed, substituting
+$u=k/(k+(r-k)t^2)$ in the first integral gives the factor
+$k^{-s}/(2\sqrt{r-k})$ times
+$\int_{k/r}^1 u^{s-1}(1-u)^{-1/2}\,du$.
+For $0<m<1/2$ this integral is a difference of beta functions,
+and Euler's reflection formula gives
+$\mathrm B(s,1/2)=C_m\tan(\pi m)$. The integral from $k/r$ to $1$
+is entire in $s$, so the difference continues to the stated $m$.
+The second formula follows by substituting $u=(1-r)t^2$.
+For $r<1/2$ we use $C_m-\mathrm B_r(m,1/2)$ in its numerator.
+Integration of the derivative of $t[z+(r-z)t^2]^m$ gives
+\[
+ (2m+1)J_{m+1}(z)=r^m+2mzJ_m(z).
+\]
+
+Write $(v,b_1)=(J_m(k),J_{m+1}(k))$ and
+$(w,b_2)=(J_m(1),J_{m+1}(1))$. The coefficient vector is
+\[
+ P=(A_{1,0},A_{1,1},A_{1,2},A_{2,0},A_{2,1},A_{2,2},
+ G,t_0,t_1,t_3,t_5).
+\]
+The normalized upper reference $\mathcal B_+/A^{m-1}$ equals
+$R\cdot P$, where $R=H(x_p)-H(x_m)$ and $H$ is the row vector
+\[
+ H(x)=\big(-Wv,-WAb_1,-WL_0Ab_1,Uw,UAb_2,UA^2b_2,0,
+             r^{m-1}(1,x,x^3,x^5)/m\big).
+\]
+Indeed, on $K=0$ the coefficients of $dW$ and $-dU$ in $\omega$
+reduce respectively to $A_{1,0}+(A_{1,1}+L_0 A_{1,2})Q$ and
+$A_{2,0}+(A_{2,1}+A A_{2,2})Q$. Their primitives weighted by
+$(Q/A)^{m-1}$ are obtained by integrating each coordinate from
+zero. The arc runs from $x_p$ to $x_m$ and the last four entries
+give the oppositely oriented cut term.
+
+\paragraph{The numerical certificate.}
+The function \texttt{reference} in \texttt{check.py} sets
+the working precision to 19,000 decimal digits before converting
+any coefficients to balls. It uses \texttt{calibration.py} to
+enclose $R$ and evaluates $R\cdot P$ with these same
+ball-arithmetic operations. The resulting interval lies
+strictly between $-1.01\cdot10^{-16000}$ and
+$-.99\cdot10^{-16000}$. The entry $A_{2,0}$ has
+16,010 decimal places. The check needs only this interval,
+regardless of how the entries were chosen.
+
+\section{Signs and slopes on first-order contours}
+\label{sec:fixedlow}
+
+This section gives 35 brackets, using the first-order
+test $I/|h|$. Sections~\ref{sec:low_slopes75} and~\ref{sec:lateslope75}
+refine them. Section~\ref{sec:fixedchords75} will add 24 more.
+Orient each circuit counterclockwise. Write $Y_j=Q(x_j,-d)$
+for $j=p,m$. Put $i=\operatorname{sign}h$,
+$t=|h|^{1/m}$ and
+\[
+ \rho=\mathcal B_+/A^{m-1},\qquad
+ \mathcal R(t)=\frac{\rho}{A}\left(\frac At\right)^m
+     =\frac{\mathcal B_+}{|h|}.
+\]
+We use the separately verified bound
+$-1.01<10^{16000}\rho<-.99$ for the same rational data.
+The sign tables use $I/|h|$. Multiplication by $i$ gives
+$I/h$, the integral compared with the normalized return.
+The routine \texttt{lowcheck.check(g)} uses the contour
+evaluators of \texttt{contours.py} with these data.
+It checks the branch inequalities, the order of the probes
+and their strict sign margins. In particular,
+\[
+ .5L_0<t_s<.055<t_{\mathrm{cut},p}<Y_p<.18,\qquad
+ .91<Y_m<A .
+\]
+Here $t_s$ denotes the saddle height in the $t$ variable,
+and $t_{\mathrm{cut},p}$ the maximum on the positive-$x$
+exterior interval of the cut. The smallest $|h|$ in this
+section exceeds $10^{-20608}$ since $m<736$. The checks
+in \texttt{lowcheck.py} give a gap in $f=\log t$ of more
+than $10^{-8}$ from each critical level bounding the
+indicated family. They use the extreme probes of each list.
+
+\paragraph{The cut.}
+Write $\omega=P(x)\,dx$ there and set
+\[
+ N=(P-\nu T')Q-(1-\nu)TQ',\qquad F_{\rm cut}'=N/(Q^2 K).
+\]
+On the cut $\psi=dC_{\rm cut}$, where
+$C_{\rm cut}=F_{\rm cut}+\nu T/(QK)$.
+The script computes $F_{\rm cut}$ (called \texttt{F})
+by partial fractions, using logarithms of absolute root
+distances and simple poles at the roots of $Q$.
+Near $x_j$ the cut contact $x=x_{j,h}=x_j+w$ satisfies
+\[
+ \frac{w}{h/Y_j^m}
+   =\frac{1}{(Q(x)/Y_j)^m(K'(x_j)+K_2 w)},\qquad K_2=[x^2]K .
+\]
+For $|w|\le10^{-60}$ the routine \texttt{close} checks
+that the right side has magnitude below two and that
+$(t/Y_j)^m<10^{-65}$. Thus the fixed-point map for $w$
+takes the interval into itself. This proves existence for each
+intermediate height between $0$ and $h$. The checker separates
+each enlarged contact box from the two neighboring maxima
+on the cut and checks $K'<0$ in the right box and $K'>0$
+in the left. Hence for each nonzero height the sign of
+$K$ selects one side of $x_j$, and strict concavity on
+the cut gives a unique simple root in the box. At zero
+height $K'(x_j)\ne0$ gives simplicity directly.
+The equation for $w$ gives $\log|w|$ even at the
+smallest nonzero height. The routine brackets all other
+contacts by strict endpoint signs.
+
+\paragraph{The two low circuits.}
+In \texttt{low(t)} one interval encloses $\Phi'(k)$ for
+$-t^m\le k\le t^m$. By the mean value theorem it encloses
+$(\Phi(h)-\Phi(0))/h$ for both $h=t^m$ and $h=-t^m$, where
+\[
+ \Phi(k)=\int_{\text{inner arc}}Q^{m-1}\omega
+             -\nu[Q^{m-1}T]_{\mathrm{start}}^{\mathrm{end}} .
+\]
+The arc in this definition runs from the right to the left
+contact above the cut, and $\Phi(0)=\mathcal B_+$.
+The actual inner arc is reversed on the annular circuit.
+Consequently both upper tests $I/|h|$ need the term
+$\Phi(0)/h=i\mathcal R(t)$. Add $\mathcal R(t)$ to the first
+(central) output of \texttt{low(t)} and subtract it from the
+second (annular) output.
+
+For the derivative put $\Delta=q-p$ and
+\[
+ E_j(z)=(m-1)A_j(z)+zA'_j(z)+\tfrac12 A_{j,2}z^2,\qquad
+ D=U E_1(Q)+W E_2(Q)+2(m-1)G\Delta UW .
+\]
+In ellipse coordinates
+$(\sqrt{p}\,U,\sqrt{q}\,W)=\sqrt{1-K}(\cos\theta,\sin\theta)$
+write $Y=L_0+(A-L_0)\sin^2\theta$, $Q=Y+(1-Y)K$.
+The equation $K=k/Q^m$ has its inner solution in
+$|K|\le10^{-60}$ by the checked bound
+$(t/(L_0-10^{-60}))^m<10^{-66}$. Both $Q$ and $Q+m(1-Y)K$
+exceed $.02$ throughout this box since $L_0>.025$ and $m<736$.
+Thus the root is simple and smooth in $k$ even through zero.
+The derivative is
+\[
+ \Phi'(k)=\int_{\rm arc}
+ \frac{D\,d\theta}{\sqrt{pq}\,Q(Q+m(1-Y)K)}
+ +\left[\frac{N(x)}{Q(x)(Q(x)K'(x)+mK(x)Q'(x))}
+    \right]_{\mathrm{start}}^{\mathrm{end}} .
+\]
+Indeed $d(Q^{m-1}\omega)=-2Q^{m-2}D\,dU\wedge dW$,
+the Jacobian in $(K,\theta)$ is $-1/(2\sqrt{pq})$
+and $dk/dK=Q^{m-1}(Q+m(1-Y)K)$ at fixed angle.
+At each endpoint the contribution is
+$(Q^{m-1}P-\nu(Q^{m-1}T)')\,dx/dk$, with the sign
+of the end minus the start.
+To the enclosure of $\Phi(h)/h$ both tests add
+$F_{\rm cut}(x_{p,h})-F_{\rm cut}(x_{m,h})$.
+
+The annular test also adds the integral of $\omega/(Q|K|)$
+over the outer arc from right to left and the end minus
+start value of $C_{\rm cut}$ there. To see how the cut
+contributes, denote the outer contacts by $b_R,b_L$ and
+the inner ones by $a_R,a_L$. Including the terms already
+in the inner test, the contribution of the two cut segments
+to $I/|h|$ is
+\[
+ C_{\rm cut}(a_R)-C_{\rm cut}(b_R)
+   +C_{\rm cut}(b_L)-C_{\rm cut}(a_L).
+\]
+Each difference uses just one of the two exterior cut intervals,
+so the independent constants of integration cancel.
+
+In ordinary polar coordinates put $J=p+\Delta\sin^2\theta$.
+On the outer arc
+\[
+ Q=t\big(J(1-Q)-1\big)^{-\nu},\qquad
+ Q'=-\frac{\nu Q(1-Q)J'}{J(1-Q)-1-\nu JQ}
+\]
+with angular derivatives. For $0<t\le L_0/2$ and
+$.99t\le Q\le1.01t$ we have
+$.012<.495p L_0\le J(1-Q)-1<13$.
+Hence $.99<(J(1-Q)-1)^{-\nu}<1.01$.
+Thus the first map has a fixed point in this interval.
+The code checks the inclusion with outward rounding and
+refines the enclosure by substitution. Positivity of the
+last denominator identifies the outer branch.
+Each angular integral uses interval ranges on 2048 pieces.
+
+At $t=10^{-28}$ both uncorrected outputs have magnitude
+below $10^{30}$, whereas $10^{4500}<-\mathcal R(t)<10^{4600}$.
+For $t\ge10^{-16}$ the magnitude of $\mathcal R(t)$ is below
+$10^{-4200}$ by monotonicity and the check at $10^{-16}$.
+At that probe the corrected upper annular value is between
+$-8\cdot10^{15}$ and $-4\cdot10^{15}$. The signs of
+$I/|h|$ are
+\[
+\begin{array}{c|rrrr}
+t&10^{-28}&10^{-16}&.05L_0&.5L_0\\ \hline
+\text{Upper central}&-&+&+&-\\
+\text{Upper annular}&+&-&+&-
+\end{array}
+\]
+In each entry $|I/h|>8000$. The lower signs are opposite
+because the cut terms cancel and the uncut centered periods
+vanish. For the latter, the terms of $\omega$ other than
+$-G\,dK$ change sign under a half-turn, and $dK/(QK)$
+is exact along the level.
+
+\paragraph{Direct integrals on the disks.}
+For an ordinary arc of height $h$ from $a$ to $b$
+closed by one segment on the cut, integration by parts gives
+\[
+ I=\left[Q^m B_w-h H_w\right]_a^b
+     +\int_{\rm arc} Q^{m-2}(UE_2(Q)-WE_1(Q))\,dQ ,
+\]
+where $B_w=(WA_1-UA_2-\nu T)/Q$ and $H_w=mG/Q+F_{\rm cut}$.
+Indeed $-GQ^{m-1}dK=d(-mGh/Q)$ on the level, and the
+integral of $\psi$ along the cut goes from $b$ to $a$.
+
+Define $\mathcal U_h(z),\mathcal W_h(z)$ by integrating
+the following from $0$ to $z$, with $v_+=\max(v,0)$.
+\begin{align*}
+ \mathcal U_h'(z)&=z^{m-2}E_2(z)\sqrt{(q(A-z)+h/z^m)_+/\Delta},\\
+ \mathcal W_h'(z)&=z^{m-2}E_1(z)\sqrt{(p(z-L_0)-h/z^m)_+/\Delta}.
+\end{align*}
+The integrands are $O(z^{m/2-2})$ at zero, so $m>2$
+ensures convergence. On a level curve the radicals equal $|U|,|W|$.
+Write $r$ for the largest $Q$ on the oval. For $h>0$
+the arc integrand has continuous primitive
+\[
+ \operatorname{sign}(U)\big(\mathcal U_h(Q)-\mathcal U_h(r)\big)
+ -\operatorname{sign}(W)\mathcal W_h(Q).
+\]
+Indeed the respective factors vanish when $U$ or $W$
+changes sign. On the negative lower disk $W<0$.
+Its full period multiplied by $h$ is $2\mathcal U_h(r)$,
+since $Q$ increases on the $U>0$ half and
+$\mathcal U_h$ vanishes at the smallest admissible $Q$.
+The arc omitted by the cut is on $U<0$. In fact for $U\ge0$
+we have $-y=eU+c|W|\ge\min(e/\sqrt p,c/\sqrt q)
+\sqrt{pU^2+qW^2}>d$. Thus the $dQ$ integral in the formula
+for $I$ on the lower major contour is
+\[
+ 2\mathcal U_h(r)+
+       [-\mathcal U_h(Q)+\mathcal W_h(Q)]_a^b .
+\]
+For $|h|=qA^{m+1}\exp(j)/m$ the function \texttt{late(j,i)}
+evaluates these formulas divided by $|h|$.
+It brackets the radical thresholds and integrates the indicated
+differences directly. All quadratures on the disks use Acb
+with analytic branch tests on the powers and
+radicals~\cite{integration}. The integration tolerances are
+accuracy targets. The returned enclosures must be finite,
+contain zero in their imaginary parts and yield the stated
+strict inequalities.
+
+\paragraph{Subtracting the reference.}
+The middle probes have a contact extremely close to $x_m$.
+Set $\sigma_p=1$, $\sigma_m=-1$ and
+\[
+ S_j(x,h)=Q^m B_w(x)+\sigma_j\big(\mathcal U_h(Q)-\mathcal W_h(Q)\big)
+                      +(1-\sigma_j)\mathcal U_h(r),
+ \qquad Q=Q(x).
+\]
+Define $\mathcal B_-$ by integrating $Q^{m-1}\omega$ on
+the lower arc of $K=0$ from $x_m$ to $x_p$ and subtracting
+$\nu[Q^{m-1}T]_{x_m}^{x_p}$. Integrate by parts on this arc
+directly, where $dK=0$. The endpoint and $dQ$ terms give
+\[
+ S_p(x_p,0)-S_m(x_m,0)=\mathcal B_-=-\mathcal B_+ .
+\]
+Indeed the two endpoint corrections cancel and the weighted
+integral on the full ellipse vanishes by the half-turn.
+This calculation avoids evaluating $F_{\rm cut}$ at its poles.
+For a close contact compute
+$D_j=(S_j(x_{j,h},h)-S_j(x_j,0))/|h|$.
+The common term in \texttt{middle(t,i)} is
+$-iD_m+H_w(x_{m,h})$. For $i=1$ and
+$(t/Y_p)^m<10^{-65}$ add
+$D_p-H_w(x_{p,h})$. Otherwise the other contact $x$
+satisfies $iU(x)>0$. It ends the arc for $i=1$
+and starts it for $i=-1$. Add
+\[
+ \frac{i(Q^m B_w(x)-S_p(x_p,0))+\mathcal U_h(Q)
+         -\operatorname{sign}(iW(x))\mathcal W_h(Q)}{|h|}
+       -H_w(x),\qquad Q=Q(x).
+\]
+This subtracts $i(S_p(x_p,0)-S_m(x_m,0))/|h|$ from the
+actual test. Thus the lower value $I/|h|$ is the output
+of \texttt{middle(t,i)} minus $i\mathcal R(t)$.
+
+In $D_j$ first vary the height at fixed $x_j$, then vary
+$x$ at fixed $h$ using the mean value theorem and
+\texttt{close}. For the height variation below $Y_j$,
+rationalize the difference of the perturbed and unperturbed
+radicals above the larger threshold, or above $.98t$
+for the radical increased by the perturbation. Below
+that point use direct integrals. For $i=-1$ the $W$ radical
+stays positive even below $L_0$, since the maximum of
+$p(L_0-z)z^m$ there is $t_s^m<|h|$. For $0<z<a=.005$ each
+normalized integrand is bounded by $10^5(z/t)^{m/2}/z^2$,
+using $\Delta>1$, $q<13$ and $|E_j|\le10^4$ on $[0,1]$.
+For each direct integral the error from omitting this part is at most
+$10^5(a/.04)^{m/2}/[a(m/2-1)]<10^{-140}$,
+also covering the additional probes in
+Section~\ref{sec:low_slopes75}.
+
+At the left contact, the $\mathcal U$ terms in $S_m(x_m,k)$
+have the form
+\[
+ -\mathcal U_k(Y_m)+2\mathcal U_k(r(k))
+ =\mathcal U_k(Y_m)+2\big(\mathcal U_k(r(k))-\mathcal U_k(Y_m)\big).
+\]
+Thus the script adds the normalized change up to $Y_j$ with
+a plus sign for both $D_j$. For $D_m$ it also adds twice the
+change of the integral from $Y_m$ to $r(k)$ divided by $|h|$.
+Differentiate this integral in $k$. The endpoint
+integrand vanishes and the derivative has an integrable
+inverse square root. For each intermediate $k$,
+we have $|k|/Y_m^m\le(.72/Y_m)^m<10^{-65}$. Since
+$Y_m<A-10^{-61}$, the radicand numerator $q(A-z)+k/z^m$
+has opposite signs at $A-10^{-61}$ and $A+10^{-61}$
+and is strictly decreasing above $Y_m$. Hence
+$|r(k)-A|<10^{-61}$. For $Y_m\le z<r(k)$ the mean value
+theorem gives
+\[
+ q(A-z)+k/z^m=(r(k)-z)(q+mk/\zeta^{m+1}),\qquad z<\zeta<r(k).
+\]
+The last factor differs from $q$ by at most
+$m\,10^{-65}/Y_m<10^{-61}$. Substitute
+$z=r-(r-Y_m)v^2$ in the derivative integral. Replacing
+that factor by $q$ and using the mean value theorem
+in $k$ encloses this doubled, normalized change, up to error
+$10^{-50}$, by
+\[
+  2i\sqrt{\frac{r-Y_m}{q\Delta}}
+       \int_0^1\frac{E_2(z)}{z^2}\,dv,\qquad |r-A|\le10^{-61}.
+\]
+Since $q>12$, the inverse square root changes by less than
+$10^{-61}$, with remaining multiplier bounded by
+$2\cdot10^4/Y_m^2$. The routine checks these estimates.
+
+\paragraph{Sign counts.}
+For both signs of $h$ the lower middle signs at
+$t=.055,.18,.72$ are $-,+,-$, with $|I/h|>10^{-4}$.
+The lower central signs
+at $j=-32,-22,-9,-3,3$ alternate starting positive.
+The lower major signs at $j=-32,-22,-9,-4,-2,-1.292$
+also alternate starting positive. At the last two values
+the upper major contour is a full oval with signs $-,+$,
+obtained by reversing the signs of the full lower period
+under the half-turn. Every late test satisfies
+$|I/h|>10^{-16}$.
+
+Omitting $10^{-16}$ from the central list gives ten
+changes on each clipped central family through $j=3$.
+There are three changes on each annular family, eight
+on the lower major family and one on the upper major
+family, for a total of $35$ changes before the probes
+near the central tangency.
+
+\subsection{Eighteen brackets below the 0.72 probe}
+\label{sec:low_slopes75}
+
+To prove simplicity we narrow the sign brackets. Write
+$F=\log t=\nu\log|h|$, $P_i=I(h)/|h|$ on the indicated contour.
+There are two useful slope tests. At low heights we enclose
+$\partial_F P_i$. At middle heights we enclose $I'(h)$
+and use
+\[
+ \partial_F(I/h)=m\big(I'(h)-I/h\big).
+\]
+Indeed, if the actual normalized displacement differs from
+$I/h=iP_i$ by at most $\delta$ in value and in $F$ derivative,
+then at any zero of the displacement its absolute derivative
+exceeds $m\beta-(m+1)\delta$ whenever $|I'(h)|>\beta$.
+The direct test $|\partial_F P_i|>\beta$ gives
+$\beta-\delta$ throughout the bracket.
+
+In the first table the endpoints are in $t$. In the second
+they are $t=v\pm10^{-11}$. In both tables $s_R$ is the sign
+of $P_i$ at the right endpoint, and $-s_R$ its sign at the left.
+\[
+\begin{array}{l|rr|c}
+\text{Low contour}&t_{\rm left}&t_{\rm right}&s_R\\ \hline
+\text{Upper central}&1.544\cdot10^{-22}&1.546\cdot10^{-22}&+\\
+                    &.0022&.0029&-\\
+\text{Upper annular}&1.469\cdot10^{-22}&1.472\cdot10^{-22}&-\\
+                    &5\cdot10^{-6}&10^{-5}&+\\
+                    &.0022&.0029&-
+\end{array}
+\]
+\[
+\begin{array}{l|r|c}
+\text{Middle contour}&v&s_R\\ \hline
+\text{Lower central}&.040099780596&-\\
+                    &.113918311721&+\\
+                    &.642262595813&-\\
+\text{Lower major}&.114283626142&+\\
+                  &.634596314226&-
+\end{array}
+\]
+The routine \texttt{low\_slope.check} verifies strict inclusion
+in the original brackets and, in the first table, $|P_i|>1$
+at the ends and $s_R\partial_F P_i>1000$ throughout.
+In the second table it verifies $|P_i|>10^{-14}$ at the ends
+and $s_R i I'(h)>10^{-5}$ throughout. The opposite side of each
+central or annular circuit has the opposite test and slope.
+This gives $2\cdot5+2\cdot3+2=18$ brackets.
+
+\paragraph{Low heights.}
+Write $\mathcal A(k)$ for the angular integral in $\Phi'(k)$
+and $\mathcal E_j(k)$ for the endpoint expression there
+at $x_{j,k}$. Thus
+$\Phi'(k)=\mathcal A(k)+\mathcal E_m(k)-\mathcal E_p(k)$.
+Differentiating the cut primitive gives
+$h\,dF_{\rm cut}(x_{j,h})/dh=\mathcal E_j(h)$. Hence the derivative
+of the part common to the two upper tests is
+\begin{align*}
+ &\partial_F\big(\Phi(h)/h+F_{\rm cut}(x_{p,h})-F_{\rm cut}(x_{m,h})\big)\\
+ &\qquad=m\big(\mathcal A(h)-\Phi(h)/h\big)\\
+ &\qquad=m\big(-i\mathcal R(t)+\mathcal E_p(k)-\mathcal E_m(k)
+                 +\mathcal A(h)-\mathcal A(k)\big)
+\end{align*}
+for some $k$ between $0$ and $h$, by the mean value theorem.
+The contact boxes from \texttt{close} cover all such $k$.
+
+We use $|\mathcal A(h)-\mathcal A(k)|<10^{-35}$.
+In the ellipse coordinates, throughout $|K|\le10^{-60}$
+both $Q$ and $Q+m(1-Y)K$ exceed $.02$. The magnitudes of
+$U,W$ and their partial derivatives in $K$ at fixed angle
+are at most two. The coefficient sums of the quadratics
+$E_j$ in absolute value are below $10^4$, and $|G|<6$.
+These bounds in the displayed formula for $D$ give
+$|D|,|\partial_K D|<10^7$. By the quotient rule the
+angular integrand and its $K$ derivative are bounded by
+$10^{18}$. On the common angle interval of length at most
+$2\pi$, the two values of $K$ differ by at most $2\cdot10^{-60}$.
+At each end the angular shift costs at most
+$8\cdot10^{-60}$ in length since
+$|d\theta/dx|=\sqrt{pq}\,d/(1-K)<4$ near the contacts.
+
+The additional term $B_{\rm out}$ for the upper annular
+test is $-\int_{\rm outer}\mu$ plus the end minus start
+value of the cut primitive $C_{\rm cut}$.
+With $\omega=B\,dU+C\,dW$, put $S=\partial_U C-\partial_W B$.
+The moving endpoints contribute $-[T/(QK)]_a^b$
+to $\partial_F B_{\rm out}$ since $\psi-\mu=-T\,df/(QK)$.
+Here $a,b$ are the right and left contacts of the outer arc.
+In ordinary polar coordinates the Jacobian in $(Q,\theta)$
+is $-1/2$, and $\partial_F Q=QK/(K+\nu JQ)$
+at fixed angle. Differentiating the arc integral using $d\mu$
+and $t/Q=|K|^\nu$ now gives
+\[
+ t\partial_F B_{\rm out}=
+ \int_{\theta_a}^{\theta_b}
+ \frac{t\big(S+2(pUC-qWB)/K\big)+2|K|^\nu(UC-WB)}
+      {2(K+\nu JQ)}\,d\theta
+ -\left[|K|^\nu T/K\right]_a^b .
+\]
+The routine \texttt{ring\_slope} takes interval hulls of the
+two contact enclosures at the ends of the bracket, valid by
+monotonicity on each cut branch. It encloses this integral
+over the whole bracket on 4096 angular subintervals, using
+the same substitution for $Q$ as in \texttt{low}.
+
+\paragraph{Disk contours.}
+For an arc from $a$ to $b$ the cut primitive gives
+\[
+ I(h)=\int_{\rm arc} Q^{m-1}\omega
+       -\nu[Q^{m-1}T]_a^b-h[F_{\rm cut}]_a^b .
+\]
+Vary the arc smoothly in $h$, keeping its endpoints on the
+cut. This is possible since the level is regular and the
+contacts are transverse. The variation vector $V_h$ satisfies
+$d(Q^m K)(V_h)=1$. At each contact the coefficient of $dx/dh$
+in the derivative of $I$ vanishes since
+\[
+ Q^{m-1}P-\nu(Q^{m-1}T)'=Q^{m-2}N=h F_{\rm cut}' .
+\]
+Thus, by differentiation of the line integral,
+\[
+ I'(h)=\int_{\rm arc} d(Q^{m-1}\omega)(V_h,\cdot)-[F_{\rm cut}]_a^b .
+\]
+Since $d(Q^mK)\wedge dQ=-4\Delta UW Q^m\,dU\wedge dW$,
+the formula for $d(Q^{m-1}\omega)$ above gives, off the axes,
+\[
+ d(Q^{m-1}\omega)(V_h,\cdot)
+   =\frac{D}{2\Delta UW Q^2}\,dQ
+   =\left(\frac{E_2(Q)/U+E_1(Q)/W}{2\Delta}+(m-1)G\right)
+      \frac{dQ}{Q^2}
+\]
+on vectors tangent to the level. Integrating the $G$ term yields
+\begin{equation}\label{eq:diskprime75}
+ I'(h)=\left[G/Q-H_w\right]_a^b+
+   \int_{\rm arc}
+   \frac{E_2(z)/U+E_1(z)/W}{2\Delta z^2}\,dz,\qquad z=Q .
+\end{equation}
+The bracket is absent on a full oval. The variation formula
+is smooth through the axes. In $z$ the simple zeros of
+$U^2$ or $W^2$ give integrable inverse square roots.
+
+Define $J_U(u,v)$ as the integral of
+$E_2(z)/(2\Delta z^2|U|)$ from $u$ to $v$, and $J_W$
+likewise with $E_1,|W|$. Write $\ell,r$ for the extreme
+values of $Q$ and $Y=Q(x_{m,h})$, $Z=Q(x)$ for the two
+contacts. The code checks $\ell<Z<Y<r$ and the signs
+of $U,W$ at the contacts. For $i=1$ the arc goes from
+$x_{m,h}$ to $x$. By the central primitive above, the
+integral in \eqref{eq:diskprime75} is
+\[
+ -2J_U(Y,r)-J_U(Z,Y)+J_W(\ell,Y)
+             +\operatorname{sign}(W(x))J_W(\ell,Z).
+\]
+For $i=-1$ the arc goes from $x$ to $x_{m,h}$.
+Both contacts have $U,W<0$. The lower major formula gives
+\[
+ J_U(\ell,Y)+J_U(\ell,Z)+2J_U(Y,r)-J_W(Z,Y).
+\]
+The smaller turn solves $p(z-L_0)z^m=|h|$ for $i=1$
+or $q(A-z)z^m=|h|$ for $i=-1$ on the increasing branch.
+For this turn and the contacts away from $K=0$ the routine
+takes hulls of the root boxes at the ends of the bracket.
+It checks $|r-A|<10^{-61}$ by opposite signs at the ends
+of that box uniformly in $t$. On $[Z,Y]$ it uses an affine
+substitution. The integrals reaching a turn use the
+regularization \eqref{eq:rad75} below.
+
+\subsection{Seventeen brackets above the 0.72 probe}
+\label{sec:lateslope75}
+
+We refine the remaining brackets of Section~\ref{sec:fixedlow}
+using the coordinate $j=\log(m|h|/(qA^{m+1}))$. Each
+refined interval has radius $10^{-17}$ in $j$.
+The table gives its exact midpoint.
+\[
+\begin{array}{r|r|r}
+\text{Central (both sides)}&\text{Lower major}&\text{Upper full}\\ \hline
+-70.75121607108002293&-75.70627064038781675&-1.29522955479054395\\
+-26.85428891877860788&-29.93241527904676026&\\
+-11.30374217221328449&-13.28538683087913432&\\
+ -4.39018633382740870& -5.88916958413717102&\\
+  2.37358024111391233& -2.51829202018896993&\\
+                     & -1.29645157246499150&
+\end{array}
+\]
+For the lower central and lower major tests, the signs of
+$I/|h|$ at the right endpoints alternate down each column,
+starting positive. The upper central signs are the opposite
+of the lower central signs. The upper full test is positive
+at the right endpoint. In all cases the left endpoint has
+the opposite sign.
+
+The routine \texttt{late\_slope.check} verifies strict inclusion
+in the original brackets, the indicated signs, magnitudes
+above $10^{-32}$ at both ends and
+\[
+                       |I'(h)|>4\cdot10^{-15}
+\]
+throughout each interval. For the first two columns it
+evaluates $I/|h|$ and $I'(h)$ on the lower central and
+lower major contours. The upper central test and derivative
+have the opposite signs. For the last column the full oval
+around the lower maximum crosses the cut. Integrating around
+this entire oval gives an auxiliary period. The half-turn of
+Section~\ref{sec:contours75} takes this oval to the full upper
+oval and reverses the signs of both $I/|h|$ and $I'(h)$.
+This gives $2\cdot5+6+1=17$ brackets.
+
+Each turning point $r$ in $Q$ with $U=0$ solves
+$q(r-A)r^m=h$. The function on the left is strictly monotone
+on each side of $mA/(m+1)$. Each cut contact is also monotone
+in $j$ on its own branch by strict concavity of $f$ there.
+The routine bisects at the ends of the $j$ interval and takes
+the interval hull of each pair of enclosures. These hulls
+and the hull for $|h|/A^m$ therefore enclose all the
+parameters in the integral \eqref{eq:diskprime75}.
+
+Off the turning points, the routine maps each interval of
+integration affinely to $[0,1]$. To integrate up to a simple
+radical zero $r$, write the radicand as
+\[
+ R(z)=D(z)-D(r)(r/z)^m,\qquad
+ D(z)=q(A-z)\quad\text{or}\quad p(z-L_0).
+\]
+For the other endpoint $b$ put $k=b-r$, $z=r+kv^2$,
+$w=kv^2/r$, and define
+\[
+ S(v)=D'k+D(r)\frac{k}{r}\frac{1-(1+w)^{-m}}{w}.
+\]
+Then $R(z)=v^2 S(v)$, and the derivative quadrature
+\texttt{rad} uses
+\begin{equation}\label{eq:rad75}
+ \int_{\min(r,b)}^{\max(r,b)}
+    \frac{E(z)\,dz}{2z^2\sqrt{\Delta R(z)}}
+ = \frac{|k|}{\sqrt\Delta}\int_0^1
+    \frac{E(z)\,dv}{z^2\sqrt{S(v)}} .
+\end{equation}
+Here $E$ is $E_2$ for the $U$ radical and $E_1$ for $W$.
+The sign from differentiation and the direction of integration
+are applied separately. For the value quadrature replace
+$1/\sqrt{S(v)}$ on the right by
+$2v^2 z^m\sqrt{S(v)}/|h|$. If both endpoints are turning
+points, split at their midpoint first. For $|w|<.001$ the
+quotient in $S$ is evaluated as
+$m\,{}_2F_1(1,m+1;2;-w)$, by the binomial series.
+This expression includes the removable value $m$ at zero.
+Acb checks the branches of the other powers and square roots.
+For the derivative, both endpoints and all intervening
+heights are covered by one evaluation with interval parameters.
+
+Applying the slope test of Section~\ref{sec:low_slopes75}
+with $\beta=4\cdot10^{-15}$ gives the lower bound
+$4m\cdot10^{-15}-(m+1)\delta$ for the absolute derivative
+of the actual normalized displacement in $\log t$ at any
+zero in these intervals.
+
+\section{Short chords near the central tangency}
+\label{sec:fixedchords75}
+We describe the checks in \texttt{chords.py} for the upper test
+$C(s)=I_+(h)/h$ at $s=-v^2<0$. In functions of a single
+abscissa $x$ below, all the data are restricted to $y=-d$.
+Write $f_w=\log Q+\nu\log K$ on the central cut interval.
+Let $\xi=x_\tau$ maximize $f_w$, and put $Q_c=Q(\xi)$, $K_c=K(\xi)$.
+For real $v>0$ let $a<\xi<b$ solve
+\[
+             f_w(x)-f_w(\xi)+v^2=0 .
+\]
+The tangency and both endpoint computations use Newton
+approximations followed by strict opposite interval signs at
+the ends of each proposed root box. For $\xi$ the polynomial
+is $Q'K+\nu QK'$. The strict concavity of $f_w$ gives
+uniqueness on each indicated branch.
+
+The full central period is zero, so the upper test is the
+negative of the short lower test. On the cut write
+$\omega=P(x)\,dx$. The checker verifies $U>0$ and $W<0$
+at both ends and $Q(b)<Q(a)$. On the lower arc the variable
+$z=Q$ decreases with $U$ since
+$Q_U=-2\nu(q-p)UQ/(K+\nu qQ)$. More explicitly, between
+the endpoint values put
+\[
+ k(z)=K_c e^{-mv^2}(Q_c/z)^m,\quad
+ u(z)=\sqrt{\frac{q(A-z)+k(z)}{q-p}},\qquad
+ w(z)=-\sqrt{\frac{p(z-L_0)-k(z)}{q-p}}.
+\]
+The first radicand is decreasing and the second increasing,
+so both are positive throughout. The arc joins the endpoints
+on the lower $W$ graph over $U$. By strict convexity of the
+enclosed disk, the intervening graph lies below its chord.
+This means $L<0$ there since $L=-eU+cW+d$ and $c>0$.
+Integrating the cut from $a$ to $b$ and reversing the arc gives
+\[
+\begin{split}
+ C(-v^2)={}&
+  \int_a^b \frac{P(x)-T(x)f_w'(x)}{Q(x)K(x)}\,dx\\
+ &+\int_{Q(b)}^{Q(a)}
+   \frac{A_1(z)w'(z)-A_2(z)u'(z)
+       -z(A_{1,2}w(z)-A_{2,2}u(z))/2-Gk'(z)}{z\,k(z)}\,dz .
+\end{split}
+\]
+The function \texttt{chord} uses Acb quadrature with branch
+tests for the powers and radicals.
+
+\subsection*{A bound for higher coefficients}
+Set $R=.003$. For $|x-\xi|\le 2R$ the function \texttt{circle}
+checks $\operatorname{Re}Q(x)>0$, $\operatorname{Re}K(x)>0$
+and $\operatorname{Re}(-f_w''(x)/2)>1$ by enclosing the disk
+in a complex rectangle. The removable quotient
+\[
+            b_0(x)=\frac{f_w(\xi)-f_w(x)}{(x-\xi)^2}
+\]
+has real part greater than 1 on the same disk. Indeed it
+is the average of $-f_w''(\xi+t(x-\xi))/2$ against
+$2(1-t)\,dt$ on $[0,1]$. For $|v|\le R$ the equation
+$(x-\xi)\sqrt{b_0(x)}=v$ has exactly one root there
+counting multiplicities, by Rouch\'e's theorem on the circle
+of radius $2R$. This root $x(v)$ is analytic and satisfies
+$|x(v)-\xi|\le |v|$. The continued endpoints are
+$a=x(-v), b=x(v)$.
+
+Take straight segments between the complex endpoints of
+each integral. The first segment lies in
+$|x-\xi|\le R$ and the second in $|z-Q_c|\le R_Q$,
+where $R_Q=(|Q'(\xi)|+|[x^2]Q|R)R$.
+The script encloses each integrand on the respective disk
+for $|v|\le R$, using the analytic branch tests. The finite
+enclosures prove analyticity there. The two absolute bounds
+multiplied by $2R,2R_Q$ respectively have sum below 1.
+Thus $C(-v^2)$ extends to an odd analytic function of $v$
+with $|C(-v^2)|<1$ on the disk.
+
+Write $C(-v^2)=\sum_{k\ge1} c_{2k+1}v^{2k+1}$ for $v>0$
+in this disk. Replacing $v$ by $-v$ in the continuation
+interchanges the two endpoints and reverses both integrals.
+The linear term vanishes by tangency. Cauchy's inequality
+gives $|c_{2k+1}|\le R^{-2k-1}$.
+
+\subsection{The short-chord signs}
+Let $a_*$ be the rational \texttt{ordinary\_scale} from
+the input, with $2.7\cdot10^{-22}<a_*<2.8\cdot10^{-22}$.
+Write $v$ for the positive square root of the level drop
+$f_\tau-f$. The list in decreasing order starts with
+\[
+            .0021,\quad .0018,\quad .0015,\quad .00125,\quad .0005
+\]
+and continues with $a_*$ times each of
+\[
+                  4,\quad 1.9,\quad 1,\quad .6,\quad .3,\quad .1,\quad .02 .
+\]
+All these levels follow the central probe $j=3$ and have
+$v^2>10^{-50}$. Direct integration in \texttt{chords.py}
+shows that the upper signs start positive and alternate
+with magnitude above $10^{-420}$. The upper sign at $j=3$
+is negative. This adds twelve brackets on each side.
+For the last seven probes, \texttt{check.py} also checks
+these signs from the series for $C(-v^2)$ through degree
+25 with error $2(v/R)^{27}$.
+
+\subsection{Computing the coefficients of the short chord}
+For clarity we give the series algorithm in
+\texttt{periods.jets}. Set $w^2=1-\exp(-v^2)$ with $w$
+of the same sign as $v$. The exponentiated cut equation
+is $w^2=1-(Q(x)/Q_c)(K(x)/K_c)^\nu$. Its constant
+and linear terms at $\xi$ vanish exactly. Revert the
+signed square root by ordinary Taylor arithmetic at $\xi$,
+obtaining $x=\xi+J_*(w)$ with $J_*(0)=0$. The opposite
+endpoint is obtained at $-w$. Integrate the cut
+differential formally from $\xi$ to $\xi+J_*(w)$.
+The part of the arc from $U_c$ to $U_c+cJ_*(w)$ is
+parametrized by $U=U_c+rcJ_*(w)$, $0\le r\le1$.
+At that $U$ solve
+\[
+ K=1+(q-p)U^2-q+qQ,\quad
+ Q=Q_c(1-w^2)(K_c/K)^\nu,\quad W=-\sqrt{1-Q-U^2}.
+\]
+Formal Newton iteration from $Q_c(1-w^2)$ doubles the
+order of agreement from at least one at each step.
+The code sets the known zero coefficients of the residual
+to zero before division. Five steps suffice.
+Using $Q_U$ above, integrate $\omega/(QK)$ on this part.
+The coefficient of $w^j$ of the integrand including
+$dU=cJ_*(w)\,dr$ has degree at most $j-1$ in $r$, by
+analytic expansion in $rJ_*(w)$ and $w^2$.
+Thirteen Gauss--Legendre nodes are therefore exact
+through degree 25. Subtract the arc from the cut,
+double the odd part, and substitute the series for $w$.
+The linear term vanishes since the two paths agree
+to first order at contact and the cut derivative of
+$f$ there is zero. This gives $c_3,c_5,\ldots,c_{25}$
+with interval enclosures.
+
+\subsection*{Nonvanishing derivatives on the 24 chord intervals}
+\label{sec:chord-slopes}
+Write $G_c(v)=C(-v^2)$ for the upper test. The lower test
+is $-G_c(v)$. We narrow each of the twelve intervals in
+decreasing $v$ and verify opposite endpoint signs and a
+strict slope bound on every narrowed interval. In all twelve,
+the endpoint magnitudes exceed $10^{-394}$ and
+\[
+                 |C'(-v^2)|=\frac{|G_c'(v)|}{2v}>10^{-345}.
+\]
+Thus the slope bound uses the same logarithmic level variable as
+the finite-perturbation estimate.
+
+For the first five intervals the endpoints are
+$(n\pm1)10^{-100}$ for the integers in \texttt{centers}
+in \texttt{chord\_slope.py}. Their midpoints are approximately
+$.091226$, $.001997$, $.001734$, $.001414$ and $.001000$.
+The script checks strict containment in the original intervals,
+including the one starting at $j=3$. It verifies the required
+endpoint geometry at $v=.095$. This covers all twelve narrowed
+intervals. Indeed the cut intervals are nested by strict
+concavity of $f_w$, so the linear functions $U,W$ retain
+their signs on all shorter chords. Since $U$ increases with
+$x$ on the cut, the formula for $Q_U$ along the oval gives
+$Q(b)<Q(a)$. The script evaluates both integrals for $G_c$
+at the endpoints of the first five narrowed intervals.
+Opposite signs with magnitudes above $10^{-165}$ give an
+absolute secant slope above $10^{-65}$.
+
+We bound $|G_c''|$ by $2\cdot10^{22}$ on all five narrow intervals.
+For the last four, each disk of radius $10^{-10}$ about a point
+of the interval lies in $|v|<R$. For the first we verify
+$|G_c|<100$ on the complex disk $|v-v_0|\le r_v=2\cdot10^{-10}$
+about its midpoint. At each of the two real cut roots $z$
+at $v_0$, the routine \texttt{wide} verifies for $r_x=10^{-8}$
+\[
+  |f_w'(z)|r_x >
+  \tfrac12 r_x^2\sup_{|x-z|\le r_x}|f_w''(x)|
+                      +2v_0 r_v+r_v^2.
+\]
+Both logarithms are holomorphic there. Rouch\'e's theorem
+with the linear comparison function $f_w'(z)(x-z)$ gives a
+unique simple root in each disk for every such $v$.
+The continued endpoints are therefore holomorphic. Their
+real values have $U>0$, $W<0$ and $Q(a)>Q(b)$ throughout.
+The checker parametrizes each of the two straight integration
+segments by $[0,1]$. On each of 256 equal subintervals it
+verifies analyticity of the branches and bounds the modulus
+of the integrand, including the segment differential, by $50$.
+This proves the asserted bound of $100$. Now Cauchy's estimate
+on radius $10^{-10}$ gives the stated second-derivative bound.
+By the mean value theorem the derivative differs from the
+secant slope by at most $4\cdot10^{-78}$ anywhere in an interval.
+
+In order of increasing energy, the upper test ends the
+first narrowed bracket positive and alternates its right-end
+sign over all twelve brackets. Here the higher-energy
+endpoint has the smaller $v$. These signs are checked in
+\texttt{chord\_slope.py}.
+
+For the last seven intervals put $\lambda=v/a_*$. The endpoints
+in $\lambda$ are $n/10^5,(n+1)/10^5$, in order
+\[
+           n=523276,\ 238370,\ 134627,\ 77963,\ 42142,\ 18883,\ 5048.
+\]
+All lie in $.05<\lambda<6$. Write
+$d_k=10^{386}a_*^k c_k$ for odd $k\ge3$. The two normalized
+functions
+\[
+ \frac{10^{386}G_c(a_*\lambda)}{\lambda^3},
+ \qquad
+ \frac{10^{386}a_*G_c'(a_*\lambda)}{\lambda^2}
+\]
+have respective series with terms $d_k\lambda^{k-3}$ and
+$k d_k\lambda^{k-3}$. In both cases the absolute tail after
+$k=17$ is bounded by
+\[
+ \sum_{k=19,21,23,25} k|d_k|\,6^{k-3}
+                +54\cdot10^{386}(6a_*/R)^{27}<10^{-17}.
+\]
+Indeed $6a_*/R<1/10$, so the Cauchy bounds for the terms from
+$k=27$ onwards decrease by a factor less than $1/2$ at each step.
+
+The script encloses the first eight $d_k$ by rounding
+outwards to multiples of $10^{-10}$. With the displayed tail
+included, the first normalized function has opposite signs
+and magnitude above $10^{-4}$ at the two endpoints of each
+narrowed interval. The second has magnitude above $1$
+throughout each interval. Undoing the normalizations gives the
+claimed bounds since $a_*<3\cdot10^{-22}$.
+
+\section{How the cap determines the fractional powers}
+\label{sec:cap}
+Keep the conics centered and put $s=f-f_\tau$ on central ovals.
+For $s<0$ near zero the upper contour integral is
+\[
+ C(s)=I_+(h)/h=\sum_{p\ge1}c_{2p+1}(-s)^{p+1/2}.
+\]
+It is the negative of the integral of $\psi$ around the lower cap.
+For $s>0$ the full oval stays above the cut. Define
+\[
+ B(s)=\left.\partial_\epsilon\right|_0
+     \oint_{f_\epsilon=f_\tau+s}
+       \big(\psi+\epsilon b\,dx/(QK)\big).
+\]
+
+\begin{lemma}[Cap identity]\label{lem:cap}
+There is a function $\mathcal D$ real analytic at zero such that,
+for small $s>0$,
+\begin{equation}\label{frac}
+ B(s)=\mathcal D(s)+\pi\sum_{p\ge1}(-1)^p(p+1/2)c_{2p+1}s^{p-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Near contact use coordinates $\zeta,s$ with
+$\zeta=\operatorname{sign}(x-x_\tau)\sqrt{f_\tau-f(x,-d)}$.
+The maximum on the cut is nondegenerate, so $\zeta$ is analytic
+with positive derivative. Also $f_y>0$ at contact by concavity
+and $f(0,0)>f_\tau$. Thus the coordinates preserve orientation
+and $L=(s+\zeta^2)\Lambda(\zeta,s)$ with $\Lambda$ analytic and
+positive. Write $d\psi=F(\zeta,s)\,d\zeta\wedge ds$. For $s<0$,
+Stokes' theorem gives
+\[
+ C(s)=-\int_{-\sqrt{-s}}^{\sqrt{-s}}\int_s^{-\zeta^2}
+              F(\zeta,v)\,dv\,d\zeta,
+ \qquad C'(s)=\int_{-\sqrt{-s}}^{\sqrt{-s}}F(\zeta,s)\,d\zeta .
+\]
+If $F_e$ is the even part in $\zeta$, write
+$\int_0^\zeta F_e(t,s)\,dt=\zeta\,\mathcal A(\zeta^2,s)$ with
+$\mathcal A$ analytic. Then $C'(s)=2\sqrt{-s}\,\mathcal A(-s,s)$.
+
+For $s>0$ the oval moves to first order by $-V\log L$,
+up to a tangent vector, where $df(V)=1$. Differentiation of
+the integral on the closed oval gives the motion term
+$-\oint\log L\,\iota_V d\psi$. The explicit $b\,dx/(QK)$ term
+integrates to zero by the half-turn. On the lower arc take
+$V=\partial_s$ and note that $\zeta$ increases. For fixed
+small $a>0$, the contribution from $\log\Lambda$ on
+$|\zeta|\le a$ is analytic in $s$ at zero. The rest of the
+oval stays away from $L=0$ and has analytic moving endpoints.
+Thus up to analytic terms $B(s)$ equals
+$\int_{-a}^a \log(\zeta^2+s) F_e(\zeta,s)\,d\zeta$.
+Integration by parts gives an analytic boundary term and
+\[
+ -2\int_{-a}^a\frac{\zeta^2\mathcal A(\zeta^2,s)}
+                         {\zeta^2+s}\,d\zeta .
+\]
+Subtracting the numerator's value at $\zeta^2=-s$ gives
+an analytic divided difference. The remaining integral is
+\[
+ 2s\,\mathcal A(-s,s)\int_{-a}^a\frac{d\zeta}{\zeta^2+s}
+   =\big(2\pi\sqrt{s}-4\sqrt{s}\arctan(\sqrt{s}/a)\big)
+       \mathcal A(-s,s).
+\]
+The arctangent term is analytic in $s$. Expanding
+$2\mathcal A(-s,s)$ using $C'(s)/\sqrt{-s}$ on the negative
+side gives \eqref{frac} on the positive side.
+\end{proof}
+
+\section{The normalized return on full ovals}
+\label{sec:ordinary75}
+On a regular compact band of full central ovals with $s>0$,
+the change in the starred energy $f_\epsilon^*$ divided by
+$\sigma\epsilon$ tends to
+\begin{equation}\label{mix}
+            M(s)=B(s)+\sum_{j=1}^6 y_j F_j(s)+\gamma H(s).
+\end{equation}
+The $F_j$ are the derivatives of the uncut full period
+$\oint\omega/(QK)$ using the six controls in
+\texttt{regular.py}. Section~\ref{sec:controls}
+gives them explicitly. The function $H$ is the second order
+coefficient in $\sigma$ of the uncut displacement.
+All seven functions are analytic across tangency because
+their calculation uses full ovals with the cut omitted.
+Treat $\sigma,\epsilon$ as independent for this expansion.
+There is no pure $\epsilon$ term of any order since the
+starred energy is conserved at $\sigma=0$. To second
+order the displacement is
+\[
+ \sigma\epsilon\Big(B+\sum_{j=1}^6 y_j F_j\Big)+\sigma^2 H .
+\]
+To see this, expand the analytic return at $\sigma=0$,
+keeping all starred data and $\epsilon$ fixed at first.
+The linear coefficient there is the integral of the numerator of
+$\Theta$ in \eqref{id} divided by $QK^*$ on the integrable oval.
+At $\epsilon=0$ this coefficient is identically zero.
+Differentiating it in $\epsilon$ at zero gives
+$B+\sum_{j=1}^6 y_j F_j$. In particular a first-order change of
+section or level label has no effect. Substitution of
+$\sigma=\epsilon\gamma$ gives the remaining term.
+Lemma~\ref{lem:mixbound75} below quantifies this expansion.
+
+\subsection*{Full periods and the analytic part of the cut term}
+
+Row $j$ of the table computed by \texttt{periods.columns} encloses
+\begin{equation}\label{eq:columns}
+ [s^j]\,\frac{1}{2\pi}\big(F_1(s),\ldots,F_6(s),H(s),\mathcal D(s)\big).
+\end{equation}
+Here $[s^j]$ extracts a Taylor coefficient at zero. The last column
+uses only the analytic part of $B$. The other powers of $s$
+come from Lemma~\ref{lem:cap}.
+
+Put $\nu=1/m$, $U=\sqrt z\cos\theta$, $W=\sqrt z\sin\theta$,
+$x=cU+eW$, $y=cW-eU$, and
+\[
+ J=p\cos^2\theta+q\sin^2\theta,\qquad Q=1-z,\qquad K=1-Jz.
+\]
+Use $f=\log Q+\nu\log K$ on the central ovals and solve this
+equation for $z=z(f,\theta)$. Subscripts $f,\theta$ mean
+differentiation holding the other coordinate fixed. Write
+$\mu=n\,d\theta+u\,df$, and let angle brackets denote the angular
+mean. We have $\langle n\rangle=0$ by the full-oval identity.
+For a periodic function $g$ of zero mean, let $\mathfrak p g$
+be its periodic primitive in $\theta$ with zero mean. Put
+$u_*=u-\mathfrak p n_f$.
+
+The first four columns are the means of
+\[
+ z/Q,\qquad z/(QK),\qquad z^2/(QK),\qquad UW_\theta/(QK).
+\]
+For the next two use respectively $(P,\eta)=(U,dW)$ and $(W,-dU)$.
+Write $\eta/(QK)=n_1\,d\theta+u_1\,df$. Each column is
+\[
+ \left\langle -(n_1+\nu\partial_f n_1)P/K
+                      -\nu u_1\partial_\theta(P/K)\right\rangle .
+\]
+In fact the replacement $K\mapsto K+\lambda P$ moves the old
+level coordinate by $-\lambda\nu P/K$ to first order.
+The direct variation of the denominator gives $-n_1P/K$.
+
+For the seventh column we have
+\[
+   \mu=d(\mathfrak p n)+u_*\,df,\qquad
+   H=\oint u_*\,\mu=2\pi\langle n\,u_*\rangle .
+\]
+This is the second step of Fran\c{c}oise's algorithm~\cite{francoise}
+on the regular annulus. To check the sign directly, at $\epsilon=0$
+write the equation as $df/d\theta=\sigma n/(1-\sigma u)$.
+The first variation of $f$ is $\mathfrak p n$ plus a constant.
+Thus $H/(2\pi)=\langle n\,u+n_f\,\mathfrak p n\rangle$ since
+$\langle n_f\rangle=0$. Integration by parts gives the stated formula.
+
+To obtain the last column, first compute $B$ for $s>0$.
+With $\ell=L_\theta/L$ we have
+\begin{equation}\label{eq:finiteb}
+ \frac{B(s)}{2\pi}=\langle -\ell(u_*-\tau)\rangle .
+\end{equation}
+Here $f=f_\tau+s$ and $\tau=T/(QK)$. The moving oval changes
+$f$ by $-\epsilon\log L$ to first order. Differentiating the
+integral of $\psi=n\,d\theta+(u-\tau)\,df$
+gives the mean of $-n_f\log L-(u-\tau)\ell$, which yields
+\eqref{eq:finiteb} by parts. The integral from $b(x)\,dx/(QK)$
+vanishes by the half-turn.
+
+Let $A_\pm(s)$ be the means in \eqref{eq:finiteb} taken at
+$\operatorname{Im}\theta=\pm0.19$. We claim that
+\begin{equation}\label{eq:shifted}
+ \frac{\mathcal D(s)}{2\pi}=\frac{A_+(s)+A_-(s)}{2},
+ \qquad A_-(s)=\overline{A_+(\overline{s})}.
+\end{equation}
+This average is holomorphic in $s$ and each of its Taylor
+coefficients is the real part of the corresponding coefficient
+of $A_+(s)$.
+
+The bounds below show that $n,u,\tau$ extend holomorphically
+to $|\operatorname{Im}\theta|\le0.30$, $|s|\le10^{-5}$.
+The identity $\langle n_f\rangle=0$ continues to complex $s$.
+Consequently $\mathfrak p n_f$ extends periodically in $\theta$,
+with its zero mean preserved under horizontal contour shifts.
+The first seven column means are unchanged by these shifts.
+The bounds also show that $L$ has exactly two zeros per period
+in this strip, both in $|\operatorname{Im}\theta|<0.08$,
+counting multiplicity. Thus $A_\pm$ are holomorphic, and
+conjugation gives the second identity in \eqref{eq:shifted}.
+
+At $s=0$ the two zeros coincide at contact. For small real
+$s>0$ they have contact coordinates $\zeta=\pm i\sqrt{s}$.
+On the line $d\theta/dx=d/(x^2+d^2)>0$ near contact.
+The two angles $\theta_\pm(s)$ are therefore conjugate
+and interchanged by negating $\sqrt{s}$ in their convergent
+series. At either simple zero of $L$, the residue of $\ell$
+is one. Shifting the real contour upward gives
+\[
+ \frac{B(s)}{2\pi}
+   = A_+(s)-i(u_*-\tau)(\theta_+(s),f_\tau+s).
+\]
+The real part of the residue term is odd in $\sqrt{s}$ by
+conjugation. Taking the even powers of $\sqrt{s}$ and
+using \eqref{frac} proves the first identity in \eqref{eq:shifted}.
+
+\subsection*{Complex domain and quadrature error}
+
+The script \texttt{periods.py} uses the tangency height
+$f_\tau$ computed at the certified abscissa of
+Section~\ref{sec:fixedchords75}.
+
+On $|\operatorname{Im}\theta|\le 0.30$, $|s|\le10^{-5}$,
+we use the disc $|z-0.0665|\le0.0036$. Put
+$J_0=q+(q-p)\sinh^2(0.30)$. Then $|J|\le J_0<14$.
+The script checks $1-0.0701J_0>0.04$ and $\nu J_0/0.04<1/2$.
+Thus $\operatorname{Re} K>0.04$, $|K|<2$ and
+$|\log K+1.25|<2.54$ by the rectangle bounds on the real and
+imaginary parts of the principal logarithm.
+With $a_0=\exp(f_\tau+1.25\nu)$ the script checks
+\[
+ |1-a_0-0.0665|+a_0\big(\exp(10^{-5}+2.54\nu)-1\big)
+                 <0.0036 .
+\]
+Consequently $\Phi(z)=1-\exp(f_\tau+s-\nu\log K)$ maps the
+disc into itself. Since $|1-\Phi(z)|<1$,
+$|\Phi'(z)|\le\nu J_0/0.04<1/2$. The unique fixed point is
+holomorphic and periodic in the strip. For any trial point
+$\widehat z$ in the disc the error is at most
+$r=2|\Phi(\widehat z)-\widehat z|$.
+
+For the zero count put $\alpha=\arctan(e/c)$ and
+$L_*=d(1+\sin(\theta-\alpha))$.
+At $\theta=t+ih$,
+$|L_*|=d(\cosh h+\sin(t-\alpha))$.
+Also $\operatorname{Re}\sqrt z>0.25$ and $d>0.25$, so
+\[
+ |L-L_*|\le 2\cosh h\big(|\widehat z-d^2|+r\big).
+\]
+For $h=0.08,0.30$ the script covers $0\le t\le 2\pi$
+by 2048 equal intervals and checks
+$|L_*|-2\cosh h(|\widehat z-d^2|+r)>10^{-4}$ on each.
+The residual is enclosed for the entire interval of angles
+and the full disc of offsets. Conjugation gives the same
+estimates at the two negative heights. Rouch\'e's theorem
+on each periodic strip, equivalently on its exponential
+annulus, gives the claimed zero counts. By the maximum modulus
+principle for $1/L$, $|L|>10^{-4}$ throughout
+$0.08\le\operatorname{Im}\theta\le0.30$.
+
+Here are sufficient uniform bounds for the quadrature. We have
+$|Q|>0.9$, $|U|,|W|<0.3$, $|J_\theta|<30$, $|z_f|<2$
+by the contraction, and
+$|z_\theta|=|\nu z_f z J_\theta/K|<0.15$.
+It follows that $|U_\theta|,|W_\theta|<1$,
+$|U_f|,|W_f|<5$, $|K_\theta|<6$ and $|K_f|<28$.
+All eleven input coefficients of $\omega,T$ have absolute value
+below six. Substitution gives
+$|n|,|u|,|n_1|,|u_1|,|\tau|,|\ell|<10^5$ on the shifted strip.
+On $|s|\le 5\cdot10^{-6}$ the $f$ derivatives of $n,n_1$
+are bounded by $2\cdot10^{10}$ by Cauchy's inequality.
+Thus with $M=10^{12}$ each of the first six integrands has
+modulus below $M^2$, and each individual factor in the products
+$n\,u$, $\ell(u-\tau)$, $n\,\mathfrak p n_f$ and
+$\ell\,\mathfrak p n_f$ is bounded by $M$ before taking primitives.
+
+We use the periodic trapezoidal rule~\cite{trapezoid}. Take $N=10240$ equally spaced nodes on the shifted contour.
+To form $\mathfrak p n_f$ at the nodes, take the discrete Fourier
+transform, delete the constant mode, divide each remaining mode
+by $ik$ in the range $-N/2<k\le N/2$, and invert the transform.
+Let $r_0=\exp(-0.11)$. A factor bounded by $M$ has Fourier
+coefficients at most $Mr_0^{|k|}$ on this contour.
+In a mean of the product of two factors, with the primitive
+applied to one, the discrete and exact contributions of a
+frequency pair $(j,k)$ agree if $|j|+|k|<N$. Indeed an alias
+in the mean requires $j+k$ to be a nonzero multiple of $N$,
+and if $j+k=0$ both indices in this range are strictly below
+$N/2$ in absolute value. For the other pairs the error is at
+most $2M^2 r_0^{|j|+|k|}$ per pair. There are $4a$ pairs
+with $|j|+|k|=a>0$. For a single integrand bounded by $M^2$
+the mean error is at most $2M^2 r_0^N/(1-r_0^N)$.
+Summing these bounds and applying Cauchy's inequality in $s$
+gives the following error allowance for each column at degree $j$,
+\[
+              100N M^2\,\frac{r_0^N}{(1-r_0)^2}\,200000^j .
+\]
+
+At each node the script encloses $z$ at $s=0$ with the
+residual bound above. Its coefficients through degree twelve
+follow successively from
+\[
+ [1+\nu J-(1+\nu)Jz]\,z_f=-(1-z)(1-Jz).
+\]
+All subsequent evaluations, including the discrete transforms,
+use ball arithmetic. The script adds the quadrature error
+to the real part of each coefficient through degree eleven.
+
+\subsection{Verification of the six directions on full ovals}
+\label{sec:controlverify}
+Use the notation of Section~\ref{sec:controls}, writing $t=t_k$.
+
+Hold $h=Q^m(K+\lambda P)>0$ fixed and continue a regular central
+oval with counterclockwise orientation in $(U,W)$. Denote integration
+on it by $\oint_\lambda$. Its period for a differential $\eta$ is
+\[
+ \oint_\lambda\frac{\eta}{Q(K+\lambda P)}
+       =\frac1h\oint_\lambda Q^{m-1}\eta.
+\]
+In each row the unit column is the $\lambda$ derivative of this
+period at zero for $\eta=\rho\,dR$, divided by $2\pi$.
+Indeed at fixed polar angle the old value of $f$ changes by
+$-\lambda P/(mK)$ to first order. Differentiating the old form
+$\eta/(QK)=n_1\,d\theta+u_1\,df$ along the moving oval and including
+the denominator change gives the angular mean of
+\[
+ -(n_1+m^{-1}\partial_f n_1)P/K-m^{-1}u_1\partial_\theta(P/K).
+\]
+
+For $\eta=\omega$ the other row's part is invariant under $R\mapsto-R$,
+which reverses orientation. Its integral is zero. The same holds
+for $-G\,dK$. Integrating the remaining part by parts gives
+\[
+ \rho\oint_\lambda Q^{m-1}
+   \big[a(Q)\,dR-\tfrac12 Q a_2 R\,dQ\big]
+ =-\rho\oint_\lambda Q^{m-2}R E(Q)\,dQ.
+\]
+Let $\ell$ be the coefficient of $R^2$ in $1-K$ and put
+$\Delta=k-\ell$. Then
+\[
+ \Delta R^2=k-1-kQ+hQ^{-m}-\lambda P .
+\]
+Differentiate this identity both along the oval and with respect
+to $\lambda$ at zero. Subscripts $\lambda$ below refer to a smooth
+moving parametrization. Eliminating the common derivative in $Q$
+gives $R_\lambda\,dQ-Q_\lambda\,dR=-P\,dQ/(2\Delta R)$.
+The quotient extends across $R=0$ because on the centered oval
+\[
+ (kQ+mK)\,dQ=-2\Delta RQ\,dR .
+\]
+Differentiation of the last integral for $\omega$, followed by
+integration by parts of the $dQ_\lambda$ term, therefore gives
+the period derivative
+\[
+ \frac{\rho}{2\Delta h}\oint_0 Q^{m-2}\frac P R E(Q)\,dQ .
+\]
+The unit form $\rho\,dR$ gives the same expression with $E=m-1$.
+
+The correction for this row is
+$\rho(P A_P\,dR+R B_P\,dP)$.
+Integrate the $dP$ term by parts with weight $Q^{m-1}$ and use
+the centered identity for $dR$. In the preceding period integral
+this correction contributes in place of $E$ the numerator
+\[
+ (kQ+mK)(B_P-A_P)
+ -2(k-1-kQ+K)\big[(m-1)B_P+QB_P'\big].
+\]
+Writing $C=C_0+C_1Q$, we have $A_P-B_P=C$ and
+$(m-1)B_P+QB_P'=-mC/2$. Thus the numerator equals
+\[
+ -k(m+1)(Q-t)C=u_P[E(t)-E(Q)].
+\]
+The shift adds $u_P E(Q)$, leaving $(m-1)y$ as required.
+The two corrections sum with $\chi(U\,dW-W\,dU)+y_4 U\,dW$,
+which realizes the first four columns since
+$U\,dW-W\,dU=(1-Q)\,d\theta$. The function \texttt{check} in
+\texttt{regular.py} verifies these six identities over
+$\mathbb Q[Q,K]$ for given base data.
+
+The derivative in $\epsilon$ of the period at zero is linear
+in the changes of the conic and the form. On compact ordinary
+bands the extra $\epsilon\log L$ in the first integral and the
+explicit passage terms retain their previous first-order contribution.
+The base period vanishes identically, so a first-order change of
+the level label also contributes zero. Hold $\gamma\ne0$ fixed and
+take $\sigma=\epsilon\gamma$. In the limit as $\epsilon\to0$ the
+six columns enter the return displacement divided by $2\pi\sigma\epsilon$
+with multipliers $y_1,\ldots,y_6$. The second order term in
+$\sigma$ uses the unchanged base data in this limit.
+
+\section{Sixteen simple zeros on full central ovals}
+\label{sec:fulltest}
+For $s=u^2$ and $u>0$, the normalized test is
+\[
+ \frac{M(u^2)}{2\pi}=\sum_{j\ge0}D_j u^{2j}
+ +\sum_{\substack{k\ge3\\ k\ {\rm odd}}}
+       (-1)^{(k-1)/2}\frac{k}{4}c_k u^{k-2}.
+\]
+Here $D_j$ is the dot product of row $j$ of the eight
+analytic columns with $(y_1,\ldots,y_6,\gamma,1)$.
+The expression holds near zero by \eqref{frac} and on
+the whole positive interval used here by analytic
+continuation. For the analytic part use the average
+of the two conjugate shifted-contour prescriptions.
+This is holomorphic for complex $|s|\le 5\cdot10^{-6}$.
+A zero-mean periodic primitive has supremum norm at
+most $4\pi$ times the supremum norm of its integrand
+on a horizontal period. The integrand bounds in
+Section~\ref{sec:ordinary75}, and $|y_j|,|\gamma|<5$,
+therefore give the bound $10^{32}$ on this analytic part.
+
+\subsection{Comparison with a polynomial}
+Retain the terms $0\le j\le11$ and $3\le k\le25$,
+and call their sum $P(u)$. Set
+\[
+ u=a_*(1+z),\qquad
+ S=69925.17016450179702994941171469148800\,a_*^{16}/32768 .
+\]
+Here $10^{-345}<S<3\cdot10^{-345}$. Denote by $T_{16}(z)$
+the Chebyshev polynomial of the first kind obtained by
+iterating $z\mapsto2z^2-1$ four times.
+For the given inputs the routine \texttt{full\_slope.verify} proves
+\[
+  \sum_{j=0}^{23}(1+j)\left|
+   [z^j]\left(-\frac{P(a_*(1+z))}{S}-T_{16}(z)\right)
+                          \right|<10^{-6}.
+\]
+Each coefficient difference is also checked to be smaller
+than $10^{-9}$ in absolute value, and the weights sum to $300$.
+The sum bounds both the absolute difference and the
+absolute difference of the derivatives on $[-1,1]$.
+
+The convergent series in $u$ defines the holomorphic continuation
+of the expression for $u>0$ through $u=0$. On the complex
+disk $|z|\le2$, put $w=3a_*$, so $|u|\le w$.
+The sum of the two omitted absolute tails is at most
+\[
+      2\cdot10^{32}(200000 w^2)^{12}
+                  +100(w/.003)^{27}/w^2 < 10^{-6} S.
+\]
+For the even powers sum the geometric series from Cauchy's
+estimate for the analytic part. For the odd powers use
+$|c_k|\le (.003)^{-k}$ from Section~\ref{sec:fixedchords75},
+including the factor $k/4$ in the sum. On $|z|\le.999$,
+Cauchy's estimate on a disk of radius one gives the same
+bound on the derivative in $z$.
+
+Write $\Delta(F)$ for the change of $f_\epsilon^*$ in the
+first return starting at energy $F$ and put
+\[
+ g(z)=-\frac{\Delta(f_\tau+a_*^2(1+z)^2)}
+                  {2\pi\sigma\epsilon S},\qquad |z|\le.999 .
+\]
+On this interval $10^{-50}<s=u^2<10^{-10}$ and $|ds/dz|<1$.
+Lemma~\ref{lem:mixbound75} with $\delta=10^{-50\,000}$ shows
+that the error of replacing $g$ by $-M(s)/(2\pi S)$ is
+less than $10^{-6}$ in value and derivative. Combining the
+three errors gives
+\begin{equation}\label{eq:close16}
+       |g-T_{16}|<.005,\qquad |g'-T_{16}'|<.005 .
+\end{equation}
+
+\subsection{Rational windows}
+Take intervals of radius $.001$ about the sixteen points
+\[
+ \frac{\pm1}{10^5}
+     \{9802,29028,47140,63439,77301,88192,95694,99518\}.
+\]
+They are disjoint in $(-.999,.999)$. Evaluation by four
+iterations gives $|T_{16}|<.001$ at each midpoint and opposite
+signs of magnitude $>.015$ at its endpoints. The iteration maps
+$[-1,1]$ into itself and has Lipschitz constant $4$ per step,
+so $|T_{16}|<.257$ throughout each interval. The identity
+\[
+ (1-z^2)T_{16}'(z)^2=256(1-T_{16}(z)^2)
+\]
+now gives $|T_{16}'|>15$ there. Thus $g$ retains opposite
+endpoint signs and $|g'|>14$ throughout each window.
+The energy coordinate is strictly increasing with nonzero
+derivative in $z$, so the sixteen zeros are simple in $F$.
+
+\subsection{How the two tests were tuned}
+The following describes the search for the data. Its success
+can be checked from the data alone. The truncated series
+for the chord is $v^3$ times a polynomial in $v^2$.
+We targeted the five coefficients $c_{17},\ldots,c_{25}$
+at odd indices by a scalar multiple of the coefficients
+of $\prod_{i=1}^4(w-i\,10^{-6})$ in ascending order.
+This favors four zeros at intermediate values of $v$.
+For $c_3,\ldots,c_{15}$ we used the odd coefficients of
+$-S T_{16}(u/a_*-1)$ and the factors $(-1)^{(k-1)/2}k/4$
+above. The degree-fifteen term ties $a_*$ to $c_{17}$.
+We iterated the following adjustments. These targets and the near-cancellation of the reference
+$\mathcal B_+$ guided the choice of $\omega,T$ and the
+geometry. We matched the even coefficients through degree
+twelve by solving a linear system for the seven entries of
+\texttt{Y}, and varied $m$ to match degree fourteen.
+The size of $D_8$ sets the scale of the degree-sixteen term.
+This explains why the short chords and the full ovals
+can oscillate together at scale $a_*$. The estimates use
+the rounded rational parameters throughout.
+
+\section{The first-order return and its derivative}
+\label{sec:exteriorquant}
+The limiting contour may have a segment on the cut. For fixed
+$\epsilon$ the corresponding trajectory stays on one side but
+can pass exponentially close to the cut. We first follow the
+trajectory in three coordinate systems and bound the error in the
+return displacement. We then use a scalar variational equation
+to control its derivative even in the narrowest part of the
+passage. The powers of the tolerance $\delta$ below are chosen
+for these uniform bounds.
+
+Use orthogonal coordinates $x=cU+eW$, $y=-eU+cW$. Put
+\[
+ Q=1-U^2-W^2,\quad K=1-pU^2-qW^2,\quad
+ L=y+d,\quad f=\log Q+\nu\log|K|,\quad \nu=1/m .
+\]
+Use the following bounds on the geometry.
+\begin{gather*}
+ 1.01<p<1.1,\quad 10<q<15,\quad 700<m<800,\quad
+ c,e>0,\quad c^2+e^2=1,\quad .2<d<.3,\\
+ c/\sqrt q-d>.001,\qquad K(0,-d)>0
+        \quad\text{in }(x,y)\text{ coordinates}.
+\end{gather*}
+Write $x_-<0<x_+$ for the two roots of $K$ on the line.
+Require $W(x_-,-d)<-.01$ and $W(x_+,-d)>.01$.
+Let $f_-,f_\tau,f_+$ be the maxima of $f$ on the three
+intervals of the line in $Q>0$, from left to right.
+Let $x_\tau$ denote the middle maximizer. Put
+\[
+ r_j=\sqrt{1-\frac{m}{m+1}(1-1/j)},\qquad
+ M_j=\log(1-r_j^2)+\nu\log(jr_j^2-1),\qquad j=p,q .
+\]
+In $K<0$ the saddle and peak levels are $M_p$ and $M_q$.
+Require $M_p<\min(f_-,f_+)$.
+
+Let $0<\delta\le10^{-100}$ and $|h|\ge\delta$. Write
+$F=\nu\log |h|$. We use the following contours of the
+superlevel region $f\ge F$, in $Q>0$ and
+$\operatorname{sign}K=\operatorname{sign}h$, on the
+specified side of the line.
+\begin{itemize}
+\item For $h>0$ take either side, with $F\le f_\tau-\delta$.
+\item For $h<0$ and $F\le M_p-\delta$ take either side
+of the annulus, with two segments on the line.
+\item For $h<0$ and $M_p+\delta\le F\le M_q-\delta$
+take the lower major component if $F\le f_- -\delta$,
+or the upper full oval if $F\ge f_++\delta$.
+\end{itemize}
+The last two alternatives concern the disks of negative and
+positive $W$, respectively. A cut maximum on the other disk
+may equal the test level.
+
+Write $K^*=K+\epsilon K_1$ and
+$\omega^*=\omega+\epsilon\omega_1$. As in the field
+construction, take $K_1,T,b$ and the coefficients of both
+one-forms $\omega,\omega_1$ to be polynomials of degree
+at most five. Bound their polynomial coefficients and
+$\gamma$ in absolute value by $\delta^{-1}$, using both
+orthonormal coordinate systems for the two-variable inputs.
+Use these data in $\alpha$ and \eqref{id}.
+
+\begin{proposition}\label{prop:exteriorquant}
+Suppose $0<\epsilon\le\delta^{1000}$ and
+$\sigma=\epsilon\gamma\ne0$. For positive levels use
+the section $x=x_\tau$, $|L|>\delta^6$ on the specified
+side. For negative levels use $U=0$, $W>r_q$ on the
+upper side and $W<-r_q$ on the lower.
+In each indicated range the section mark
+$f_\epsilon^*=F$ near the unperturbed mark $f=F$
+has a transverse first return around the selected contour
+in the counterclockwise direction, using reversed time
+if needed. Let $\mathcal P(F)$ be the value of
+$f_\epsilon^*$ at this return. Write $\Gamma(F)$ for
+the oriented unperturbed contour, including the segments on
+the cut. Put
+\[
+ \mathcal D_1(F)=\frac{\mathcal P(F)-F}{\sigma},\qquad
+ \mathcal I_1(F)=\int_{\Gamma(F)}\psi=\frac{I(h)}{h}.
+\]
+Then $\mathcal P$ is locally analytic, $\mathcal P'>0$ and
+\begin{equation}\label{eq:exteriorC1}
+  |\mathcal D_1(F)-\mathcal I_1(F)|<\delta,\qquad
+  |\mathcal D_1'(F)-\mathcal I_1'(F)|<\delta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exteriorquant}]
+Throughout the proof $t=|L|$ is the distance to the cut.
+The variable called $t$ in the numerical brackets is $e^F$.
+In a range with two disks we follow only the specified disk.
+
+\subsection*{Geometry and size estimates}
+On a positive contour the uncut superlevel region is a
+strictly convex disk by the negative definite Hessian of $f$.
+On a negative contour write $J=p\cos^2\theta+q\sin^2\theta$
+in principal polar coordinates. The radial maximum of
+$\log Q+\nu\log(J(1-Q)-1)$ occurs at radius $r_J$ and
+increases strictly with $J$. This gives the annulus below
+$M_p$ and two disks above it. The three line restrictions
+of $f$ are strictly concave by factoring the two quadratics
+into real linear factors. The outer intervals lie in $W<0$
+and $W>0$ respectively. Below $M_p$ each of them joins the
+two boundary ovals. Indeed this holds as $F\to-\infty$
+and persists up to $M_p$ by transversality. The centers
+of the two disks lie on opposite sides, by $c/\sqrt q>d$.
+These facts give the circuits and marks of the proposition.
+
+On every full level curve used here and on every indicated
+cut segment, $Q\le1$, $|K|\le15$, and $Q^m|K|\ge\delta$.
+Thus $Q,|K|\ge\delta/15$. In their $\delta^4$ neighborhoods
+both are at least $\delta/30$. There, with Euclidean norms,
+\begin{equation}\label{eq:qsize}
+ \begin{split}
+ |\nabla f|&\le\delta^{-2},\qquad \|D^2 f\|\le\delta^{-3},\\
+ \|\psi\|_{C^1}&\le\delta^{-7},\qquad
+ \|\psi\|_{C^2}\le\delta^{-10},\\
+ \|\Theta-\psi\|_{C^1}&+\|f^*-f\|_{C^2}\le\epsilon\delta^{-15}.
+ \end{split}
+\end{equation}
+Here is one verification. On the complex polydisk of
+radius $\delta^2$ about each such real point,
+$|Q|,|K|,|K^*|\ge\delta/31$ by the linear and quadratic
+increments. The first two derivatives and values of
+$Q,K$ are bounded by 200, and those of the input
+polynomials by $10^6\delta^{-1}$, by summing monomials
+at coordinate moduli at most two. With $J_0=QK$ and
+$J_1=QK^*-\sigma T$ we have $|J_i|\ge\delta^2/2000$
+and $|J_1-J_0|\le10^9\epsilon\delta^{-2}$.
+The quotient rule applied to $df=dQ/Q+\nu\,dK/K$
+gives the first line of \eqref{eq:qsize}, with
+$|df|\le10^5\delta^{-1}$. Also
+\[
+ f^*-f=\nu\log(1+\epsilon K_1/K),\qquad
+ J_1(\Theta-\psi)=\epsilon(\omega_1+b\,dx)
+                  -T\,d(f^*-f)-(J_1-J_0)\psi .
+\]
+The logarithm is analytic near 1. These identities give
+$|f^*-f|\le10^9\epsilon\delta^{-2}$,
+$|d(f^*-f)|\le10^{14}\epsilon\delta^{-3}$,
+$|\psi|\le10^{16}\delta^{-4}$ and
+$|\Theta-\psi|\le10^{30}\epsilon\delta^{-8}$.
+For derivatives of order $i=1,2$ at the real point,
+Cauchy's inequalities cost at most a further
+factor $100\delta^{-2i}$. This proves \eqref{eq:qsize}.
+
+In the real neighborhoods of \eqref{eq:qsize} with $t>0$,
+put $E=f_\epsilon^*$ and $B=dE-\sigma\Theta$.
+Direct substitution gives $\alpha=J_1 B$, where $J_1$
+has the sign of $K$ by the bounds on $J_0$ and $J_1-J_0$.
+At regular points a curve follows the field precisely when
+$B$ vanishes on its tangent vectors, or equivalently
+\begin{equation}\label{eq:qflow}
+   df+\epsilon\,d\log t=R,\qquad
+   R=\sigma\Theta-d(f^*-f),\qquad
+   |R|\le\epsilon\delta^{-16}.
+\end{equation}
+This estimate requires no lower bound on $|\gamma|$.
+In $(x,t)$ coordinates we write $R=R_x\,dx+R_t\,dt$
+and $df=f_x\,dx+f_t\,dt$.
+
+Every full level curve used has $|\nabla f|>\delta^2$.
+For $K>0$ the radial derivative has magnitude at least
+$2r$, and $r<.01$ gives $f>-.01>f_\tau$.
+For $K<0$ suppose $|\nabla f|\le\delta^2$.
+One coordinate has modulus $>1/6$ since $r>1/\sqrt q$.
+Let $j$ be the coefficient of its square in $1-K$.
+Let $i$ and $z$ denote the other coefficient and coordinate. From
+$f_U=-2U(K+\nu pQ)/(QK)$ and the corresponding $f_W$,
+\[
+ |K+\nu jQ|\le3\delta^2 Q|K|,\qquad
+ |z|\,|K+\nu iQ|\le\delta^2 Q|K|/2 .
+\]
+The first inequality gives $|K|<2\nu jQ$, whence
+$Q=(J-1-|K|)/J>10^{-4}$ by $J>1.01$ and $J\le15$.
+It also gives $|K|>\nu jQ/2>10^{-8}$. Subtraction
+in the factors of the two inequalities gives
+$|z|\le10^4\delta^2$. Now
+$K+\nu jQ=1-j+j(1+\nu)Q+(j-i)z^2$ gives
+$|Q-(1-r_j^2)|<10^3\delta^2$.
+The point is within $10^6\delta^2$ of the axis critical
+point of radius $r_j$ with the same coordinate sign.
+On the joining segment $|\nabla f|<10^{12}$ by the
+last lower bounds on $Q,|K|$. Thus $|F-M_j|<\delta$,
+contrary to the level restrictions.
+
+The total length of the full curves at a given height
+is at most 32. Indeed
+\[
+ (q-p)U^2=q-1-qQ+h Q^{-m},\qquad
+ (q-p)W^2=1-p+pQ-h Q^{-m}.
+\]
+Each right side has at most one stationary point on
+$Q>0$. For $h>0$ both are strictly monotone. For $h<0$
+the first is strictly concave and the second strictly convex.
+Thus their common nonnegative set has at most two intervals
+and, in each quadrant, the curve is a graph in $Q$ on each.
+On each interval the total variations of the two
+coordinates are at most two apiece. The same length
+bound applies when using only parts of the ovals.
+
+\subsection*{Where the contour meets the line}
+Set $\eta=\delta^{60}$. On every cut interval used for
+a passage write $f_w(x)=f(x,-d)$ and let $a<\beta$ be the
+two points of height $F$. The maximum exceeds $F$ by
+at least $\delta$. Concavity and the bound of two on the
+length of the interval imply
+\[
+             f_w'(a)\ge\delta/2,\qquad
+             f_w'(\beta)\le-\delta/2 .
+\]
+More generally, wherever $|f_w-F|\le\delta/2$ the
+derivative on either branch has magnitude at least
+$\delta/4$ by the chord to the maximizer. The separation
+of the endpoints is at least $2\delta^3$ by
+\eqref{eq:qsize} on the segment. Endpoints on different
+outer intervals are separated by at least $.02$ by
+the bounds on $W$.
+
+In the strip $0\le t\le 3\eta$, every point of a
+marked level curve on its chosen side is within
+$20\eta\delta^{-3}$ of a cut endpoint in $x$. Indeed,
+projection to the cut preserves the signs of $Q,K$
+and changes $f$ by at most $3\eta\delta^{-2}$.
+For either negative disk the projection cannot be on
+the other cut interval, by the sign of $W$ and its
+clearance there. On the upper full oval the projection
+is impossible, by $F\ge f_++\delta$.
+Otherwise use the last derivative bound on $f_w$.
+In the rectangles $|x-a|\le\delta^{10}$, $0\le t\le3\eta$,
+and similarly about $\beta$, $f_x$ keeps its endpoint sign
+and $|f_x|\ge\delta/3$ by \eqref{eq:qsize}.
+The incident and terminal level arcs are unique graphs
+over $t$ there. They extend all the way from zero to
+$3\eta$ since $|dx/dt|\le3\delta^{-3}$.
+
+The positive section marks have $t\ge\delta^3$.
+Indeed the line segment from the cut to the mark has
+$f\ge F$ by convexity and the same gradient upper
+bound as in \eqref{eq:qsize}. It spans a height
+difference of at least $\delta$. At each mark
+$|f_y|\ge\delta/2$ by concavity along the same vertical.
+This argument gives $|f_y|\ge\delta/4$ and
+$t\ge\delta^3/2$ for the level points on either side
+with $|x-x_\tau|\le\delta^{80}$, since the cut height
+there exceeds $F+\delta/2$. There is only one such graph
+on each side. At the negative axis marks $t>.001$.
+In the strip $|U|\le\delta^{80}$ on negative levels
+we have $|f_U|\le\delta^{78}$ and $|f_W|>\delta^2/2$.
+Every level point in this strip extends to $U=0$
+along a graph, with $|dW/dU|<1$. Its continuation
+follows by the uniform derivative bound and compactness
+of the uncut level. On the axis the inner and outer
+marks are on opposite sides of $|W|=r_q$, each at
+distance $\ge\delta^3$ from it. This follows by using
+the gradient upper bound along the radial segment to
+the center, where the superlevel inequality holds and
+the height increases by at least $\delta$.
+Thus only the outer graph of the chosen sign of $W$
+is used by the section.
+
+\subsection*{Regular arcs}
+On a full oval of height $F$ let $z(s)$ run at unit speed
+in the desired orientation. Use the short flow of
+$N=\nabla f/|\nabla f|^2$ to set
+\[
+              \Xi(s,u)=\operatorname{flow}^{N}_u(z(s)),
+                 \qquad f(\Xi(s,u))=F+u .
+\]
+For $|u|\le\delta^{300}$ this chart is one-to-one modulo
+the length of the oval. Indeed the height determines $u$,
+and flowing for time $-u$ recovers the unique point of
+the original oval. On the $\delta^8$ neighborhood
+of the oval, \eqref{eq:qsize} and the gradient lower
+bound give $|N|\le\delta^{-3}$ and
+$\|DN\|\le\delta^{-9}$. The flow stays in the neighborhood,
+and its variational equation over this short time gives
+\[
+ |\Xi-z|\le\delta^{-3}|u|,\qquad
+ |\Xi_s-z'|\le 2\delta^{-9}|u|,\qquad |\Xi_u|\le\delta^{-3}.
+\]
+For the middle inequality use
+$\exp(\delta^{-9}|u|)-1\le2\delta^{-9}|u|$.
+We use no estimate exponential in the length of a level arc.
+
+Extend the regular portions $t\ge\eta$ of the nominal
+arcs at their endpoints to $t=\eta/2$. At their points
+in the chart $t\ge\eta/3$. Equation~\eqref{eq:qflow}
+gives a graph over $s$ by
+\[
+       \frac{du}{ds}=\frac{S(\Xi_s)}{1-S(\Xi_u)},\qquad
+                 S=R-\epsilon\,dt/t .
+\]
+Here $|S|\le\epsilon\delta^{-62}$, hence the denominator
+is positive and $|du/ds|\le\epsilon\delta^{-64}$.
+As long as $|u|\le\delta^{400}$, the graph and its
+$s$ derivative differ from $z,z'$ by less than
+$\delta^{380}$. The actual traversal crosses $t=\eta$
+once in each relevant endpoint patch. Indeed the
+nominal $t$ derivative there has constant sign and
+magnitude $|f_x|/|\nabla f|\ge\delta^4$. The crossings
+differ in arclength parameter by less than $\delta^{370}$.
+The part outside the patches at nominal $t>2\eta$
+cannot meet $t=\eta$.
+
+The same estimates apply to crossings of the marking
+sections. In the strips about the marks just considered,
+the nominal derivative of $x$ or $U$ along the
+respective graphs has modulus $>\delta^5$.
+The actual graphs therefore cross exactly once there
+and only the indicated branch crosses the chosen section.
+The bounds on $t$ and on the distances from $|W|=r_q$
+also exclude contact with the boundary of the section.
+Outside the strips the coordinate change $<\delta^{380}$
+cannot produce another crossing. On the upper full oval
+one uses the chart for one turn, extending slightly past
+the section if necessary. On a cut contour one starts and
+ends in this chart at the section and uses the strip
+calculations below to join consecutive arcs.
+
+At the nominal mark the derivative of $f$ along the section
+has modulus $>\delta^3$. On the section interval of radius
+$\delta^{10}$ about it the modulus stays $>\delta^4$ and
+$t>\delta^4$. By \eqref{eq:qsize} the correction
+$f_\epsilon^*-f$ and its derivative there are bounded by
+$\epsilon\delta^{-16}$. Thus the required mark exists
+uniquely in this interval, with $|u|\le\epsilon\delta^{-16}$
+and distance from the nominal mark $\le 2\epsilon\delta^{-20}$.
+Its projection by the $N$ flow of time $-u$ is on the same
+level graph in the strip, by the graph and displacement bounds.
+By implicit inversion of $E$ along the section the initial
+mark is locally analytic in $F$. Different energy labels
+give different marks since $E$ is single-valued there.
+
+\subsection*{Two short end pieces and the middle passage}
+Above the cut the boundary orientation runs to the right on
+a cut segment. On a level arc the oriented unit tangent is
+$(f_y,-f_x)/|\nabla f|$, so $t$ decreases on approach to
+the left endpoint and increases on departure at the right.
+We describe this increasing traversal in $x$ on the middle
+piece. For a decreasing traversal replace $x$ by $-x$
+and relabel the endpoints. Use coordinates $(x,t)$
+into the chosen half-plane. On the two end pieces
+$\epsilon^2\le t\le\eta$, equation~\eqref{eq:qflow}
+gives
+\[
+       \frac{dx}{dt}=-\frac{f_t-R_t+\epsilon/t}{f_x-R_x}.
+\]
+The denominator has constant sign in each endpoint
+rectangle and modulus $\ge\delta/4$. The absolute slope
+is at most $\delta^{-4}(1+\epsilon/t)$.
+Thus either end piece has length at most
+\[
+         2\delta^{-4}(\eta+2\epsilon|\log\epsilon|)
+             <\delta^{50}.
+\]
+Beginning at $t=\eta$ from the regular chart or at
+the terminal $t=\epsilon^2$ near $\beta$ as below, the
+piece stays in its rectangle by this length bound.
+Across any part of such a piece the change in $f$
+has modulus at most $\epsilon\delta^{-16}
++2\epsilon|\log\epsilon|$ by \eqref{eq:qflow}.
+At the incident $t=\epsilon^2$, if $|f-F|\le
+\delta^{400}$, then $|x-a|<\delta^{390}$ by projection
+to the line and the bound on $|f_w'|$.
+
+Follow the field with $x$ increasing as long as
+$0<t\le\epsilon^2$ and $a-\delta^{100}<x<\beta+\delta^{100}$.
+This is a neighborhood covered by \eqref{eq:qsize}.
+Now
+\[
+  \epsilon\,\frac{d\log t}{dx}=
+        -\frac{f_x-R_x}{1+t(f_t-R_t)/\epsilon},
+       \qquad |dt/dx|<\epsilon\delta^{-3}.
+\]
+The denominator is positive, the graph initially
+decreases, and $\log t$ has bounded slope at fixed
+$\epsilon$. Thus the graph cannot reach $t=0$ in a
+bounded interval. Its length before exit is at most
+four. With $(x_i,\epsilon^2)$ the incident point,
+integration of \eqref{eq:qflow} gives
+\[
+ \epsilon\log(t/\epsilon^2)
+       = f(x_i,\epsilon^2)-f(x,t)+\int R,\qquad
+                \left|\int R\right|\le4\epsilon\delta^{-16}.
+\]
+At $x=\beta+\delta^{100}$ the cut height is at most
+$F-\delta^{101}/2$ by concavity. The right side would
+then be strictly positive, since $|f(x,t)-f_w(x)|
+\le\epsilon^2\delta^{-2}$, which contradicts the
+left side. A first exit at $t=\epsilon^2$ therefore
+exists. At that point the change in $f$ since entrance
+has modulus at most $4\epsilon\delta^{-16}$.
+The cut height differs from $F$ by at most
+$2\delta^{400}$. This places the exit within
+$\delta^{390}$ of $a$ or $\beta$ by the cut derivative
+bound. It cannot be near $a$, where $dt/dx<0$.
+Near $\beta$ the graph has $dt/dx>0$, and it continues
+on the terminal graph over $t$ up to $\eta$.
+
+There the point is in the regular chart. In fact
+at this fixed $t$ its $x$ distance to the nominal
+graph is at most $3\delta^{-1}|f-F|$ by the rectangle
+bound on $f_x$. Project by the $N$ flow for time
+$-(f-F)$. By the chart estimates the point lands on
+the unique extended nominal graph at height $F$
+in this rectangle. The arc continues with the desired
+orientation by transversality at the crossing. None
+of the three pieces in $t\le\eta$ can meet a section:
+the positive section has $t>\delta^6$ and the indicated
+negative axis section has $t>.001$.
+
+To justify the bound $|f-F|\le\delta^{400}$ used above,
+sum the accumulated bounds outside the interiors of
+the middle pieces. They apply up to the first attempted
+failure of the bound, counting a middle piece by its
+net change at exit. The total regular arc parameter
+length is less than 100, allowing the extensions
+at the sections and end pieces. There are at most
+four end pieces and two middle passages.
+Including the initial offset, the sum is at most
+\[
+     100\epsilon\delta^{-64}+13\epsilon\delta^{-16}
+            +8\epsilon|\log\epsilon|<\delta^{400},
+\]
+using $\epsilon|\log\epsilon|\le\sqrt\epsilon$.
+There is consequently no failure. The nonvanishing
+denominators in the three graph equations show that $B$
+is nowhere zero on the traversal. For fixed $\epsilon$
+this is a compact path of finite length with $t>0$.
+Since $\alpha=J_1 B$, the speed of
+$Z^2(-\alpha_y,\alpha_x)$ in the auxiliary plane has
+a positive minimum on the path. Its length divided by
+that minimum bounds the travel time in \eqref{field75}.
+
+At the initial regular arc the superlevel region lies
+on the side pointed to by $\nabla f$. The positive
+boundary orientation keeps that side on the left.
+Since $B=df-S$ there with $|S|<|\nabla f|$, the
+quarter-turn $(-\alpha_y,\alpha_x)$ gives this orientation
+for $K<0$ and its reverse for $K>0$. The overlapping
+charts continue the same regular trajectory. Thus each
+family uses one time direction on all its intervals.
+The crossing estimates prove that the traversal ends at
+the first return in that direction.
+
+\subsection*{Comparison of the integrals}
+Write $\Gamma^*$ for the traversal from initial to final
+mark, in the chosen orientation. Its length is less
+than 300 by the graph estimates. On the regular
+arcs compare integrals of $\psi$ using the same $s$
+where the parameter intervals overlap. The integrand
+difference there is at most $4\delta^{-7}\delta^{380}$
+by \eqref{eq:qsize} and the position and derivative
+bounds. The crossings at each endpoint or section
+differ in $s$ by at most $\delta^{370}$ by their
+derivative lower bounds. The unmatched intervals cost
+at most $2\delta^{-7}\delta^{370}$ each.
+Each short end piece and its nominal counterpart
+down to the cut have length less than $\delta^{50}$.
+Each middle graph differs from its cut segment by
+at most $\epsilon^2$ in $t$ and $\epsilon\delta^{-3}$
+in slope, with endpoint errors less than $\delta^{390}$
+in $x$. Hence
+\[
+ \left|\int_{\Gamma^*}\psi-\int_\Gamma\psi\right|<\delta^{40}.
+\]
+Replacing $\psi$ on $\Gamma^*$ by $\Theta$ costs at
+most $300\epsilon\delta^{-15}$. The identity
+$\Delta f_\epsilon^*=\sigma\int_{\Gamma^*}\Theta$
+proves the first estimate in \eqref{eq:exteriorC1} with error
+$<\delta^{39}$. In particular $|\mathcal D_1|<\delta^{-9}$
+by the length and size bounds. Both actual marks lie in the
+section interval of radius $\delta^{10}$ used above. Since
+$|d f_\epsilon^*/d\ell|\ge\delta^4/2$ there, with $\ell$
+arclength along the section, their distance is less than
+$2|\sigma|\delta^{-13}$.
+
+\subsection*{The return multiplier}
+
+Fix $\epsilon>0$. The field is analytic along the finite traversal
+just constructed. Analytic dependence of the flow on the initial
+mark and transversality at the final mark give a locally analytic
+hitting time. This hit remains the first return for nearby marks.
+Indeed, transversality controls both ends and the intervening
+compact subarc stays away from the closure of the section.
+The resulting local map is analytic, with the opposite-time
+return as its inverse. The path itself depends differentiably on
+$F$ if we rescale its travel time to $0\le v\le1$, allowing
+negative travel time for the prescribed orientation. Write
+$z_*(v,F)$ for this path, $\dot z_*=\partial_v z_*$ and
+$V_*=\partial_F z_*$. We need no bound on the travel time
+or on $V_*$.
+
+Recall that $E=f_\epsilon^*$ and $B=dE-\sigma\Theta$.
+Put $w=B(V_*)$. We have $B(\dot z_*)=0$, and
+\[
+ \partial_v w
+ =\partial_F\big(B(\dot z_*)\big)+dB(\dot z_*,V_*)
+ =\sigma\,d\Theta(V_*,\dot z_*) .
+\]
+The factor $\epsilon\,dt/t$ in $B$ disappears in $dB$.
+Choose any vector $N_B$ along the path with $B(N_B)=1$.
+In the plane $V_*-wN_B$ is parallel to $\dot z_*$,
+so the scalar equation integrates to
+\begin{equation}\label{eq:extmult}
+ w(1)=w(0)\exp(\sigma J_*),\qquad
+ J_*=\int_{\Gamma^*}d\Theta(N_B,\cdot).
+\end{equation}
+This integral is independent of the choice of $N_B$,
+which may be made separately on each piece.
+
+For the nominal contour we use the Gelfand--Leray variation
+on the level arcs. The resulting formula is
+\begin{equation}\label{eq:extvar}
+ \mathcal I_1'(F)
+     =\int_{\Gamma(F)\setminus\{L=0\}}d\psi(N,\cdot).
+\end{equation}
+Indeed each arc can be varied smoothly in $F$ by the
+level chart and the transverse endpoint equations. In
+differentiating its integral one obtains the integral of
+$d\psi$ applied to the variation and the tangent, plus
+endpoint terms. The latter cancel pairwise on the closed
+contour. On a level arc the variation has $df$ equal to
+one, so differs from $N$ by a tangent vector. On a cut
+segment it is tangent to the line and contributes zero.
+
+To compare \eqref{eq:extmult} and \eqref{eq:extvar}
+we use the following three choices.
+\begin{itemize}
+\item On a regular arc take $N_B=N/B(N)$. Since $B=df-S$
+there and $|S|\le\epsilon\delta^{-62}$, we have
+$|N_B-N|\le 2\epsilon\delta^{-68}$ at the same point.
+\item On an end piece take $N_B=\partial_x/(f_x-R_x)$,
+of norm at most $4/\delta$.
+\item On a middle piece take
+$N_B=\partial_t/(f_t+\epsilon/t-R_t)$, of norm
+at most $2t/\epsilon\le2\epsilon$. The singular
+coefficient of $dt$ thus makes the middle contribution
+small.
+\end{itemize}
+In particular $|N_B|\le\delta^{-4}$ and by
+\eqref{eq:qsize} we have $|d\Theta|,|d\psi|\le\delta^{-8}$.
+Hence $|J_*|<\delta^{-13}$. On overlapping regular
+arcs parametrized by $s$, the two integrands differ by
+less than $\delta^{350}$. Indeed the points and their
+$s$ derivatives differ by less than $\delta^{380}$.
+The values of $N$ differ by at most $\delta^{-9}\delta^{380}$,
+and those of $d\Theta$ on the actual arc and $d\psi$
+on the nominal arc by at most
+$2\epsilon\delta^{-15}+2\delta^{-10}\delta^{380}$.
+The unmatched regular pieces have total length
+less than $100\delta^{370}$. Each end piece and its
+nominal counterpart have length less than $\delta^{50}$.
+On the middle pieces the actual integral has magnitude
+at most $16\epsilon\delta^{-8}$ in total, while the
+nominal contribution is zero. Thus
+\begin{equation}\label{eq:extlog}
+       |J_*-\mathcal I_1'(F)|<\delta^{35}.
+\end{equation}
+
+Finally, on the section put
+$b_\Sigma=\Theta(\partial_\ell)/(dE/d\ell)$ and denote
+its values at the initial and final marks by $b_i,b_f$.
+On the section interval above, $|dE/d\ell|\ge\delta^4/2$,
+$|d^2 E/d\ell^2|\le\delta^{-4}$ by \eqref{eq:qsize}
+and $t>\delta^4$. The quotient rule gives
+$\|b_\Sigma\|_{C^1}\le\delta^{-24}$, hence
+$|b_f-b_i|\le 2|\sigma|\delta^{-37}$ by the bound on
+the distance between marks. Now $w(0)=1-\sigma b_i$
+and $w(1)=(1-\sigma b_f)\mathcal P'(F)$. Thus
+\[
+ \mathcal P'(F)=e^{\sigma J_*}\frac{1-\sigma b_i}{1-\sigma b_f}>0,
+ \qquad
+ \mathcal D_1'(F)
+    =\frac{e^{\sigma J_*}-1}{\sigma}
+        +e^{\sigma J_*}\frac{b_f-b_i}{1-\sigma b_f}.
+\]
+Since $|\sigma|\le\delta^{999}$, the first term in
+$\mathcal D_1'$ differs from $J_*$ by at most
+$|\sigma|\delta^{-26}$ by Taylor's inequality. The second
+term is bounded by $8|\sigma|\delta^{-37}$. Together with
+\eqref{eq:extlog} this proves \eqref{eq:exteriorC1}.
+\end{proof}
+
+At a fixed point of the return the section marks coincide by
+the local injectivity of $E$, and the multiplier in the stated
+orientation is $e^{\sigma J_*}$. This is the Poincar\'e multiplier
+formula in differential form~\cite[Thm.~3.3]{movasati}.
+The derivation above retains the endpoint ratio for open paths.
+The multiplier for the
+opposite orientation is its reciprocal. A nonzero
+$\mathcal D_1'$ at a fixed point therefore
+establishes hyperbolicity in physical time.
+
+\paragraph{Separation from full central ovals.}
+Every clipped central cycle obtained this way reaches
+$|L|=\epsilon^2$. For a full central orbit on the other
+side of the tangency, use the same $\delta$ in
+Lemma~\ref{lem:mixbound75}. There $L\ge\delta$
+on the centered oval and the radial departure is at
+most $\delta^2$. Thus the entire full orbit stays
+in $L\ge\delta-\delta^2>\epsilon^2$. This distinguishes the two
+families even if one of their marking sections also
+intersects the other family. Within the first-order families,
+the signs of $K$ and $L$ are preserved throughout each
+traversal. For given signs the marks lie on one common
+section, which each closed traversal meets just once.
+In particular, annular and major contours on the same
+side share an outer marking ray. Their marks have energies
+$E=F$ on opposite sides of $M_p$. On the tested intervals
+the annular labels are also below $\log(.05)$ and the major
+labels above it. Thus the marks are distinct and the
+corresponding closed images cannot coincide.
+
+\section{An explicit error bound on full central ovals}
+\label{sec:mixbound75}
+
+Assume that the centered data satisfy
+\[
+  1<p<q<13,\qquad 0<\nu<0.0014,\qquad
+  0.25<d<0.26,\qquad c^2+e^2=1 .
+\]
+Take the differential $\omega$ and the polynomials $T,b$
+of Section~\ref{sec:field}. Suppose $|G|\le10$ and the
+coefficients of $A_1,A_2$ and those
+of $T(x)$ have absolute value at most ten. No chord or reference
+conditions are needed. More generally, the proof allows any
+polynomial differential $\omega$ of degree at most four whose coefficients in $U,W$ have absolute
+value at most $10^4$ and whose periods $\oint\omega/(QK)$ vanish
+identically on the full central ovals. The displayed representative
+satisfies both conditions by expansion, half-turn symmetry and
+exactness of $dK/(QK)$ on each oval.
+
+Keep $T,b$ and the rotation fixed. Here $t$ varies in place of
+$\epsilon$. Let $0<\delta\le10^{-20}$. Write the perturbations as
+$K_t=K+tP$ and $\omega_t=\omega+t\eta$, where $P$ is a linear
+form and $\eta$ is any polynomial differential through
+degree four. Bound the absolute values of their monomial
+coefficients in $U,W$ by $\delta^{-1}$, and take
+$0<|\gamma|\le\delta^{-1}$. Use
+\[
+ g_t=\log Q+\nu\log K_t,\qquad F_t=g_t+t\log L,\qquad
+ \sigma=t\gamma .
+\]
+The tangency height $f_\tau$ always refers to $f=g_0$ for the
+centered data. Denote the right side of \eqref{mix} by $M(s)$,
+with the six linear terms understood as the total period
+derivative in the direction $(P,\eta)$.
+
+\begin{lemma}\label{lem:mixbound75}
+For $\delta\le s\le10^{-10}$ and $0<t<\delta^{20}$ the
+counterclockwise first return exists at the mark $F_t=f_\tau+s$
+near the centered oval. If $\Delta F_t$ is the final minus
+initial energy and $R(s)=\Delta F_t/(\sigma t)-M(s)$, then
+\[
+                   |R(s)|<\delta,\qquad |R'(s)|<\delta .
+\]
+One can instead keep the initial point on the centered level
+$f=f_\tau+s$ and measure the same energy difference. Either
+convention works on any fixed ray from a point of norm at most
+$0.1$, including the upward vertical from $(x_\tau,0)$ in the
+$(x,y)$ plane. Throughout the traversal the radial departure
+from the centered oval on each ray is at most $\delta^2$.
+\end{lemma}
+
+\begin{proof}
+At $(x,y)=(0,-d)$ we have $Q\ge0.9324$ and $K\ge0.1212$.
+Hence
+\[
+  0.929<0.9324(0.1212)^{0.0014}
+       \le \exp f_\tau \le 1-d^2<0.9375 .
+\]
+On all the centered levels in the lemma and at tangency,
+$Q\ge \exp f>0.929$ and $K>1-13(0.071)=0.077$.
+The norms of these points are below $0.267$, and
+$x_\tau^2<0.071-0.25^2<0.01$.
+The disk of radius $0.2$ about the origin is strictly inside
+each oval since there $\exp f\ge0.96(0.48)^{0.0014}>0.95$.
+At the contact point $a=(x_\tau,-d)$, we have $f_x(a)=0$
+and $0<f_y(a)<1$. Positivity follows from concavity and
+$f(0,0)>f_\tau$. The upper bound follows from
+\[
+  |\nabla f(a)|\le 2(0.267)
+       \big(1/0.929+0.0014\cdot13/0.077\big)<1 .
+\]
+The supporting tangent plane gives $s\le f_y(a)L$ everywhere
+on the centered oval. In particular $L\ge\delta$.
+
+Fix a real $s$ in the stated band. Write $(U,W)=o+r v(\theta)$,
+where $|o|\le0.1$ and $v=(\cos\theta,\sin\theta)$.
+The centered level has a unique radius $r_*(\theta)$ between
+$0.1$ and $0.4$. Since $\nabla^2 f\le-2I$ inside the central
+ellipse and $f(o)>f_\tau+s$, Taylor's inequality from $r_*$ to
+zero gives $f_r(r_*)<-r_*<-0.1$.
+
+We invert $F_t=f_\tau+s+E$ at each real angle for complex
+$|t|\le\delta^6$ and $|E|\le\delta^3$.
+On $|r-r_*|\le\delta^2$ the point has norm below $0.3$,
+and the real parts of $Q,K,K_t,L$ exceed $0.9,0.07,0.07,\delta/2$,
+respectively. Indeed $Q,K,L$ change by at most
+$\delta^2,8\delta^2,\delta^2$, respectively, and $|tP|\le\delta^5$.
+Use the principal logarithms. On this disk
+\[
+ |F_t-f|\le10^3\delta^5,\quad
+ |(F_t-f)_r|\le10^5\delta^5,\quad
+ |f_{rr}|\le10^5,\quad
+ |\nabla g_t|,\ |\nabla F_t|\le 2 .
+\]
+For the first two bounds use $|\log L|\le3/\delta$,
+$|\nabla L|=1$, $|\nabla P|\le2/\delta$ and
+\[
+  \nabla\log K_t-\nabla\log K
+       =t\big(\nabla P/K_t-P\nabla K/(K K_t)\big).
+\]
+The remaining bounds follow from $|\nabla Q|\le0.6$,
+$|\nabla K|\le7.8$ and $|Q_{rr}|\le2$, $|K_{rr}|\le26$.
+
+The map
+\[
+ r\longmapsto r-\frac{F_t-f_\tau-s-E}{f_r(r_*)}
+\]
+has derivative of modulus below $1/2$ and moves its center
+by at most $10(\delta^3+10^3\delta^5)<\delta^2/2$.
+Its fixed point $\rho(\theta,E,t)$ is periodic in angle and
+holomorphic in $(E,t)$. At the fixed point $|(F_t)_r|>0.05$,
+so implicit differentiation gives $|\rho_E|\le20$ and
+$|\rho_\theta|\le20$ using $|r|<0.5$.
+
+Put $\tau_t=T/(QK_t)$. In the coordinates $(\theta,E)$ write
+\[
+ \frac{\omega_t+t b\,dx}{QK_t}-\tau_t\,dg_t
+     =n_t\,d\theta+(u_t-\tau_t)\,dE .
+\]
+Both $n_t$ and $u_t$ have modulus below $10^{12}$ there.
+Indeed each polynomial coefficient function of $\omega_t$
+is bounded by $15(10^4+1)$, while $|T|,|b|\le60$.
+Division by $QK_t$ costs a factor below $16$, and the
+coordinate derivatives of $o+\rho v$ have norms below $21$.
+In these coordinates $\alpha/(QK_t)=(1-t\gamma u_t)dE-
+t\gamma n_t\,d\theta$. Thus \eqref{id} gives exactly
+\[
+       \frac{dE}{d\theta}=t\gamma\,N,\qquad
+       N=\frac{n_t}{1-t\gamma u_t},\qquad |N|\le 2\cdot10^{12}.
+\]
+In particular the angular component of the real field cannot
+vanish in this chart, since the coefficient of $dE$ in
+$\alpha/(QK_t)$ is $1-t\gamma u_t$.
+
+To include offset derivatives, start at angle $\theta_0$ with
+$E=\zeta$, $|\zeta|\le\delta^3/4$. For a fixed centered starting
+point use instead $E=\zeta+(F_t-f)$ evaluated at
+$r=\rho(\theta_0,\zeta,0)$. In either case $|E|<\delta^3/2$
+initially. The change of $E$ in any part of one turn is at most
+$4\pi\,10^{12}\delta^5<\delta^3/2$. Thus continuation gives
+the whole turn in the chart and holomorphic dependence on
+$(t,\zeta)$ by the local analytic ODE theorem. At real parameters
+the angle is strictly monotone in the chosen time direction
+and the return is the first one on the ray. The radius bound
+follows from the inversion disk.
+
+Integrate $N$ along this solution over the turn and call the
+result $A(t,\zeta)$. We have $|A|<10^{14}$ and
+$\Delta F_t=t\gamma A$. At $t=0$ the integral is the
+vanishing full period, so $A(0,\zeta)=0$ also for complex
+$\zeta$ by analytic continuation. For real $\zeta$,
+\[
+                   \partial_t A(0,\zeta)=M(s+\zeta).
+\]
+Indeed the derivative of $\int n_t(\theta,\zeta)\,d\theta$
+at constant energy is the sum of the cut contribution $B$
+and the derivative in $(P,\eta)$. When only $(K,\omega)$
+vary, the $dg_t$ term vanishes on the moving levels of $g_t$.
+The denominator and the change in energy along the solution
+contribute
+\[
+ \gamma\int_{\theta_0}^{\theta_0+2\pi}
+ \left[n_0 u_0+(\partial_E n_0)
+       \int_{\theta_0}^{\theta}n_0(\beta,\zeta)\,d\beta\right]d\theta
+     =\gamma H(s+\zeta).
+\]
+Here the outer integrand uses $E=\zeta$. This is the second
+return coefficient for the equation with $t=0$ and independent
+$\sigma$, namely $E'=\sigma n_0/(1-\sigma u_0)$.
+Changing the section conjugates that return by an energy map
+equal to the identity at $\sigma=0$. Its quadratic coefficient
+is unchanged since its linear coefficient vanishes identically.
+An initial energy derivative in $t$ multiplies
+$\int\partial_E n_0\,d\theta=0$.
+
+Cauchy's estimate in $t$ and summation of the geometric
+tail give, for $0<t<\delta^{20}$,
+\[
+  \left|\frac{A(t,\zeta)}{t}-\partial_t A(0,\zeta)\right|
+                   \le 2\cdot10^{14}\,t\,\delta^{-12}.
+\]
+For small real $\zeta$ the expression inside the absolute value is
+$R(s+\zeta)$ by local uniqueness of the radial inversion and the
+traversal starting at the prescribed mark. At $\zeta=0$ this bounds $|R(s)|$. Cauchy's estimate in
+$\zeta$ gives $|R'(s)|\le8\cdot10^{14}\,t\,\delta^{-15}$.
+Both bounds are below $\delta$. No lower bound on $|\gamma|$
+enters the estimates.
+\end{proof}
+
+\section{Existence and hyperbolicity}
+\label{sec:proof}
+\begin{proposition}\label{prop:existence}
+At the fixed parameter of Theorem~\ref{thm:main}, each of the
+59 refined first-order brackets and 16 full-oval windows
+contains exactly one fixed point of the indicated return.
+They yield 75 distinct hyperbolic limit cycles.
+\end{proposition}
+\begin{proof}
+Take $\delta=10^{-50\,000}$. We have
+$\epsilon=\delta^{1000}<\delta^{20}$.
+The geometric inequalities and critical-level gaps for
+Proposition~\ref{prop:exteriorquant} and
+Lemma~\ref{lem:mixbound75} are checked in
+\texttt{lowcheck.py} and \texttt{plane.py}.
+The latter bounds the absolute value of each correction scalar by
+$10^{16}$, each base entry by six, and gives $0<\gamma<1$.
+In $U,W$, the sum of absolute monomial coefficients in both
+components of $\omega$ is at most
+$2(10+30+90)+3\cdot20\cdot4/2+10\cdot52=900$.
+For $\omega_1$ the sum is below $2(1+3+27)10^{16}$.
+Rotation costs at most $2^{k+1}$ on a form of degree $k$,
+so coefficients below $10^{22}$ suffice in both systems. Every first-order interval has
+$|h|>10^{-20608}$. The critical-level gaps exceed $\delta$,
+including the short-chord gaps of more than $10^{-50}$.
+The bounds at the ends apply throughout a bracket by
+monotonicity of the level label.
+
+Write $D(F)=(\mathcal P(F)-F)/\sigma$ and
+$J(F)=I(h)/h$, where $F=\log|h|/m$.
+By \eqref{eq:exteriorC1}, $D$ and $J$ differ by less
+than $\delta$ in value and derivative. Replacing $I/|h|$
+by $J$ for $h<0$ reverses both endpoint signs. All 59
+refined first-order brackets have endpoint magnitudes larger
+than $\delta$, so $D$ has a zero inside each.
+In the ten low and 24 chord brackets the lower bound
+on $|J'|$ exceeds $\delta$. For the other 25 use
+\[
+ |D'(F)|\ \ge\ m|I'(h)|-(m+1)\delta
+                \qquad\text{at any zero of }D.
+\]
+Indeed, $J'=m(I'-J)$ and $|J|<\delta$ there. The bounds
+$10^{-5}$ for eight middle brackets and $4\cdot10^{-15}$
+for seventeen later ones make the right side positive.
+In each of these 25 brackets $I'$ has a fixed sign by continuity.
+At every zero of $D$ the error in replacing $D'$ by $mI'$
+is at most $(m+1)\delta$. Thus in each of the 59 brackets
+all zeros of $D$ are simple with the same crossing direction.
+They are finite in number by compactness and the nonzero
+endpoint signs. Consecutive simple zeros would cross in
+opposite directions, proving uniqueness.
+
+For the uncut central ovals, \eqref{eq:close16} already
+includes the perturbation error. The sixteen separate windows
+of Section~\ref{sec:fulltest} each give a unique simple zero of
+$\mathcal P(F)-F$. All these returns traverse an oval once.
+
+On either kind of section the coordinate $F$ is regular.
+A simple zero of $\mathcal P(F)-F$ gives
+$\mathcal P'(F)\ne1$. First returns are local analytic
+diffeomorphisms with positive derivative
+\cite[Sec.~3.4]{perko}. Reversing time replaces the derivative
+at the fixed point by its reciprocal. The orbit is therefore
+hyperbolic for the actual flow. It is also isolated. In one
+time direction the return contracts a small section interval
+toward the fixed point. If another periodic orbit met this interval, it
+would contain a sequence of iterated marks converging to the
+fixed point. By compactness it would contain the fixed point
+itself, contradicting uniqueness of solutions. Flow boxes along the orbit give an open neighborhood
+with the same exclusion property.
+
+Finally, the signs of $K,L$, the single section crossings and
+the distance from the cut separate the closed traversals as
+shown at the end of Section~\ref{sec:exteriorquant}. For the
+uncut central orbits take a common ray. Each is a radial graph
+and meets that ray once. The change of coordinates in
+\eqref{field75} maps each closed orbit diffeomorphically into
+the physical plane and preserves the return multiplier.
+This gives $44+6+9+16=75$ distinct hyperbolic limit cycles.
+\end{proof}
+
+\section{Confinement of arbitrary periodic orbits}\label{sec:clearance}
+
+The returns in Proposition~\ref{prop:existence} start on prescribed
+sections. An arbitrary periodic orbit need not a priori reach one of
+those sections or even stay in the chart $Z\ne0$. We first confine
+every such orbit to one of four regions. The very small but nonzero
+ellipse integral $\mathcal B_+$ of Section~\ref{sec:calibration}
+is essential here.
+
+Write $r^2=x^2+y^2$, $\rho=\omega^*+\epsilon b\,dx$,
+$H=QK^*-\sigma T$ and $E=f_\epsilon^*$ wherever $E$ is defined.
+Thus $\alpha=K^*dQ+\nu Q\,dK^*+\epsilon H\,dL/L-\sigma\rho$.
+In the upper-bound argument, $\iota$ denotes the sign of $L$.
+
+\begin{lemma}[Clearance]\label{lem:clearance}
+Every nonconstant periodic orbit stays in one open half-plane
+$Z>0$ or $Z<0$. Its auxiliary image $\Gamma$ satisfies
+\[
+             Q>10^{-25},\qquad |L|^{m\epsilon}Q^m|K|>10^{-17\,801}.
+\]
+On $\Gamma$ the functions $K,K^*,H$ have the same constant sign,
+and $|K|,|K^*|,|H|,e^{mE}$ all exceed $10^{-17\,802}$.
+Moreover $|L|>10^{-25/\epsilon}$ and the length of $\Gamma$ is at most $24$.
+\end{lemma}
+
+\begin{proof}
+The detailed scalar bounds and their checks are in
+\texttt{After75/escape/}. We give the argument, including the
+estimates for portions of the orbit close to the cut.
+
+\paragraph{A barrier in the polynomial plane.}
+Put $V=(x,L)$ and $D=\alpha(V)$, so $\dot X=-Z^4D$.
+For $r\ge1$ we have
+\[
+ -K^*>.02r^2,\qquad dQ(V)\le-1.48r^2,\qquad dK^*(V)<0 .
+\]
+For the last inequality, in the norm $\sqrt{pU^2+qW^2}$
+the point $(x,y)$ has norm at least $r$ and the shift $(0,d)$
+has norm less than $.94$. The linear correction to $K$ has
+gradient smaller than $2\cdot10^{16}\epsilon$. The degree-four
+part of $\omega$ annihilates $(x,y)$ and $xb+T$ has degree
+at most three. Thus the coefficient bounds of Section~\ref{sec:proof}
+give $D\ge(.02\cdot1.48-2000\epsilon)r^4>.029r^4$.
+In particular $\dot X<0$ also on $Z=0$, by taking the limit in
+\eqref{field75}.
+
+In $r\ge1$ put
+\[
+ B=(r^2-1)(-K^*)^\nu,\qquad
+ b_0=\epsilon(10^9-10^8\arctan|X|).
+\]
+Adjoin $Z=0$ to the set $r\ge1,\ B\ge b_0$. All points of $Z=0$
+are interior points, since $B$ diverges there. On the boundary
+$B=b_0$ we have $4\cdot10^8\epsilon<r^2-1<2\cdot10^9\epsilon$,
+$0<H<1$, $|\nabla B|<5$ and $|\rho|<1000$.
+Along a trajectory the boundary test uses
+\[
+ \frac{dB}{dX}
+ =\frac{\epsilon L H B_x+\sigma L^2(\rho_x B_y-\rho_y B_x)}{D},
+\]
+where $\rho_x,\rho_y$ are form coefficients. For $|X|\ge1$
+we have $|x|\ge|L|$ and $|x|>1/4$, so $B_x$ has the sign
+of $x$. The first term then contributes nonnegatively to
+$dB/d|X|$. For $|X|\le1$ its absolute contribution multiplied
+by $1+X^2$ is at most $1000\epsilon$. Since $(1+X^2)L^2<4$
+on the boundary, in the direction of increasing $|X|$
+\[
+ (1+X^2)\frac{d(B-b_0)}{d|X|}
+ \ge(10^8-1000-4\cdot1000\cdot5/.02)\epsilon>0.
+\]
+Either outward direction works at $X=0$. If an orbit reached
+this set, choose the time direction increasing $|X|$. It could
+neither leave the set nor reverse that increase, precluding
+periodicity. Hence $Z$ has constant nonzero sign and $r<1.001$.
+
+\paragraph{Length and a vanishing integral.}
+Traverse $\Gamma$ once in forward time. It is a regular Jordan
+curve by uniqueness of solutions. Its length inside any
+axis-parallel rectangle of width $a$ and height $b$ is at most
+$6(a+b)$. Indeed the horizontal velocities at transverse
+intersections with a generic vertical line alternate in sign,
+by alternation of entry into and exit from the Jordan interior.
+The components of $L(-\alpha_y,\alpha_x)$ are polynomials
+of degree at most five, and the rescaling of the velocity has
+constant sign. Thus between successive intersections there is
+a root of a polynomial of degree at most five. The same bound
+of six intersections holds on horizontal lines. Integrating
+the counts bounds the total variation of each coordinate,
+giving the length estimate. The square of side $2.002$ gives length below $30$.
+
+Put $\ell=|L|$, $w=\ell^{m\epsilon}$ and $z=\max(Q,0)$.
+Use the function and one-form
+\[
+ J=wz^{m-1}H,\qquad
+ R=z^{m-2}\big[Q(\rho-\nu\,dT)-(1-\nu)T\,dQ\big].
+\]
+Across both conics $J$ is continuously differentiable. The product
+rule gives $dJ=mwz^{m-1}\alpha+m\sigma wR$, hence
+\begin{equation}\label{eq:clear-period}
+                     \oint_\Gamma wR=0.
+\end{equation}
+On $r\le1.001$ the coefficient bounds give $w<2$,
+$|R|\le10^4z^{m-2}$ and $|J-wz^mK|<10^{18}\epsilon$.
+Along the orbit $\alpha=0$, so the length bound gives
+$\operatorname{osc}_\Gamma J<10^9\epsilon$.
+If $wz^m|K|\le10^{-17\,801}$ anywhere, then $|J|<g=10^{-17\,800}$
+everywhere. We derive a contradiction under this last hypothesis.
+
+\paragraph{Passages along the ellipse.}
+Take $k=10^{-6}$ and $u=10^{-16\,200}$. Remove the positive
+speed factor $Z^2$ and put $C=K^*dQ+\nu Q\,dK^*-\sigma\rho$.
+Then $|C|<100$ and
+\[
+              x'=-C_y-\iota\epsilon H/\ell,\qquad y'=C_x .
+\]
+Where $Q\ge .001,\ |K|\ge k$ we have $|H|\ge Q|K|/2$
+and $w<2g/(kQ^m)<.1$. Since $(\epsilon^2)^{m\epsilon}>1/2$,
+this forces $\ell<\epsilon^2$ and
+\[
+        |x'|>10^{10},\qquad \operatorname{sign}x'
+        =-\iota\operatorname{sign}K .
+\]
+The orbit must meet $|K|\le k$. Otherwise $K>k$ would give
+$Q>.02$ and monotone $x$. For $K<-k$, the region $Q\le .001$
+has $D>0$ by the barrier estimates extended to $r^2\ge .999$
+(\texttt{clearance.tex}). The orbit cannot stay there or
+wholly in $Q\ge .001$. At $Q=.001$ the bound on $x'$ gives
+$\operatorname{sign}Q'=-\iota\operatorname{sign}x$.
+Each passage through $Q>.001$ would therefore cross $x=0$
+with $\ell<\epsilon^2$, where $K>0$.
+
+In the band $|K|\le k$ one has $Q>.02$. Where also $\ell\le2u$,
+factor $K(x,-d)$ to obtain for the nearer cut root $x_j$
+\[
+             |x-x_j|\le |K(x,-d)|\le |K|+30\ell .
+\]
+In these two disjoint neighborhoods $|K_x|>1$ and
+$|C_x-\nu QK_x|<4k$. Thus $\ell'=\iota C_x$ has opposite
+strict signs at the two ends of the band. At $|K|=k,\ \ell\le u$,
+the term $K_x x'/(\iota C_x)$ dominates $\iota K_y$ in
+$dK/d\ell$ and has sign $-\operatorname{sign}K$.
+Following the orbit in the direction of increasing $\ell$
+therefore keeps it in the band until $\ell=u$.
+
+In the band with $\ell\ge u$ we have $|w-1|<10^9\epsilon$,
+so $|K|<4g/.02^{736}<u/100$. Radial projection
+$(x,y)\mapsto (x,y)/\sqrt{1-K}$ moves each point by less
+than $u/10$. The projection stays on the same side of the
+cut and travels clockwise, since
+\[
+ \left|xy'-yx'+2\nu Q(1-K)\right|<u,\qquad
+                         2\nu Q(1-K)>10^{-5}.
+\]
+It cannot make a whole turn on that side. Each maximal passage
+in $\ell>u,\ |K|\le k$ thus ends at $\ell=u$ in opposite
+root neighborhoods. It projects onto the whole ellipse arc
+except for two end pieces of total length $<10^3u$, using
+$|dx/dy|<30$ there. There are between one and six passages,
+by the preceding argument and the horizontal intersection bound.
+Transverse intersections persist on a nearby generic line.
+
+\paragraph{The contradiction.}
+On each passage $wR$ differs by less than $u$ from
+$R_0=Q^{m-1}\omega-\nu\,d(Q^{m-1}T)$.
+Joining the passage to its projection by straight segments
+sweeps area at most $40u$ counted with multiplicity, by the
+two length bounds. Since $|R_0|<10^4$, $|dR_0|<10^8$,
+Stokes' theorem gives an error below $10^{15}u$ in replacing
+the passage integral by $-\mathcal B_\iota$. The minus
+sign comes from the clockwise orientation.
+
+For the remaining pieces use $h_0=10^{-24}$. Where
+$|K|\ge k$ and $Q\le h_0$, we have $|wR|\le2\cdot10^4 h_0^{733}$.
+Where $Q\ge h_0$ and $|K|\ge u$ we have
+$|wR|\le 2\cdot10^4g/(Q^2|K|)$.
+Inside the band with $\ell\le u$, the root neighborhoods give
+length $<10^3u$ for $|K|\le u$. On each shell
+$a\le |K|\le10a$ for $a=u,10u,\ldots,k/10$, the same rectangle
+estimate gives length $<10^3a$. This cancels the factor $1/a$ in
+the bound on $|wR|$. The total remaining integral has magnitude at most
+\[
+  30\cdot2\cdot10^4\big(h_0^{733}+g/(h_0^2 k)\big)
+             +2\cdot10^7u+16\,194\cdot10^{11}g<10^{-16\,150}.
+\]
+But $\mathcal B_-=-\mathcal B_+$ by cancellation on the full
+ellipse, and $|\mathcal B_\iota|>.99\cdot .9^{735}10^{-16\,000}
+>10^{-16\,100}$. Even one passage outweighs all errors, and
+all have the same sign. This contradicts \eqref{eq:clear-period}.
+
+We have proved $wz^m|K|>10^{-17\,801}$. In particular $Q>0$.
+The other bounds follow from $w<2$, $|K|<15$, $735<m<736$
+and $|K^*-K|,|H-QK|<10^{17}\epsilon$. The rectangle bound
+in the square of side two gives length at most $24$.
+\end{proof}
+
+\section{The exact count inside the ellipse}\label{sec:central}
+
+In $K>0$ we must treat both the center and the tangency, where
+regular return estimates alone leave open the possibility of
+additional cycles. Put
+\[
+ A_\tau=(x_\tau,-d),\qquad \delta=10^{-50\,000},\qquad
+ \eta=10^{-10\,000}.
+\]
+The tolerance $\delta$ controls errors in the returns.
+The larger number $\eta$ separates clipped ovals from full
+ovals by a band in which we will exclude periodicity directly.
+
+\begin{proposition}\label{prop:central}
+Exactly $60$ nonconstant periodic orbit images lie inside
+the ellipse. Of these, $38$ are above the cut and $22$ below.
+\end{proposition}
+
+For the proof, let $\Gamma$ be any periodic orbit in $K>0$.
+By Lemma~\ref{lem:clearance} and the coefficient bounds,
+$|\Theta|<10^{35\,700}$ and $|f^*-f|<10^{18\,000}\epsilon$
+on $\Gamma$. Integrating \eqref{id} gives
+\begin{equation}\label{eq:centralosc}
+               \operatorname{osc}_\Gamma E<10^{36\,000}\epsilon .
+\end{equation}
+The Hessian satisfies $\nabla^2 f\le-2\mathrm{Id}$, and
+$.4<f_y(A_\tau)<1$ by the radial derivative and the bounds
+of Section~\ref{sec:mixbound75}. Since $f_x(A_\tau)=0$,
+\begin{equation}\label{eq:tangent-plane}
+          f(w)-f_\tau\le f_y(A_\tau)L(w)-|w-A_\tau|^2 .
+\end{equation}
+We use $w$ for a point of the auxiliary plane.
+
+\subsection{From full ovals to the center}
+
+Let $o_\epsilon$ be the perturbed equilibrium near the origin.
+We count all periodic orbits \emph{meeting} the translated disk
+\[
+   D_\epsilon=o_\epsilon+\{w:K(w)>0,\ f(w)\ge f_\tau+\delta\}.
+\]
+The shift has size at most $10^{22}\epsilon$. If $E>f_\tau+2\eta$
+at any point, then $f>f_\tau+\eta$ there, since $|L|<2$.
+That point is in $D_\epsilon$ by the shift bound and
+$|\nabla f|<2$ near this superlevel set.
+The supporting estimates for the disk are in
+\texttt{After75/wider/README.md} and \texttt{RETURN.md}.
+
+\paragraph{Sign up to the center.}
+Write $F_c=-f_\tau$, $u=\sqrt s$ and $g(u)=M(u^2)/(2\pi)$.
+To control the ordinary return coefficient on $0\le u\le\sqrt{F_c}$,
+remove the center zero, then the small Taylor coefficients at contact.
+For the degree-$15$ Taylor polynomial $P_{15}$ at zero of
+$g(u)/(F_c-u^2)$, put
+\[
+       R(u)=u^{-16}\big(g(u)/(F_c-u^2)-P_{15}(u)\big).
+\]
+Both endpoint singularities are removable. At the center the mean
+defining $g$ vanishes and is even in $\sqrt{F_c-u^2}$, since
+negating the radius shifts the angle by $\pi$. At contact use
+the analytic continuation in $u$ of Section~\ref{sec:fulltest}.
+
+The program \texttt{checkwide.py} verifies the bounds
+\[
+ R<-1110,\qquad |R|<1.17\cdot10^6,\qquad
+ |R'|<2.89\cdot10^7.
+\]
+The proof in \texttt{README.md} continues $R$ to a Bernstein
+ellipse of parameter $1.3$ with bound $10^{64}$. It uses an
+angular contour shift with a residue near contact and the real
+angular contour farther away. The program interpolates at the
+$720$ Chebyshev roots and bounds the tail and its derivative
+by summing the corresponding geometric majorants.
+
+For $u\ge10^8a_*$, the coefficients in
+Section~\ref{sec:fulltest} give $|P_{15}(u)|<u^{16}$. Thus
+$g<-999u^{16}(F_c-u^2)$ for $u<\sqrt{F_c}$ in this range.
+For $3a_*\le u\le10^8a_*$ the degree-$16$ Taylor
+polynomial of $g$, divided by $u^{16}$, differs by less than
+five from $-S T_{16}(u/a_*-1)/u^{16}$, which is below $-32$.
+Indeed $T_{16}(x-1)/x^{16}$ increases for $x\ge3$ by factoring
+over its roots. By the bounds on $R,R'$, the remaining error
+after division by $u^{16}$ is below one. On $2a_*\le u\le3a_*$
+the degree-$23$ comparison of Section~\ref{sec:fulltest} gives
+negativity directly, using $T_{16}(z)\ge z^{16}$ for $z\ge1$.
+
+\paragraph{Actual returns.}
+On a ray of unit direction $v_0$ from $o_\epsilon$, label a
+mark $o_\epsilon+r v_0$ by $s=f(r v_0)-f_\tau$. For
+$\delta\le s\le F_c-10^{-45}$ the counterclockwise return
+exists and $\Delta E/(\sigma\epsilon)$ differs from $M(s)$
+in value and $s$ derivative by less than $\delta$.
+Here is the extension of Lemma~\ref{lem:mixbound75} to this
+larger range. The centered radius exceeds $10^{-23}$ since
+$-f(r v_0)<2r^2$, and $-f_r\ge2r$. The same radial inversion
+on disks of radius $\delta^2$ therefore works with the reciprocal
+slope bounded by $10^{23}$. Varying $\epsilon$ to a complex
+parameter $\xi$ with $|\xi|\le\delta^6$, the origin shift
+is at most $10^{22}|\xi|$ and the angular equation has
+$|dE/d\theta|\le2\cdot10^{35}|\xi|$. The return stays in the
+chart. Since its first variation vanishes, translating the
+section leaves the quadratic displacement coefficient unchanged.
+Cauchy's estimate gives error at most
+$2\cdot10^{37}\epsilon\delta^{-12}$ in the normalized return,
+and differentiating in the label costs at most $4\delta^{-3}$.
+
+On this band $M<-10^{-400}$ for $u\ge2a_*$. For $u<2a_*$
+use $z=u/a_*-1$. The comparison in
+Section~\ref{sec:fulltest} gives errors below $.005$ in both
+value and $z$ derivative of $-\Delta E/(2\pi\sigma\epsilon S)$
+against $T_{16}(z)$. Every zero lies in $|T_{16}|<.005$,
+which has $16$ components in $(-1,1)$, all in the allowed
+band. On each $|T'_{16}|>15$. There is precisely one zero
+per component, by the endpoint signs and monotonicity.
+These closed radial graphs stay in $D_\epsilon$ since
+$s>(.003a_*)^2$ at the marks and the radial deviation is
+at most $\delta^2$.
+
+For the remaining radii it suffices to treat $0<r\le10^{-20}$.
+The linear part of $\alpha$ at $\epsilon=0$ in the principal
+axes is $-2\operatorname{diag}(1+\nu p,1+\nu q)$. A contraction
+about the origin gives $o_\xi$ and the shift bound above.
+In polar coordinates centered at $o_\xi$, the equation is
+$dr/d\theta=rN$ with $|N|<2$. Thus $C_0(\xi,r)=\Delta r/r$
+extends holomorphically through $r=0$ with $|C_0|<10^6$
+for $|\xi|\le10^{-30}$, $|r|\le10^{-20}$.
+At positive radius the coefficient of $\xi^2$ is
+$\gamma M(s)/(r f_r(r v_0))$ and both lower coefficients
+vanish. Using $-f\ge r^2$, $-f_r<4r$, $s>.06$,
+$\gamma>.2$ from the rational input and the
+sign bound near the center gives
+\begin{equation}\label{eq:center-factor}
+ \frac{C_0(\epsilon,r)}{\epsilon^2}\ge
+             10^{-8}-2\cdot10^{96}\epsilon>0
+\end{equation}
+by Cauchy's estimate, also at $r=0$ by continuity.
+
+Along each ray up to the disk boundary and $\delta^2$ beyond
+it, all crossings have the same strict direction, by the
+radial coefficient of $\alpha$ in the two estimates above.
+Suppose a periodic orbit meets the disk and follow the return
+from a meeting point. If the returned point were different,
+the segment joining the two marks would meet the orbit twice
+with no change of crossing direction, impossible for a Jordan
+curve. Thus every orbit meeting the disk is a closed radial
+graph. Counting on a common ray gives exactly $16$.
+
+\subsection{Exclusion at tangency}
+
+Suppose $|E-f_\tau|\le2\eta$ anywhere on $\Gamma$.
+Then $|f-f_\tau|\le4\eta$ throughout. For the lower bound
+use \eqref{eq:centralosc} and $|L|<2$. For the upper bound
+use $|\epsilon\log|L||<10^9\epsilon$ if $|L|\ge\epsilon$,
+and \eqref{eq:tangent-plane} otherwise.
+The detailed estimates below are in
+\texttt{Next106/transition/fixed.md}.
+
+\paragraph{Below the cut.}
+By \eqref{eq:tangent-plane} the orbit and its interior are
+in the ball of radius $2\sqrt\eta$ about $A_\tau$.
+Write $f_w(x)=f(x,-d)$. The formula for $C'$ in
+Lemma~\ref{lem:cap} gives at $A_\tau$
+\[
+ [d\psi]_{dx\wedge dy}
+   =-\tfrac34 c_3\sqrt{-f_w''(x_\tau)/2}\ f_y(A_\tau).
+\]
+Here $c_3<-10^{-330}$ by the short-chord coefficient check.
+Both the spatial and perturbation derivatives of
+$[d\Theta]_{dx\wedge dy}$ are bounded by $10^{100}$ in this
+ball. Thus $d\Theta$ is strictly positive throughout it.
+Stokes' theorem contradicts $\oint_\Gamma\Theta=0$.
+
+\paragraph{Above the cut.}
+On the orbit $r>.2$, $f_r\le-2r$ and the positive part of
+$\epsilon L_r/L$ is at most $\epsilon/d$. Hence the radial
+coefficient of $dE-\sigma\Theta$ is negative. The angle
+is strictly monotone and winds once by simplicity. Traverse
+the orbit counterclockwise, writing it as a graph
+$s(\theta)=f-f_\tau$. Start on the upward vertical at
+$\theta_0$ and put $s_0=E(\theta_0)-f_\tau$.
+Let $s_c(\theta)$ describe the oval of offset $s_0$ with
+each radius shortened to the cut if necessary.
+
+Set $B_0=10^{100}$. Then $|s-s_c|\le B_0\epsilon$.
+Indeed on this small band $|\Theta|$ and
+$|(f^*-f)/\epsilon|$ are below $10^{25}$. Where
+$L\ge\epsilon$, integrate \eqref{id} and bound $\log L$.
+Where $L<\epsilon$, the radial distance to the cut is
+less than $2\epsilon$, and $s\ge s_0-10^{28}\epsilon$.
+Thus clipping allows an estimate even where
+$|\epsilon\log L|$ is much larger than $\epsilon$.
+
+To compare the two graph integrals to first order, write
+$\Theta_\xi=dJ_\xi+N_\xi\,d\theta$ in $(\theta,s)$ coordinates,
+using $\xi$ in place of $\epsilon$ and $\sigma=\gamma\xi$.
+Take $J_\xi$ to be the integral of the $ds$ coefficient
+from $0$ to $s$. Both functions are periodic. They and
+$G_\xi=(g_\xi-f)/\xi$, with $g_\xi=\log Q+\nu\log(K+\xi K_1)$,
+extend smoothly through $\xi=0$. Their derivatives through
+order two in $s,\xi$ are bounded by $B_0$ on this band
+by the complex domain of Section~\ref{sec:ordinary75}.
+On the ordinary oval of offset $\eta$ the first variation of
+the graph at fixed initial energy is
+\[
+  Y(\theta)=\gamma\int_{\theta_0}^{\theta}
+       \psi\big|_{s=\eta}-G_0(\theta,\eta)-\log L(\theta,\eta).
+\]
+It is periodic since the full period vanishes. Hence
+\[
+ M(\eta)=\int_{\theta_0}^{\theta_0+2\pi}
+ \left(\left.\partial_\xi N_\xi\right|_{\xi=0}
+                     +Y\,\partial_s N_0\right)(\theta,\eta)\,d\theta ,
+\]
+by differentiating the return integral. The exact term has
+zero first variation at the endpoints.
+
+Where $L(\theta,\eta)>\sqrt\eta$, there is no clipping
+at offset $s_0$. Equation~\eqref{id} expresses
+$(s-s_c)/\epsilon$ by the same three terms as $Y$,
+now using $\Theta_\epsilon,G_\epsilon,L$ on the orbit.
+The partial integrals differ by at most $100B_0\eta$,
+using the endpoint values of $J$ and the integral of $N$.
+The logarithms differ by at most $10B_0\sqrt\eta$.
+The remaining angles have total length at most $100\eta^{1/4}$
+by \eqref{eq:tangent-plane}. On them $|Y|\le20B_0$ and
+$|s-s_c|/\epsilon\le B_0$. Consequently
+\[
+       \int |(s-s_c)/\epsilon-Y|\,d\theta
+                                  <10^5B_0\eta^{1/4}.
+\]
+The exact terms vanish on the two closed graphs. Subtracting
+their integrals and expanding $N_\xi$ to first order now gives
+\[
+    0=C_{\rm clip}(s_0)+\epsilon\{M(\eta)+R\},
+              \qquad |R|<B_0^4\eta^{1/4}<10^{-400}.
+\]
+The clipped integral is zero for $s_0\ge0$. For $s_0<0$
+it is $C(s_0)<0$, since $c_3<-10^{-330}$ dominates the
+tail at $|s_0|\le3\eta$. Moreover $M(\eta)<-10^{-345}$
+by the comparison with $T_{16}$ near $-1$.
+This contradiction excludes the entire tangency band.
+
+\subsection{Clipped ovals and the common section}
+
+It remains to count orbits with $E<f_\tau-2\eta$ everywhere.
+Set $A_\iota=A_\tau+(0,\iota\epsilon)$ in $(x,y)$ coordinates.
+On the convex domain $Q,K^*>0$, $\iota L>0$, the function $E$
+is strictly concave. Since $E(A_\iota)>f_\tau-\eta/2$,
+\[
+             dE(w)(w-A_\iota)\le E(w)-E(A_\iota)<-\eta .
+\]
+Subtracting $\sigma\Theta(w)(w-A_\iota)$ preserves the
+strict sign. Thus the angle around $A_\iota$ is monotone,
+winding once. The orbit crosses the vertical ray from
+$A_\iota$ away from the cut exactly once.
+
+At the crossing put $F=E$. Here $|L|\ge\epsilon$, so
+$|f-F|<10^{18\,001}\epsilon$. On this ray at values
+$f<f_\tau-\eta$ the outward derivative of $f$ is below
+$-\eta/2$ by concavity from $A_\tau$. The mark lies within
+$2\cdot10^{18\,001}\epsilon/\eta<\delta^{10}$ of the
+nominal point $f=F$. Since $e^{mF}>10^{-17\,802}>\delta$,
+this is the continued mark of Proposition~\ref{prop:exteriorquant}.
+The returned mark is on the same ray, hence must coincide
+with it. We may now count zeros using \eqref{eq:exteriorC1}.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Range of marks, $t=e^F$, $v=\sqrt{f_\tau-F}$ & $L>0$ & $L<0$\\
+\midrule
+$10^{-28}\le t\le .026$ & 2 & 2\\
+$t\ge .026,\ v\ge .0021$ & 9 & 9\\
+$6a_*\le v\le .0021$ & 4 & 4\\
+$\sqrt{2\eta}\le v\le6a_*$ & 7 & 7\\
+\midrule
+Total on clipped contours & 22 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Clearance gives $t>10^{-28}$. The upper and lower limiting
+tests are negatives of one another. We give the exclusions
+for the upper sign convention, except where indicated.
+All endpoint signs are strict. The details are in
+\texttt{Next106/transition/central.md}.
+
+\paragraph{First two ranges.}
+Through $t=(1-1/p)/2$ the $F$ derivative of the upper
+normalized integral is $-m\mathcal B_+/t^m+c(t)$ with
+$-14\,000<c(t)<-13\,000$. The reference term decreases
+from above $10^8$ at $t=1.546\cdot10^{-22}$ to below
+one at $t=2\cdot10^{-22}$. Between these points the
+integral exceeds $10^5$. Thus there is at most one zero
+on each of the two remaining monotone intervals.
+At $t=(1-1/p)/2$ the lower normalized integral exceeds
+$8000$, and $I_-'(h)>3000$ from there through $.026$.
+Indeed with $h_0=((1-1/p)/2)^m$,
+\[
+ I_-(h)>8000h_0+3000(h-h_0)\ge3000h .
+\]
+These value and slope margins exceed $\delta$, so
+\eqref{eq:exteriorC1} transfers the exclusions to both returns.
+See \texttt{After75/negative/RESULTS.txt} for the bounds. In the second row
+Section~\ref{sec:interp} uses ten possible sign changes of
+$I_-'(h)$ and the two endpoint signs to allow only the
+nine known lower zeros and their upper counterparts.
+
+\paragraph{Four intermediate pairs.}
+The program \texttt{four.py} expands $C(-v^2)$ through
+degree $151$, using $|c_k|\le(.008)^{-k}$. Divide both
+the test and its $v$ derivative times $v$ by $c_{17}v^{17}$,
+where $c_{17}>10^{-20}$. The omitted tails are below $10^{-12}$.
+From $6a_*$ to $10^{-5}$ the normalized value is positive.
+From $10^{-5}$ to $.0021$ the terms below degree $17$
+cost at most another $10^{-12}$ in either test. The
+remaining polynomials are $P(z)$ and $17P(z)+2zP'(z)$,
+$z=(v/.001)^2$. On intervals of radius $.01$ about
+$1,2,3,3.987$ the derivative signs alternate. On the
+complement the value signs alternate. The resulting absolute margins
+in value or $F$ derivative exceed $10^{-400}$ before
+the passage to the actual return.
+
+\paragraph{Seven shortest pairs.}
+Put $\lambda=v/a_*$. Enclose
+$10^{386}C(-v^2)/\lambda^3$ by two degree-seven polynomials
+in $\lambda^2$, using the coefficient endpoints and the tail
+$\pm10^{-17}$ of Section~\ref{sec:fixedchords75}.
+Subtract $9\cdot10^{-5}$ from the lower one and add it to
+the upper one. Both still change sign on all seven narrowed
+intervals, so neither has any further root. Off the intervals
+they have matching signs. Hence there
+$|C(-v^2)|>9\cdot10^{-391}\lambda^3>\delta$ since
+$\lambda>\sqrt\eta$. Within each interval the slope bound
+of Section~\ref{sec:fixedchords75} gives uniqueness.
+
+These exclusions together with existence in
+Proposition~\ref{prop:existence} give the table. Adding
+the $16$ full ovals on the upper side proves
+Proposition~\ref{prop:central}.\hfill$\square$
+
+\section{Detecting every orbit between the conics}\label{sec:detect}
+
+Between the conics, $K<0<Q$, the unperturbed level
+$f=M_p$ contains saddle connections.
+A bound on the change of energy alone does not specify which
+arcs of a near-critical level an orbit follows. We instead
+determine which components of a slightly higher level lie
+inside the orbit. This gives an area estimate valid all the
+way to the critical level.
+
+Write $\iota=\operatorname{sign}L$, put
+$(U,W)=r(\cos\theta,\sin\theta)$ and let
+$J=p+(q-p)\sin^2\theta$. Then
+\[
+ f=\log(1-r^2)+m^{-1}\log(Jr^2-1),\qquad f_{rr}<-2.
+\]
+The radial maximum is at $r_J^2=1-m(1-1/J)/(m+1)$,
+with height $M_J$ increasing with $J$. There are two saddles
+at $(\pm r_p,0)$ and two peaks at $(0,\pm r_q)$.
+Recall that $f_i$ is the maximum on the outer interval of
+the cut where $\operatorname{sign}W=i$. The checked ordering
+is $M_p<f_+<f_-<M_q$, with successive gaps exceeding $10^{-4}$.
+
+Below $M_p$ the open superlevel set is an annulus. The cut
+divides it into two connected pieces. Between $M_p$ and
+$M_q$ there are two disks, one for each sign $i$ of $W$.
+The major piece, on side $\iota=i$, contains the peak.
+If present, the minor piece has $\iota=-i$. At and above
+contact the major piece is the full open disk.
+All these pieces are connected by the cut geometry of
+Section~\ref{sec:contours75}. At $M_p$ the open lobes have
+closures meeting at the saddles.
+
+\begin{lemma}[Detection by an area comparison]\label{lem:detect}
+Let $F$ be the energy $E$ at any point of a periodic orbit
+$\Gamma$ with $K<0$. Put
+\[
+ a=10^{-10\,000\,000},\qquad b_0=10^{-4\,000\,000},
+ \qquad \eta=10^{-10\,000}.
+\]
+If $|F-M_p|>16b_0$, one of the pieces $D$ on side $\iota$
+at threshold $f>F$ satisfies
+\begin{equation}\label{eq:small}
+              \left|\int_{\partial D}\psi\right|<10^{-1\,000\,000}.
+\end{equation}
+Above the saddle its sign of $W$ is that of the orbit.
+The deficit $M_q-F$ exceeds $\eta$, as does $f_i-F$
+in the minor case. For the annular half or the piece
+containing a peak, the ray $U=0,\ \iota W>r_q$ intersects
+$\Gamma$ exactly once.
+
+If $|F-M_p|\le16b_0$, inequality \eqref{eq:small} holds
+for one of the two open lobes on side $\iota$ at $M_p$
+or for their union. In the last case add their two
+counterclockwise boundary integrals.
+\end{lemma}
+
+\begin{proof}
+Let $\Omega$ be the Jordan interior of $\Gamma$. The closed
+ellipse intersects the cut and thus connects to infinity
+outside $\Gamma$. The other half-plane and the exterior of
+the circle also connect to infinity. Hence $\overline\Omega$
+is contained in $\iota L>0,\ Q>0,\ K<0$. Neither $Q$ nor
+$-K$ has a local minimum there. Their lower bounds from
+Lemma~\ref{lem:clearance} hold on the whole closure. With
+$\lambda=10^{-20\,000}$ the pointwise estimates
+\eqref{eq:qsize} give
+\[
+ \|\psi\|_{C^1}\le\lambda^{-7},\qquad
+ \|\Theta-\psi\|_{C^1}+\|f^*-f\|_{C^2}
+       \le\epsilon\lambda^{-15}.
+\]
+The length bound and \eqref{id} give $|E-F|<10^{-49\,000\,000}$
+on $\Gamma$. Since $|L|<2$, we have $f>F-b_0$ there.
+Radial concavity rules out an interior minimum of $f$,
+so the lower bound holds throughout $\overline\Omega$.
+On the part of $\Gamma$ where $\iota L\ge a$ we also have
+$f<F+b_0$. Integrating \eqref{id} around $\Gamma$ gives
+\begin{equation}\label{eq:stokes-zero}
+                 0=\oint_\Gamma\Theta=\int_\Omega d\Theta
+\end{equation}
+in counterclockwise orientation.
+
+\paragraph{Components above the orbit's height.}
+Take $F_1=F+4b_0$ off the saddle band and $F_1=M_p+32b_0$
+in it. Every component of $\iota L>a,\ f>F_1$ in the region
+misses $\Gamma$. It lies either entirely inside or entirely
+outside. The same cut geometry holds with the shifted line
+$\iota L=a$. Indeed, the four roots on it remain ordered
+and the two outer intervals retain their signs of $W$.
+On each interval $f_{xx}<-2$. The maximizing abscissa moves
+by at most $\lambda^{-3}a$ using the Hessian bound of
+\eqref{eq:qsize}, so each cut height changes by less than $b_0$.
+
+\paragraph{Why at least one component is inside.}
+Consider the zeros of $B=dE-\sigma\Theta$ in $\overline\Omega$.
+Its coefficient vector is related to the field by a fixed
+rotation and a factor of constant nonzero sign.
+Where $\iota L\ge a$, a zero satisfies
+$|df|<10^{-38\,000\,000}$ by the size bounds and $\epsilon/a$.
+Radial concavity gives $|r-r_J|\le |df|/2$. From
+\[
+ f_\theta=\frac{2(q-p)r^2\sin\theta\cos\theta}{m|K|}
+\]
+we have $|\sin\theta\cos\theta|<10^5 |df|$. Since
+$|dr_J/dJ|<3$, these estimates place the zero within
+$10^{-30\,000\,000}$ of an axial critical point.
+The Jacobian of $B$ differs from the Hessian of $f$ by
+less than $10^{-28\,000\,000}$ there, using $\epsilon/a^2$.
+Near either saddle the two diagonal Hessian entries have
+opposite signs with absolute values above one. Such zeros
+are simple of index $-1$.
+
+Where $\iota L<a$, at a zero $|f_x|<10^{-49\,000\,000}$.
+Projection to the cut changes this derivative by at most
+$\lambda^{-3}a$. Concavity there puts the zero within
+$10^{-9\,000\,000}$ of a cut maximum. In its box of radius
+$10^{-12}$, $.01<i f_y<100$. Since
+$|f_y+\epsilon/L|<10^{-49\,000\,000}$ at the zero,
+$\iota=-i$ and $\epsilon/200<\iota L<200\epsilon$.
+
+The index on a periodic Jordan curve is one, by the turning
+number of its tangent. If the interior contained only zeros
+near saddles, they would be finite in number by compactness
+and simplicity, with nonpositive total index. Thus a zero
+near a peak or a cut maximum must lie inside.
+
+\paragraph{Excluding collapse.}
+Above the saddle band, $\Omega$ lies in a single sign of $W$
+because $f>F-b_0>M_p$. In a major piece the required zero
+is near the peak, and in a minor piece it is near the cut
+maximum. Denote the corresponding height by $F_0$.
+If $F_0-F\le\eta$, then $\Omega$ stays within a box of radius
+$10^{-12}$ about this point. Indeed, at a peak the Hessian
+bound puts $f$ below $F_0-10^{-27}$ on a circle of radius
+$10^{-13}$. At a minor contact of abscissa $x_i$ we have
+$f\le f_i-(x-x_i)^2-.01\,\iota L$ locally. The three edges
+in the open half-plane of the rectangle
+$|x-x_i|<10^{-13}$, $0<\iota L<10^{-13}$ are again below
+$F_0-10^{-27}$. In either case connectedness confines
+$\Omega$ because it contains the zero and misses those edges.
+On each of the four boxes the coefficient of $d\psi$ has
+constant sign and magnitude above $10^{-5}$. The same strict
+sign holds for $d\Theta$, contradicting \eqref{eq:stokes-zero}.
+This proves the deficit bounds. Below and within the saddle
+band the gaps between critical heights already suffice.
+
+A zero near a peak now belongs to the set at threshold $F_1$.
+From a zero near a cut maximum move at fixed $x$ to
+$\iota L=2a$. Along this segment $|f-f_i|<b_0$ by the
+gradient bound, and $|E-f|<b_0$ since $\iota L\ge\epsilon/200$.
+The ordering of heights or the deficit bound gives
+$f_i-F_1>2b_0$. The segment stays at energy above the
+orbit, so its endpoint in the higher set is still inside.
+
+\paragraph{Area of the symmetric difference.}
+Off the saddle band take the annular half or the component
+of sign $i$ at threshold $F$ on the original side of the cut.
+In the saddle band retain precisely the signs of $W$ for
+which the higher component is inside. This selects at least
+one lobe. In both cases $D$ and $\Omega$ agree above $F_1$
+outside the strip $0<\iota L\le a$. There the symmetric
+difference lies in a band of width at most $50b_0$ in $f$.
+On either monotone radial branch an interval of length $k$
+spans at least $k^2$ in height since $f_{rr}<-2$.
+Integration in angle, using $r<1$, gives
+\[
+        \operatorname{area}(D\triangle\Omega)
+                   \le4\pi\sqrt{50b_0}+2a .
+\]
+The same bounds on the smooth forms hold on $\overline D$
+since $Q^m|K|\ge e^{m(F-16b_0)}>10^{-17\,803}$ there.
+Use \eqref{eq:stokes-zero} and apply Stokes' theorem to
+each piece separately. The saddle boundaries are piecewise
+smooth by the Morse lemma. We obtain
+\[
+ \left|\int_{\partial D}\psi\right|
+ \le 2\lambda^{-7}(4\pi\sqrt{50b_0}+2a)
+                   +2\pi\epsilon\lambda^{-15}<10^{-1\,000\,000}.
+\]
+
+\paragraph{The section crossing.}
+In the annular and major cases the ray starts in the included
+component. On the ray $\iota L>.001$ up to the circle.
+At each crossing $f<F+b_0\le M_q-\eta+b_0$.
+Integrating $2f_r f_{rr}\ge-4f_r$ from $r_q$ gives
+$-f_r\ge 2\sqrt{M_q-f}$ there. Thus $B$ has strictly
+negative radial coefficient. All crossings have the same
+orientation, so there is exactly one. The geometric checks
+are in \texttt{geometry.py}, with the detailed estimates in
+\texttt{area.md}, both under \texttt{Next106/global/}.
+\end{proof}
+
+\section{The exact count between the conics}\label{sec:negative}
+
+\begin{proposition}\label{prop:negative}
+There are exactly $15$ nonconstant periodic orbit images with $K<0$.
+Their distribution by limiting contour is
+\begin{center}\normalfont
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Contour & $L>0$ & $L<0$\\
+\midrule
+Half of an annulus &3&3\\
+Minor piece of a disk &0&0\\
+Major piece of a divided disk &0&8\\
+Full disk around a peak &1&0\\
+\midrule
+Total &4&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+For a region $D$ of Lemma~\ref{lem:detect} away from the saddle
+band, write $h=-e^{mF}$, $t=e^F$ and
+\[
+ A=1-1/q,\qquad j=\log\frac{m|h|}{qA^{m+1}},\qquad
+ P=\frac{I(h)}{|h|}=-\int_{\partial D}\psi .
+\]
+The last sign uses counterclockwise orientation and $h<0$.
+To apply \eqref{eq:small}, it suffices to keep $|P|$ above
+$10^{-1\,000\,000}$ outside the existence brackets. We derive
+larger margins, including near a peak or a contact where the
+integral tends to zero. Sections~1--5 of the proof file
+\texttt{After75/negative/RESULTS.txt} and
+\texttt{Next106/global/rest/README.md} give the integral bounds
+used below. The associated programs are listed in
+Section~\ref{sec:verify}.
+
+\paragraph{Annular halves.}
+Put $L_0=1-1/p$ and $t_s=e^{M_p}$. Through $t=L_0/2$, the
+upper test satisfies
+\[
+ P_F=c(t)+m\mathcal B_+/t^m+B(t)/t,\qquad
+ -14\,000<c(t)<-13\,000 .
+\]
+Here $B(t)$ is $t$ times the contribution to the slope from
+the outer arc and its cut terms in Section~\ref{sec:low_slopes75}.
+The angular enclosure gives $.4<B(t)<.8$ through $t=.0001$
+and $B(t)<13\,000\,t$ from there through $L_0/2$. Put
+$a=1.472\cdot10^{-22}$, $b=1.5\cdot10^{-22}$ and
+$c=2\cdot10^{-5}$. The program \texttt{low.py} checks
+\[
+ m\mathcal B_+ a^{1-m}+.8<0,\qquad
+ m\mathcal B_+ b^{1-m}-14\,000c+.4>0.
+\]
+Since $m\mathcal B_+ t^{1-m}$ increases and stays negative,
+these inequalities bound $tP_F$ on the first two of
+\[
+ (0,a],\qquad [b,c],\qquad [.0001,L_0/2].
+\]
+The test is decreasing, increasing and decreasing, respectively.
+Each interval contains one of the upper annular brackets.
+Integration of the slope bounds from the left ends of the two
+gaps gives $P<-10^{20}$ and $P>8000$ respectively there.
+From $L_0/2$ up to $t_s$, the lower test starts above $8000$
+and the derivative of the lower $I$ in $h$ is below $-10\,000$.
+Thus the lower test stays above $8000$ by integration in
+$|h|=-h$. The two tests are negatives. On moving each endpoint
+of a bracket inward by $10^{-4}$ times its width in $t$, the
+endpoint signs stay opposite with $|P|>1$. This gives $|P|>1$
+off the three smaller brackets on each side, including arbitrarily
+near the saddle.
+
+\paragraph{Regions that shrink to a point.}
+Let $n$ be the coefficient of $dU\wedge dW$ in $d\psi$.
+Consider a minor cap at energy $f_i-s$ or a full disk at
+$M_q-s$, with $0<s\le10^{-40}$. The local curvature and normal
+derivative bounds in the proof of Lemma~\ref{lem:detect} confine
+the region to a box of radius $4\cdot10^{-15}$ in principal
+coordinates. Throughout the box $|n|>10^{-5}$ and $|\nabla f|<100$.
+The region contains a square of side $s/1000$ on the allowed
+side with a corner at the maximum, up to its boundary.
+Stokes' theorem gives $|P|>10^{-11}s^2$.
+
+\paragraph{Both minor pieces.}
+Here $P$ is positive. For $W>0$, the polynomial
+\[
+ Q^2K^2d\psi= QK\,d\omega-(K\,dQ+Q\,dK)\wedge\omega
+  -dT\wedge(K\,dQ+\nu Q\,dK)+(\nu-1)T\,dQ\wedge dK
+\]
+has negative coefficient on the minor side with $Q\ge .04$.
+For $t\ge .05$ this covers the whole region. At a deficit at
+least $\eta=10^{-10\,000}$, inclusion of the small cap at
+deficit $\eta$ gives $P>10^{-11}\eta^2$. At $t<.05$ the
+negative contribution of the patch
+$ .08\le W\le .081,\ |h|/.09^m\le -K\le2|h|/.09^m$
+outweighs all possible positive density at $Q<.04$.
+Changing variables to $(W,-K)$ gives
+\[
+ P\ge \big(.09^m/12\,000-10^4 .04^m/.02^2\big)/|h|>1 .
+\]
+For $W<0$, the derivative formula of Section~\ref{sec:low_slopes75}
+gives $I'(h)>0$ for $j\ge-35$ up to contact. Two integrations
+by parts in the $W$ term combine it with the cut terms before
+enclosure. The resulting lower integral is positive on every
+contact interval by the subdivision in \texttt{peaks.py}.
+Moving down in $F$ from contact increases $h=-|h|$ and decreases
+$|h|$, so the small-cap bound again applies. Below $j=-35$,
+the bounds $I'(h)>-10^6$ and $P(-35)>10^8$ in the $j$
+coordinate give $P>9.9\cdot10^7$ by integration.
+
+\paragraph{Full periods.}
+Here write $H=|h|$. Let $D_0(H)$ be $I(-H)$ on the full lower oval, continuing
+across the cut when necessary. The full upper integral is
+$-D_0$. Set $z=Q$, $B(z)=q(A-z)z^m$, $z_c=mA/(m+1)$
+and $M=B(z_c)$. With $E_2$ from Section~\ref{sec:fixedlow},
+\[
+ D_0(H)=\frac{2}{\sqrt{q-p}}\int_0^A
+       z^{m/2-2}E_2(z)\sqrt{(B(z)-H)_+}\,dz ,
+ \qquad (a)_+=\max(a,0).
+\]
+Push the signed measure in front of the square root forward
+by $v=B(z)$. Up to a common positive factor the density is
+the sum, over the two preimages of $v$, of
+\[
+             \frac{E_2(z)\sqrt{A-z}}{z|z-z_c|}.
+\]
+The quadratic $E_2$ is convex, positive at zero and negative at
+$z_c$ and $A$. On both branches $E_2(z)/|z-z_c|$ increases
+strictly with $|z-z_c|$ by expansion about $z_c$. Moving from
+$v=M$ down to zero, the upper-branch term increases while
+remaining negative. Once the lower-branch term becomes
+nonnegative, it increases to infinity. In order of increasing
+$v$ the density therefore changes from positive to negative
+just once.
+
+Split that density into positive and negative parts and write
+$D_0=D_+-D_-$ for their integrals against $\sqrt{(v-H)_+}$.
+Both parts are nonincreasing in $H$, with $D_->0$ for $H<M$.
+The ratio of the kernel at a larger $H$ to the old kernel is
+nondecreasing in $v$ where the old kernel is positive.
+Consequently $D_+/D_-$ is nonincreasing.
+
+Take $H_l,H_r$ at $j=-1.29522955479054395\pm9\cdot10^{-18}$
+in increasing order. The endpoint values of $D_0/H$ have
+signs $+,-$ and magnitudes above $10^{-25}$.
+Monotonicity gives the same lower bound for $H\le H_l$.
+For $H_r\le H\le H_\eta=M e^{-m\eta}$ it gives
+\[
+ \frac{-D_0(H)}{H}\ge
+ \frac{|D_0(H_r)|}{D_-(H_r)}
+ \frac{|D_0(H_\eta)|}{H_\eta}>10^{-100}\eta^2.
+\]
+Here $H_r>10^{-40}$, the absolute integral gives $D_-(H_r)<1000$,
+and the last factor has the small-disk bound. At the zero only
+the upper oval is uncut. Its smaller bracket lies strictly
+inside the upper full bracket of Section~\ref{sec:lateslope75}.
+
+\paragraph{Major pieces and the saddle.}
+At the two contacts the full tests are bounded away from zero.
+The upper full test is below $-2\cdot10^{-7}$ up through its
+contact and the lower one is below $-2\cdot10^{-10}$ at its
+contact. Subtracting the positive minor test keeps the divided
+upper test negative. The divided lower test is below
+$-9.9\cdot10^7$ for $t\le.112$ by the derivative bound toward
+the saddle. It is below $-5\cdot10^{-11}$ throughout the
+original upper full bracket. From $H_r$ through lower contact
+it is at most the full lower test. Thus on this family we have
+$|P|>10^{-20\,100}$ for
+\[
+     t\le .112 \qquad\text{or}\qquad j\ge -1.29522955479054396 .
+\]
+Section~\ref{sec:interp} gives $|P|>10^{-730}$ outside the
+eight lower major brackets on $t\ge .110$, $j\le-1.295$.
+The ranges overlap at both ends.
+
+At the saddle the two lobes on each side partition the limiting
+annular half up to area zero. Their integrals are continuous
+in the limit by the area estimate in Lemma~\ref{lem:detect}.
+The bounds just proved for the $W<0$ pieces and the annular
+sums imply that each lobe integral has magnitude above
+$9\cdot10^7$ and each same-side sum has magnitude at least
+$8000$. None of the three possible selections on either side
+satisfies \eqref{eq:small}.
+
+\paragraph{Uniqueness for the actual return.}
+Every orbit must now cross the ray in Lemma~\ref{lem:detect}
+once. Reapply that lemma with $F=E$ at the crossing. Its
+necessary inequality places this energy itself in one of the
+15 brackets. The mark differs in radius from the outer point
+at $f=F$ by at most
+\[
+       \frac{|f-F|}{2\sqrt{\eta-b_0}}<\delta^{10},
+       \qquad \delta=10^{-50\,000},
+\]
+by the slope bound on the ray in the detection proof.
+It is the continued mark of Proposition~\ref{prop:exteriorquant}.
+The unique crossing makes it a fixed point of the return.
+Proposition~\ref{prop:existence} gives exactly one fixed point
+in each bracket. This proves the table.
+\end{proof}
+
+\section{Uniform bounds between the brackets}\label{sec:interp}
+
+Two ranges remain in the proofs of
+Propositions~\ref{prop:central} and~\ref{prop:negative}.
+For each range we work with the lower contour and the derivative
+$S(j)=I'(h)$ in \emph{signed} height $h$. The change of variable
+to $j=\log(m|h|/(qA^{m+1}))$ gives $dj/dF=m$ and $dh/dj=h$.
+Differentiating removes the reference term whose cancellation
+can cost thousands of digits.
+
+\subsection{From derivative bounds to exclusions}
+
+For the divided lower major contour, $h<0$ and $P=I/|h|$.
+Write $Y=e^jP$. We have $Y'=-e^j S$, where the prime on $Y$
+denotes differentiation in $j$. For the central contours, $h>0$.
+On the lower side take $D$ to be the counterclockwise return
+displacement divided by $\sigma$. On the upper side take its
+negative. The two limiting integrals in these conventions
+coincide by cancellation of the full period. Write $Y=e^jD$.
+Then \eqref{eq:exteriorC1} gives
+\[
+             \big|e^{-j}Y'-S\big|<2\delta .
+\]
+Indeed the error in $D$ is below $\delta$ and that in
+$dD/dj$ below $\delta/m$.
+
+The windows in the table have radius $.004$ in $j$. They enclose
+possible changes of sign of $S$. For a center $r$, the bound
+$B_r$ exceeds $|S|$ inside the window and is smaller than
+$|S|$ on $[r-.10,r-.05]$. Between windows, including the end
+intervals, the signs of $S$ alternate. They start positive for
+the central test and negative for the lower major test.
+The magnitudes exceed $10^{-90}$ and $10^{-16}$ respectively.
+The programs \texttt{middle.py} and \texttt{major.py} check all
+these inequalities on intervals.
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad\quad}rr@{}}
+\toprule
+\multicolumn{2}{c}{Central} & \multicolumn{2}{c}{Lower major}\\
+$r$ & $B_r$ & $r$ & $B_r$\\
+\midrule
+$-2299.9409$&$.3$ & $-270.01425$&$2\cdot10^{-7}$\\
+$-1532.4596$&$.2$ & $-76.76028$&$10^{-9}$\\
+$-261.1883$&$2\cdot10^{-7}$ & $-31.02834$&$10^{-10}$\\
+$-71.8109$&$10^{-9}$ & $-14.38068$&$3\cdot10^{-11}$\\
+$-27.9756$&$7\cdot10^{-11}$ & $-6.85552$&$2\cdot10^{-11}$\\
+$-12.4886$&$10^{-11}$ & $-3.17214$&$4\cdot10^{-11}$\\
+$-5.67565$&$3\cdot10^{-12}$ & $-1.51101$&$5\cdot10^{-10}$\\
+$-2.0050$&$4\cdot10^{-13}$&&\\
+$3.1375$&$10^{-17}$&&\\
+$7.9895$&$3\cdot10^{-22}$&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Outside the windows $Y$ is strictly monotone on each interval.
+Suppose it is already moving away from zero at $r-.10$.
+The growth in $|Y|$ on $[r-.10,r-.05]$ then exceeds the
+largest possible loss anywhere in the window, since
+\[
+ .05\,e^{r-.10}(B_r-2\delta)>
+ .008\,e^{r+.004}(B_r+2\delta).
+\]
+Consequently $Y$ keeps its sign and its earlier lower bound
+in magnitude throughout the window. This argument does not
+require locating all the zeros of $S$.
+
+\paragraph{Nine central pairs.}
+At $t=.026$ we have $D>3000-\delta$ by
+Section~\ref{sec:central}. At $v=.0021$ we have
+$D<-10^{-420}+\delta$ by the upper chord sign in
+Section~\ref{sec:fixedchords75}. Thus the first monotone
+interval starts positive and increases. The last increases to a
+negative endpoint. Each of the nine intervening intervals
+contains a known zero before the next $r-.10$, by the strict
+ordering checks in \texttt{anchors.py}. Thus the growth argument
+applies at each window and there are exactly nine zeros per
+side. These are the three middle pairs of
+Section~\ref{sec:low_slopes75}, the five pairs of
+Section~\ref{sec:lateslope75} and the first chord pair of
+Section~\ref{sec:fixedchords75}.
+
+\paragraph{Eight lower major brackets.}
+On $t\ge .110$, $j\le-1.295$ we have $-1600<j<0$.
+Each of the eight monotone intervals contains one bracket
+with opposite endpoint signs and $|P|>10^{-32}$ at both
+endpoints. When a window follows, the bracket precedes $r-.10$.
+Monotonicity and the growth argument give, off the bracket
+interiors, the margin needed in Section~\ref{sec:negative},
+\[
+                 |P|\ge |Y|\ge e^{-1600}10^{-32}>10^{-730}.
+\]
+
+\subsection{Why the bounds hold between interpolation nodes}
+
+Analytic continuation turns the computed node values into
+uniform bounds. Section~\ref{sec:verify} locates the files
+\texttt{central.md} and \texttt{major.txt} with the details
+of the complex estimates for the two families.
+
+\paragraph{Regularizing the integrals.}
+Use $z=Q$, $\Delta=q-p$ and $L_0=1-1/p$. The two radicands
+on a contour of signed height $h$ are
+\[
+ R_U(z)=\Delta U^2=q(A-z)+h/z^m,\qquad
+ R_W(z)=\Delta W^2=p(z-L_0)-h/z^m .
+\]
+For the central contours $h>0$. Put $D_U=-q$, $D_W=p$, and
+write $r_X$ for the turn $R_X(r_X)=0$ for $X=U,W$. The divided
+difference
+\[
+ \Phi_X(z)=\frac{R_X(z)}{D_X(z-r_X)}
+   =1+\frac{m}{|D_X|}\int_0^1
+        \frac{h\,d\beta}{[r_X+\beta(z-r_X)]^{m+1}}
+\]
+extends through the turn. Write $E_U=E_2$, $E_W=E_1$.
+For each cut endpoint $x$, set $z_x=Q(x,-d)$. The signed
+primitive of the corresponding term in \eqref{eq:diskprime75}
+from $r_X$ to $z_x$ is
+\[
+ J_X(x)=\frac{X(x,-d)}{D_X}
+ \int_0^1\frac{E_X(\xi)\,d\beta}
+        {\xi^2\sqrt{\Phi_X(z_x)}\sqrt{\Phi_X(\xi)}},
+ \qquad \xi=r_X+\beta^2(z_x-r_X).
+\]
+This follows by substitution and
+$D_X(z_x-r_X)\Phi_X(z_x)=\Delta X(x,-d)^2$.
+The prefactor retains the sign of $X$ when a cut endpoint
+crosses an axis. With $a<b$ the cut abscissas we obtain
+$S=[G/Q-H_w+J_U+J_W]_a^b$.
+
+For the lower major contour subtract the derivative on the
+upper minor piece from the derivative on the full lower oval.
+The $U$ terms split at the two turns of $R_U$, and all four
+integrals run from a turn $e$ to another endpoint $f_0$.
+Set $z=e+(f_0-e)\beta^2$. The square-root singularity is
+removed by factoring out $\beta^2$ from $R_U(z)$.
+The $W$ term uses a straight segment. In both families, a
+logarithm of a small distance to a cut root of $K$ is evaluated
+from $\log|h|-m\log Q$ by factoring $K$.
+
+\paragraph{Complex enclosures.}
+The endpoints vary with $j$. For example, a change of
+abscissa by $w$ at a cut endpoint changes the log-height by
+$\sum_i d_i\log(1+w/u_i)$, where the $u_i$ are signed
+distances to the four roots and the weights are $m,m,1,1$.
+To invert on a disk of radius $\rho$ in $j$, use a radius
+$b<\min |u_i|$ satisfying
+\[
+ \sum_i\frac{d_i b^2}{2|u_i|(|u_i|-b)}
+    < b\left|\sum_i d_i/u_i\right|-\rho .
+\]
+The left side bounds the nonlinear remainder. Rouch\'e's
+theorem gives a single simple root in the $w$ disk for every
+increment of modulus at most $\rho$. Near a zero of a factor
+one can instead center the disk there and bound the product
+on its boundary.
+
+The programs check that no continued radicand after
+regularization vanishes along the integration paths.
+In the central calculation $\Re\Phi_X>1/2$. In the lower
+major calculation the factored $U$ radicands have modulus
+above $10^{-8}$ and the $W$ radicand has real part above $.005$.
+The holomorphic branches continue from the real interval.
+On each verified disk the integral bounds give $|S|<10^{15}$
+for the central family and $|S|<10^{13}$ for the lower major.
+
+\paragraph{Interpolation error.}
+The disk contains the Bernstein ellipse of parameter 4
+for the chosen interval. After mapping the interval to
+$[-1,1]$, write $x=(w+w^{-1})/2$ and apply Cauchy's
+inequality on $|w|=4$. If the bound is $B$, the degree-$k$
+Chebyshev coefficient for $k>0$ has modulus at most
+$2B\,4^{-k}$. At the extrema of $T_n$ each higher term
+agrees with a single polynomial $T_i$ with $i\le n$.
+Both polynomials are bounded by one on the interval.
+Thus the uniform interpolation error is at most
+$4B\sum_{k>n}4^{-k}$, plus the coefficient radii from
+interval arithmetic and the magnitudes of discarded terms.
+On each subinterval a change to the power basis bounds
+the deviation from the constant term by the sum of the
+absolute higher coefficients. Together these bounds certify
+the inequalities above, including at shared endpoints.
+
+\newpage
+\section{Nesting and stability of the 75 cycles}
+\label{sec:configuration}
+
+Write $\mathrm A$ for attracting
+and $\mathrm R$ for repelling in forward time. In the following
+table read each sequence from outside to inside. A power repeats
+a pair, and the bar separates the two groups in
+Figure~\ref{fig:configuration}.
+
+\begin{proposition}\label{prop:configuration}
+The 75 cycles form four nests with mutually disjoint outer
+interiors. Their sizes and forward-time stabilities are
+\[
+\begin{array}{c|r@{\quad}l|r@{\quad}l}
+ &\multicolumn{2}{c|}{L>0}&\multicolumn{2}{c}{L<0}\\ \hline
+ K>0 &38&(\mathrm{AR})^{11}\mid(\mathrm{AR})^{8}
+     &22&(\mathrm{RA})^{11}\\
+ K<0 &4&\mathrm{RAR}\mid\mathrm A
+     &11&\mathrm{ARA}\mid(\mathrm{AR})^{4}
+\end{array}
+\]
+In total 38 cycles attract and 37 repel.
+\end{proposition}
+
+\begin{proof}
+We first work in the auxiliary plane. In each region there is a
+common ray that crosses every cycle in that region exactly once,
+transversely. With $\delta=10^{-50\,000}$, take
+\[
+\begin{array}{c|cc}
+ &L>0&L<0\\ \hline
+ K>0 &x=x_\tau,\ y\ge0 & x=x_\tau,\ L\le-\delta^5\\
+ K<0 &U=0,\ W\ge r_q & U=0,\ W\le-r_q .
+\end{array}
+\]
+These crossings follow from the section bounds in the proof of
+Proposition~\ref{prop:exteriorquant} and the radial graphs of
+Lemma~\ref{lem:mixbound75}. In particular, the upper clipped
+marks lie at $y>0$ since $|x_\tau|<0.1$, the nominal disks
+before clipping contain the disk of radius $0.2$ about the
+origin, and the marks move by less than $\delta^{10}$.
+The lower clipped central marks have $|L|>\delta^3/2$.
+
+By the Jordan curve theorem the endpoint of each ray lies inside
+all the cycles of the corresponding region.
+Their boundaries are disjoint by uniqueness of solutions, so
+their interiors are nested. Each interior stays in its own
+region. Indeed, the disk, the half-planes and the inside of the
+ellipse are convex. For a cycle outside the ellipse, the closed
+elliptic disk connects to infinity along the cut without crossing
+the cycle. Finally, the chart \eqref{field75} maps each closed
+Jordan disk homeomorphically onto a compact disk, preserving
+these inclusions in the polynomial plane.
+
+Along each ray the mark energies $E=f_\epsilon^*$ decrease outward.
+Indeed, the section estimates give a negative outward derivative
+at the marks, and $E$ is strictly concave between them.
+For $K>0$ this follows from concavity of $Q$ and $K^*$.
+On the $W$ axis, $-K^*$ is a quadratic with two real roots
+of opposite signs, so $\log|K^*|$ is concave on each outer
+branch. Thus increasing energy lists the cycles from outside
+to inside. The level $f_\tau$ separates the two upper central
+groups, and the saddle height $M_p$ separates each annular group from its peak group.
+
+For the 59 first-order cycles,
+a change from minus to plus in $I/|h|$ as energy increases gives
+an attracting cycle. Indeed, $\sigma>0$ and
+\eqref{eq:exteriorC1} preserves the endpoint signs of $I/h$
+in the counterclockwise displacement. Each refined bracket
+has just one simple crossing, by the signed derivative bounds
+at zeros. By the orientation calculation in
+Section~\ref{sec:exteriorquant}, for $K<0$ this is the
+forward return and $I/h=-I/|h|$. For $K>0$ it is the inverse
+return and $I/h=I/|h|$. In either case the forward multiplier
+at the simple crossing is less than one. The opposite crossing
+gives repulsion. Applying this rule to the signs in
+Sections~\ref{sec:fixedlow} and~\ref{sec:fixedchords75} gives
+the clipped, annular and peak entries. In particular, below the
+cut the innermost annular and outermost peak cycles both attract.
+For the 16 uncut central cycles the counterclockwise return is
+again the inverse return. Its displacement has the signs of
+$-T_{16}$ at the window endpoints by \eqref{eq:close16}.
+In increasing energy the first crossing is from minus to plus,
+and the rest alternate.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:field} gives degree four.
+Lemma~\ref{lem:clearance} leaves only the two cases $K>0$ and
+$K<0$ in the chart. Propositions~\ref{prop:central}
+and~\ref{prop:negative}, with the uniform estimates of
+Section~\ref{sec:interp}, give $60+15=75$ images.
+Proposition~\ref{prop:existence} already gives 75 distinct
+hyperbolic cycles. They therefore exhaust the list.
+Proposition~\ref{prop:configuration} gives their arrangement
+and stabilities.
+\end{proof}
+
+\section{Persistence under coefficient perturbations}\label{sec:open}
+
+\begin{corollary}\label{cor:open}
+In the space of pairs of real polynomials of total degree at
+most four, there is an open neighborhood of \eqref{field75}
+on which the count, nesting and stabilities of
+Theorem~\ref{thm:main} hold.
+\end{corollary}
+
+\begin{proof}
+All 75 orbits continue by the implicit function theorem on
+their transverse returns. Their multipliers stay on the same
+side of one. Since the original cycles are disjoint compact
+curves, we may take the continuations in pairwise disjoint
+tubular neighborhoods and retain their nesting. The problem
+is to rule out new orbits. The proof files in
+\texttt{Next106/nearby/} give details of the estimates below.
+
+\paragraph{Uniform confinement.}
+Keep $\epsilon,\sigma$, the chart and $E$ fixed. Write $P,N$
+for perturbations of the polynomial components, and set
+$\bar P=L^4P(x/L,1/L)$, $\bar N=L^4N(x/L,1/L)$.
+The change to $\alpha$ is
+\[
+                 -\bar N\,dx+(x\bar N-\bar P)\,dL/L .
+\]
+Its value on $V=(x,L)$ in the $x,y$ axes is $-\bar P$,
+which is $o(1)r^4$ uniformly for $r\ge1$ as the coefficients
+tend to zero. Thus $\alpha(V)>.02r^4$ persists there.
+Write $x\bar N-\bar P=H_0(x)+L H_1(x,L)$. Equivalently, change
+$\omega_1$ by $(\bar N\,dx-H_1\,dy)/(\sigma\epsilon)$ and
+$T$ by $-H_0/(\sigma\epsilon)$. Both changes tend to zero,
+since the two parameters are fixed. The degree of $L\alpha$
+stays at most five. All strict bounds for the inputs in the
+compact part of Lemma~\ref{lem:clearance} persist. The reference
+form $R_0$ changes by an exact differential. Its two ellipse
+arc integrals remain opposite with magnitudes above
+$10^{-16\,100}$ by continuity. This gives the same clearance,
+including $|L|>10^{-25/\epsilon}$, uniformly for nearby fields.
+
+\paragraph{Between the conics.}
+Use the original test $\psi$ with the perturbed $\Theta$.
+On the compact set $r\le1.001,\ Q,-K\ge\lambda/30$ where
+$\lambda=10^{-20\,000}$, the latter varies continuously in
+$C^1$. Doubling the error bound $\epsilon\lambda^{-15}$
+leaves all the strict estimates in Lemma~\ref{lem:detect}
+valid. Every orbit still crosses its ray exactly once in one
+of the original brackets. An extra orbit on each of a sequence
+of fields converging to the specified one would yield a
+subsequence of marks converging in a single closed bracket.
+The transverse return at the limiting mark continues smoothly
+in both the mark and the field. Since each nearby orbit crosses
+the ray only once, it must fix this continued return. In the
+limit we obtain the original fixed point. Its simplicity gives
+local uniqueness of the continuation, a contradiction.
+
+\paragraph{Inside the ellipse.}
+The closed set $Q,K\ge10^{-20\,000}$, $|L|\ge10^{-25/\epsilon}$
+has compact image in the polynomial plane. It contains all
+possible central orbits of nearby fields. We show that every
+equilibrium of the specified field in this set is a hyperbolic
+sink or source.
+
+At such an equilibrium $|\nabla E|\le10^{60\,010}\epsilon$
+by $dE=\sigma\Theta$ as covectors there.
+On each convex domain $Q,K^*>0$, $\pm L>0$ we have
+$\nabla^2 E\le-2\mathrm{Id}$, so
+$2|v-w|\le|\nabla E(v)-\nabla E(w)|$.
+Take $v=0$ above the cut and
+$v=A_\tau-(0,\epsilon/f_y(A_\tau))$ below.
+At either point $|\nabla E(v)|<10^{26}\epsilon$.
+Below the cut the normal terms $f_y(A_\tau)$ and
+$\epsilon/L(v)$ cancel. Hence every such equilibrium is
+within $10^{60\,011}\epsilon$ of the origin or $A_\tau$,
+respectively.
+
+In the upper region the unique nearby equilibrium has strictly
+rotating linear flow by the radial estimate in
+Section~\ref{sec:central}. Its linearized one-turn radial
+factor is $1+C_0(\epsilon,0)>1$ in the counterclockwise
+direction by \eqref{eq:center-factor}. In the lower region the
+symmetric part of the Jacobian of the coefficient vector of
+$dE-\sigma\Theta$ is negative definite, using
+$\|D\Theta\|<10^{100}$ there. After a quarter-turn the determinant
+is still positive and the trace is
+$\sigma[d\Theta]_{dx\wedge dy}\ne0$ by the tangency estimate.
+Both tests give the asserted hyperbolicity. In particular
+there are only finitely many equilibria in the compact set.
+
+Any additional periodic orbits must avoid fixed neighborhoods
+of those equilibria and of one transverse mark on each known
+central cycle. At a sink, a small ellipsoid given by a quadratic
+Lyapunov function traps nearby trajectories. Center it on the
+continued equilibrium to obtain a common excluded neighborhood.
+Reverse time for sources. At a cycle use a short section with
+one crossing direction and a smaller section interval that
+returns into it. Hyperbolicity gives a unique fixed point there
+for all sufficiently close fields. Any periodic orbit meeting
+the smaller interval must fix the return by alternation of
+crossings of a Jordan curve. Transversality extends the
+exclusion to an open neighborhood of the mark.
+
+If extra orbits existed for fields converging to the given
+one, choose one point on each and take a convergent subsequence.
+By continuous dependence the forward trajectory from the limit
+stays in the remaining compact set. Its limit set contains no
+equilibrium and hence is a periodic orbit by the
+Poincar\'e--Bendixson theorem. Such an orbit must contain one
+of the excluded marks. This contradiction proves the corollary.
+The argument gives no numerical radius.
+\end{proof}
+
+\section{Proof files and reproducibility}\label{sec:verify}
+
+The versioned repository \proofrepo{} contains the paper,
+rational data, proof notes, numerical checks and complete Lean
+sources. Use the directory \texttt{quartic75/} at tag
+\texttt{quartic75-v1}. The steps below distinguish three
+different checks.
+
+\subsection{The numerical inequalities}
+
+From \texttt{verification/companion/anc/} run
+\begin{verbatim}
+python -I -B check_all.py --parallel
+\end{verbatim}
+The same command works from \texttt{anc/} in the arXiv source
+package. It requires \texttt{python-flint} in the isolated
+Python environment. Omit \texttt{--parallel} for a serial
+run. Keep assertions enabled. A full run verifies 32 input
+hashes before and after the 14 commands. It includes the
+existence and slope checks of \texttt{Paper75/arxiv/anc/check.py}.
+The central interpolation covers 268 intervals and 15,823 nodes.
+The lower major interpolation covers 79 intervals and 3,887 nodes.
+The final line is \texttt{14 full commands passed}.
+The option \texttt{--smoke} samples only a few intervals.
+
+The computations use exact rational arithmetic, Arb and Acb
+balls and certified Petras quadrature~\cite{arb,integration}.
+Strict inequalities require separated enclosures. Newton
+iteration can propose a bracket, after which the endpoints
+are checked by sign. The analytical domain, truncation and
+return estimates justify the use of these computations for
+the fixed field. No trajectory is integrated numerically at
+$\epsilon=10^{-50\,000\,000}$.
+
+Paths in the table are relative to \texttt{verification/companion/anc/}.
+The directory names preserve relative links in the original
+proof notes and programs.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Argument & Directory & Detailed proof\\
+\midrule
+Clearance & \texttt{After75/escape} & \texttt{barrier.tex}, \texttt{clearance.tex}\\
+Full central ovals & \texttt{After75/wider} & \texttt{README.md}, \texttt{RETURN.md}\\
+Low and saddle estimates & \texttt{After75/negative} & \texttt{RESULTS.txt}\\
+Clipped central returns & \texttt{Next106/transition} & \texttt{fixed.md}, \texttt{central.md}\\
+Detection by area & \texttt{Next106/global} & \texttt{area.md}\\
+Lower major contour & \texttt{Next106/global/major} & \texttt{major.txt}\\
+Other negative levels & \texttt{Next106/global/rest} & \texttt{README.md}\\
+Neighborhood & \texttt{Next106/nearby} & \texttt{barriers.md}, \texttt{central.md}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the low levels, peaks and saddle the programs are
+\texttt{low.py}, \texttt{peaks.py} and \texttt{saddle.py}.
+The margin checks are in \texttt{checkrest.py}.
+The file \texttt{check\_all.py} lists all commands with
+their working directories.
+
+\subsection{The configuration}
+
+The file \texttt{cycles.csv} lists the 75 cycles individually,
+from the outside in for each nest. Each row gives the immediately
+enclosing cycle, if any, a section coordinate, the two exact
+endpoints of a bracket, the displacement signs and the
+forward-time stability. Use the rays of
+Proposition~\ref{prop:configuration}. For $v$ and $v/a_*$
+the smaller coordinate corresponds to the higher energy.
+From \texttt{quartic75/}, run
+\begin{verbatim}
+python -I -B cycles.py
+\end{verbatim}
+to compare the catalog with the slope tables. This is a
+transcription and ordering check. The sign and slope bounds
+come from the preceding proofs.
+
+\subsection{Scope of the Lean proof}
+
+The Lean~4 project uses mathlib~\cite{lean,mathlib} and adapts
+flow arguments from~\cite{fourlean}. It proves that both
+components of \eqref{field75} have degree four. The theorem
+\texttt{Full75.seventy\_five} proves the lower bound without
+hypotheses. The theorem \texttt{Full75.seventy\_five\_disjoint}
+gives 75 pairwise disjoint orbit images in the polynomial plane.
+Each is isolated and has a forward transverse first return
+with positive derivative different from one.
+
+The formal proof constructs its own sections and checks
+inequalities by integer arithmetic. For the 16 uncut ovals
+it subtracts two terms with known integrals and approximates
+a primitive of the remaining integrand on six angular intervals.
+Bounds on the residuals control the errors in the period
+and its derivative. The cap identity, identification of
+individual witnesses, the upper bound, configuration and
+coefficient neighborhood are outside the formalization.
+
+See \texttt{formal/lean/FULL.txt} for the pinned dependencies,
+build commands and axiom check. For this release we reran all
+14 numerical checks with Python 3.13.5, \texttt{python-flint}
+0.9.0 and FLINT 3.6.0. We compared the 24 rational inputs
+and the 90 monomial entries with the Lean field and matched
+all 1,413 reconstructed Lean source files to the standalone
+project. The kernel audit distributed with the construction
+predates this release. We did not rerun the Lean kernel.
+
+\paragraph{Provenance.}
+OpenAI Codex was used to develop the construction and proofs,
+write verification programs and Lean code, draft this paper
+and carry out internal reviews. The text is primarily
+AI-generated. At the time of deposit no part had been checked
+and understood by a human. The work has not undergone
+external peer review.
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\markboth{References}{}
+\small\raggedright
+
+\bibitem{iv29}
+I.~Be\v{s}evi\'c (contributor),
+\href{https://hexagonmath.org/2612.00782v1}{An explicit planar quartic
+polynomial vector field with 29 certified limit cycles ($H(4)\ge29$)},
+Hexagon 2612.00782v1, preprint (8 December 2026).
+
+\bibitem{iv30}
+I.~Be\v{s}evi\'c (contributor),
+\href{https://hexagonmath.org/2612.01337v1}{Thirty hyperbolic limit
+cycles in a planar cubic family},
+Hexagon 2612.01337v1, preprint (12 December 2026).
+
+\bibitem{iv40}
+I.~Be\v{s}evi\'c (contributor),
+\href{https://hexagonmath.org/2612.01624v2}{An explicit quartic field
+with forty hyperbolic limit cycles ($H(4)\ge40$)},
+Hexagon 2612.01624v2, preprint (13 December 2026).
+
+\bibitem{bmn}
+M.~Bobie\'nski, P.~Marde\v{s}i\'c and D.~Novikov,
+\href{https://doi.org/10.5802/aif.2765}{Pseudo-Abelian integrals on
+slow-fast Darboux systems},
+\emph{Ann. Inst. Fourier} \textbf{63} (2013), 417--430.
+
+\bibitem{brehard}
+F.~Br\'ehard, N.~Brisebarre, M.~Joldes and W.~Tucker,
+\href{https://doi.org/10.1145/3637550}{Efficient and validated numerical
+evaluation of Abelian integrals},
+\emph{ACM Trans. Math. Software} \textbf{50} (2024), article~4.
+
+\bibitem{chen}
+H.~Chen, H.~He and M.~Jia,
+\href{https://arxiv.org/abs/2612.15971}{Three configurations of
+twenty-five limit cycles in cubic systems}, arXiv:2612.15971 (2026).
+
+\bibitem{christopher}
+C.~Christopher,
+\href{https://doi.org/10.1007/3-7643-7429-2_2}{Estimating limit cycle
+bifurcations from centers},
+in \emph{Differential Equations with Symbolic Computation},
+Birkh\"auser, 2005, pp.~23--35.
+
+\bibitem{entryexit}
+P.~De Maesschalck and S.~Schecter,
+\href{https://doi.org/10.1016/j.jde.2016.01.008}{The entry-exit function
+and geometric singular perturbation theory},
+J.~Differential Equations \textbf{260} (2016), 6697--6715.
+
+\bibitem{francoise}
+J.-P.~Fran\c{c}oise,
+\href{https://doi.org/10.1017/S0143385700008725}{Successive
+derivatives of a first return map, application to the study of
+quadratic vector fields},
+\emph{Ergodic Theory Dynam. Systems} \textbf{16} (1996), 87--96.
+
+\bibitem{songling}
+Z.~Galias and W.~Tucker,
+\href{https://doi.org/10.1016/j.amc.2021.126691}{The Songling system
+has exactly four limit cycles}, \emph{Appl. Math. Comput.}
+\textbf{415} (2022), 126691.
+
+\bibitem{ag28}
+A.~Gerko (contributor),
+\href{https://hexagonmath.org/2612.00823v1}{Twenty-eight limit cycles
+of an explicit planar cubic vector field},
+Hexagon 2612.00823v1, preprint (8 December 2026).
+
+\bibitem{ag30}
+A.~Gerko (contributor),
+\href{https://hexagonmath.org/2612.01066v1}{A rational planar cubic
+vector field with exactly 30 limit cycles},
+Hexagon 2612.01066v1, preprint (10 December 2026).
+
+\bibitem{fourlean}
+A.~Gerko (contributor),
+\href{https://github.com/agerko1729/hilbert-16-quadratic}{\texttt{FourCycles}
+Lean library}, accompanying
+\href{https://hexagonmath.org/2612.01431v1}{Four limit cycles for planar
+quadratic vector fields}, Hexagon 2612.01431v1,
+preprint (14 December 2026).
+
+\bibitem{hilbert}
+D.~Hilbert,
+\href{https://doi.org/10.1090/S0002-9904-1902-00923-3}{Mathematical problems},
+translated by M.~W.~Newson,
+\emph{Bull. Amer. Math. Soc.} \textbf{8} (1902), 437--479.
+
+\bibitem{huzak}
+R.~Huzak,
+\href{https://hdl.handle.net/1942/31911}{Finite cyclicity of the
+contact point in slow-fast integrable systems of Darboux type},
+\emph{Electron. J. Differential Equations} (2020), no.~90, 1--15.
+
+\bibitem{arb}
+F.~Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: efficient
+arbitrary-precision midpoint-radius interval arithmetic},
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+
+\bibitem{integration}
+F.~Johansson,
+\href{https://doi.org/10.1007/978-3-319-96418-8_30}{Numerical integration
+in arbitrary-precision ball arithmetic},
+in \emph{Mathematical Software --- ICMS 2018},
+Lecture Notes in Computer Science \textbf{10931}, Springer, 2018,
+pp.~255--263.
+
+\bibitem{johnson}
+T.~Johnson,
+\href{https://doi.org/10.1080/10586458.2011.565252}{A quartic system with
+twenty-six limit cycles},
+\emph{Exp. Math.} \textbf{20} (2011), 323--328.
+
+\bibitem{annulus}
+P.~Marde\v{s}i\'c, D.~Novikov, L.~Ortiz-Bobadilla and J.~Pontigo-Herrera,
+\href{https://doi.org/10.1016/j.bulsci.2019.02.001}{Godbillon--Vey
+sequence and Fran\c{c}oise algorithm},
+\emph{Bull. Sci. Math.} \textbf{153} (2019), 72--85.
+
+\bibitem{mathlib}
+The mathlib Community,
+\href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical
+library}, in \emph{Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs}, ACM, 2020.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem
+prover and programming language},
+in \emph{Automated Deduction --- CADE 28},
+Lecture Notes in Computer Science \textbf{12699}, Springer, 2021,
+pp.~625--635.
+
+\bibitem{movasati}
+H.~Movasati, \href{https://w3.impa.br/~hossein/myarticles/CurvesFoliationsBook.pdf}
+{\emph{Introduction to Algebraic Curves and Foliations}},
+online text, 10 November 2022, Theorem~3.3.
+
+\bibitem{perko}
+L.~Perko,
+\href{https://doi.org/10.1007/978-1-4613-0003-8}{\emph{Differential
+Equations and Dynamical Systems}}, third ed., Springer, 2001.
+
+\bibitem{prohens}
+R.~Prohens and J.~Torregrosa,
+\href{https://doi.org/10.1088/1361-6544/aae94d}{New lower bounds for
+the Hilbert numbers using reversible centers},
+\emph{Nonlinearity} \textbf{32} (2019), 331--355.
+
+\bibitem{trapezoid}
+L.~N.~Trefethen and J.~A.~C.~Weideman,
+\href{https://doi.org/10.1137/130932132}{The exponentially convergent
+trapezoidal rule},
+\emph{SIAM Rev.} \textbf{56} (2014), 385--458.
+
+\end{thebibliography}
+
+\end{document}

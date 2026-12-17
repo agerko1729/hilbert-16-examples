@@ -1,0 +1,89 @@
+At least 51 hyperbolic limit cycles of the fixed rational quartic
+
+Result
+------
+PKChord.fifty_one in Quartic75/Exterior/PKFiftyOne.lean proves
+
+  (51 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+The theorem has no hypotheses. PKChord.fifty_one_images gives an
+injective family of orbit images with location information. The 44
+cut central cycles from LOW.txt satisfy Chart.ellipse > 0. Seven
+more satisfy Chart.ellipse < 0. In the polynomial plane six of
+these lie in the lower half-plane and one in the upper half-plane.
+All seven have Chart.energy strictly between −3 and 0 at every
+point of the orbit.
+
+These are lower bounds on the count for the same polynomial field.
+The extension constructs its own return sections and does not match
+individual orbits with the witnesses of the conditional results in
+Audit.lean. Of the article's 75, the two earlier lower peak levels,
+six annular cycles and 16 uncut central cycles are outside the
+scope of the present count.
+
+Rechecking
+----------
+Use Lean 4.30.0 and the pinned mathlib v4.30.0. In lean/ run
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditExterior.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The field check compares every digit of the 24 rational inputs.
+AuditExterior.lean checks the explicit lower bound and prints the
+axioms of both results. The only axioms are propext, Classical.choice
+and Quot.sound. The large integer calculations in this extension
+and its dependencies can take substantial time and memory.
+
+The seven peak windows
+----------------------
+The EP modules construct returns in the two exterior peak regions.
+The PK modules supply the seven test intervals. In PKData, b is
+the larger value of Q at a turn of the nominal level, τ = q(1−b)−1
+and ℓ = log τ. The logarithmic height is F = log b + ℓ/m and
+the scalar return label is h = Peak75.F0 − F. PKProbeData specifies
+the two endpoints of each interval by integers b0 in units 2^−1200.
+For orientation, the two endpoint values of exp F round to the
+same number in each row.
+
+  Pair     Component     exp F        Maximum width in ℓ
+   0         upper      0.913405        4 × 10^−52
+   1         lower      0.913404        4 × 10^−52
+   2         lower      0.911887        4 × 10^−52
+   3         lower      0.907715        4 × 10^−52
+   4         lower      0.898627        4 × 10^−58
+   5         lower      0.878504        4 × 10^−65
+   6         lower      0.825466        4 × 10^−84
+
+1. EPNominal proves that the angular integral equals the signed
+   test for each component. The upper contour follows a full
+   level. The lower contour includes a segment of the cut.
+   PKReduction writes N = τ times the test as integrals in a
+   coordinate s with Q = b − (b−a)s²(3−2s), where a is the
+   smaller turn value. The change of variable controls the square
+   roots at the turns. PKWallEq treats the cut and endpoint terms.
+
+2. PKValid and PKTotal turn integer inequalities into bounds on
+   the integrals. They check polynomial approximations on subintervals
+   by bounding the residuals in a differential equation for (Q/b)^m,
+   the two square root identities and the derivatives of proposed
+   primitives. PKResult00 through PKResult61 collect the endpoint
+   evidence. PKAnchor and PKAnalysis control the true turns and
+   contacts throughout each interval and give |N″| ≤ 10^35.
+
+3. The endpoint signs are opposite. PKSecant combines the widths
+   and signs with the bound on |N″| to prove |N′−N| > 10^−43
+   throughout each interval. This difference appears because the
+   derivative of N/τ in ℓ is (N′−N)/τ. PKLabel transfers the
+   estimates to the return label h.
+
+4. EPWindow uses bounds on the normalized displacement and its
+   derivative to prove a unique simple fixed point in each window.
+   EPPhysical identifies forward first returns of the polynomial
+   field. EPImages separates the resulting orbit images by their
+   return points, the half-plane and the sign of Chart.ellipse.
+
+This extension was developed using OpenAI Codex. The article,
+README.txt and the earlier guides describe the mathematical and
+software sources, including the FourCycles project.

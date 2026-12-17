@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,graphicx,xcolor}
+\definecolor{linkteal}{RGB}{5,91,101}
+\usepackage[colorlinks,linkcolor=linkteal,citecolor=linkteal,urlcolor=linkteal]{hyperref}
+\hypersetup{pdftitle={A planar quartic with rational coefficients and at least 75 hyperbolic limit cycles}}
+\geometry{margin=27mm}
+\allowdisplaybreaks
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\title{A planar quartic with rational coefficients\\
+and at least 75 hyperbolic limit cycles}
+% Before submission fill the byline and pdfauthor with the consenting authors.
+\author{}
+\hypersetup{pdfauthor={},pdfkeywords={limit cycle, Hilbert sixteenth problem, slow-fast system, polynomial vector field}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give one planar polynomial vector field of degree four, with
+rational coefficients, and a computer-assisted proof that it has
+at least 75 distinct hyperbolic limit cycles. This gives $H(4)\ge75$
+in the second part of Hilbert's sixteenth problem. In auxiliary
+coordinates a line representing infinity cuts the level curves of
+a first integral built from a circle and an ellipse. The leading displacements on the two sides of the central
+family are negatives of each other. We bracket 22 zeros of one
+and obtain 22 cycles on each side. Between the conics we obtain 15
+more. On central ovals that miss the line the leading term
+vanishes identically. The next term contains half-integer powers of the level offset
+whose coefficients are determined by the part of the oval cut
+off near tangency. We use these coefficients to obtain a further
+16 cycles. We bound the displacements and their first derivatives
+explicitly and give a Lean proof of the lower bound.
+\end{abstract}
+
+\section{Result and strategy}
+\begin{theorem}\label{thm:main}
+The planar vector field \eqref{field75}, with the rational
+data in the ancillary file {\normalfont\ttfamily coefficients.json} and
+$\epsilon=10^{-50\,000\,000}$, is polynomial of total degree four.
+It has at least $75$ distinct hyperbolic limit cycles.
+\end{theorem}
+
+A limit cycle is an isolated periodic orbit. Hyperbolicity here
+means that the derivative of the first return on a transverse
+section differs from one. This derivative is positive for a planar
+flow. We give rational coefficients for a particular value of the
+perturbation parameter and prove hyperbolicity at that value. The table groups the cycles by their nominal
+contours and their positions relative to the line in
+Figure~\ref{fig:contours}.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Limiting contours & Above the line & Below the line & Total\\
+\midrule
+Central ovals divided by the line & 22 & 22 & 44\\
+Annular region with two line segments & 3 & 3 & 6\\
+Disks around the two exterior maxima & 1 & 8 & 9\\
+Uncut central ovals & 16 & 0 & 16\\
+\midrule
+Certified cycles & 42 & 33 & 75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\input{context}
+
+\subsection{Two orders of the return displacement}
+The proof uses a singular perturbation. An auxiliary line
+$L=0$ corresponds to infinity in the polynomial coordinates.
+A trajectory can approach this line, follow it closely and leave
+on the same side. In the limit, a period integral picks up
+contributions both from the level arcs and from the connecting
+segments on the line. The first three rows of the table use
+this integral. We call their contours \emph{exterior} below,
+including those inside the ellipse.
+
+There are two consequences of a vanishing period around every
+uncut central oval. First, the arc and segment integrals above
+and below the line sum to zero, so a simple zero yields
+a cycle on each side. Second, on the uncut ovals one must
+compute the next term of the displacement. Let $s$ be the
+logarithmic level relative to tangency. As $s$ increases
+through zero, the lower arc and segment enclosing a cap
+disappear. The integral around this cap determines the
+half-integer powers in the next term on the uncut side.
+Six perturbation directions, the ratio of the two small
+parameters and the
+geometry tune the integer powers. Together these terms
+approximate a polynomial in $\sqrt{s}$ with sixteen simple
+zeros.
+
+There are two separate verification tasks. One is to bracket
+zeros of the limiting functions and bound their slopes.
+Sections~\ref{sec:fixedlow}--\ref{sec:fulltest} reduce this
+task to certified arithmetic. The other is to estimate the
+error on passing to the actual field. Near the line, small
+errors in position alone give little control of this error
+in the derivative. Section~\ref{sec:exteriorquant} uses a
+variational equation along the path to bound the multiplier.
+Section~\ref{sec:mixbound75} uses analyticity in the parameters
+on the uncut ovals. Section~\ref{sec:proof} combines the results.
+
+\subsection{Exact data}
+Each row of \texttt{monomials.txt} gives a component label and
+$(i,j,a_0,a_1,a_2)$. Its contribution is
+$(a_0+a_1\epsilon+a_2\epsilon^2)X^i Z^j$.
+The decimal strings in the shorter file \texttt{coefficients.json}
+are exact rationals. Rounding them to the displayed approximations
+in the paper can destroy the sign changes. The SHA-256 digest of
+this file as distributed is
+\begin{center}\small\ttfamily
+03fc939d94dda083a793f327e14f0083d85da8abf5c72116df6ea37075f3d19c
+\end{center}
+The verifier expands the field from these data and checks every
+row of the monomial table. Section~\ref{sec:verify} describes
+how to reproduce the computations.
+
+\input{field}
+\input{contour_setup}
+\input{calibration}
+\input{lowcheck}
+\input{low_slope}
+\input{late_slope}
+\input{chords}
+\input{chord_tests}
+\input{chord_slope}
+\input{inner}
+\input{regular}
+\input{fulltest}
+\input{exteriorquant}
+\input{mixbound75}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\label{sec:proof}
+\begin{proof}
+Take $\delta=10^{-50\,000}$. We have
+$\epsilon=\delta^{1000}<\delta^{20}$.
+The geometric inequalities and critical-level gaps for
+Proposition~\ref{prop:exteriorquant} and
+Lemma~\ref{lem:mixbound75} are checked in
+\texttt{lowcheck.py} and \texttt{plane.py}.
+The latter bounds the absolute value of each correction scalar by
+$10^{16}$, each base entry by six, and gives $0<\gamma<1$.
+In $U,W$, the sum of absolute monomial coefficients in both
+components of $\omega$ is at most
+$2(10+30+90)+3\cdot20\cdot4/2+10\cdot52=900$.
+For $\omega_1$ the sum is below $2(1+3+27)10^{16}$.
+Rotation costs at most $2^{k+1}$ on a form of degree $k$,
+so coefficients below $10^{22}$ suffice in both systems. Every exterior interval has
+$|h|>10^{-20608}$. The critical-level gaps exceed $\delta$,
+including the short-chord gaps of more than $10^{-50}$.
+The bounds at the ends apply throughout a bracket by
+monotonicity of the level label.
+
+Write $D(F)=(\mathcal P(F)-F)/\sigma$ and
+$J(F)=I(h)/h$, where $F=\log|h|/m$.
+By \eqref{eq:exteriorC1}, $D$ and $J$ differ by less
+than $\delta$ in value and derivative. Replacing $I/|h|$
+by $J$ for $h<0$ reverses both endpoint signs. All 59
+refined exterior brackets have endpoint magnitudes larger
+than $\delta$, so $D$ has a zero inside each.
+In the ten low and 24 chord brackets the lower bound
+on $|J'|$ exceeds $\delta$. For the other 25 use
+\[
+ |D'(F)|\ \ge\ m|I'(h)|-(m+1)\delta
+                \qquad\text{at any zero of }D.
+\]
+Indeed, $J'=m(I'-J)$ and $|J|<\delta$ there. The bounds
+$10^{-5}$ for eight middle brackets and $4\cdot10^{-15}$
+for seventeen later ones make the right side positive.
+Hence $D'\ne0$ at all selected fixed points.
+
+For the uncut central ovals, \eqref{eq:close16} already
+includes the perturbation error. The sixteen separate windows
+of Section~\ref{sec:fulltest} each give a simple zero of
+$\mathcal P(F)-F$. All these returns traverse an oval once.
+
+On either kind of section the coordinate $F$ is regular.
+A simple zero of $\mathcal P(F)-F$ gives
+$\mathcal P'(F)\ne1$. First returns are local analytic
+diffeomorphisms with positive derivative
+\cite[Sec.~3.4]{perko}. Reversing time replaces the derivative
+at the fixed point by its reciprocal. The orbit is therefore
+hyperbolic for the actual flow. It is also isolated. In one
+time direction the return contracts a small section interval
+toward the fixed point. If another periodic orbit met this interval, it
+would contain a sequence of iterated marks converging to the
+fixed point. By compactness it would contain the fixed point
+itself, contradicting uniqueness of solutions. Flow boxes along the orbit give an open neighborhood
+with the same exclusion property.
+
+Finally, the signs of $K,L$, the single section crossings and
+the distance from the cut separate the closed traversals as
+shown at the end of Section~\ref{sec:exteriorquant}. For the
+uncut central orbits take a common ray. Each is a radial graph
+and meets that ray once. The change of coordinates in
+\eqref{field75} maps each closed orbit diffeomorphically into
+the physical plane and preserves the return multiplier.
+This gives $44+6+9+16=75$ distinct hyperbolic limit cycles.
+\end{proof}
+
+\section{Reproducing the proof}
+\label{sec:verify}
+Extract the source distribution in an empty directory and keep
+it unchanged during verification. From \texttt{anc}, run
+\begin{verbatim}
+python -I -B check.py
+\end{verbatim}
+The implementation uses Python with \texttt{python-flint}
+(version 0.9.0, FLINT 3.6.0 in the test run). It checks exact
+coefficient identities over the rationals and uses Arb and Acb
+ball arithmetic and certified Petras quadrature~\cite{arb,integration}
+for the inequalities. A comparison passes only when the intervals
+are strictly separated for a strict inequality. Root finding
+by Newton iteration serves to propose boxes whose endpoint
+signs are then checked. The verifier uses the bounds proved
+in the text for analytic continuations, limiting contour
+formulas and perturbation errors. No trajectory integration at
+$\epsilon=10^{-50\,000\,000}$ is required.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Optional selector & Arithmetic task\\
+\midrule
+\texttt{--plane} & Expand the field and check the 30 monomial rows.\\
+\texttt{--outer} & Compute the reference and check 59 exterior brackets.\\
+\texttt{--inner} & Evaluate eight columns and check the 16 uncut windows.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lean proof of the lower bound.}
+The Lean~4 project uses mathlib~\cite{lean,mathlib} and adapts
+flow arguments from~\cite{fourlean}. It proves that both components
+of~\eqref{field75} have degree four. The theorem
+\texttt{Full75.seventy\_five} proves the lower bound of 75
+with no hypotheses. It counts distinct orbit images in the
+polynomial plane. Each is isolated and has a forward first
+return to a transverse section with positive derivative different
+from one.
+
+The formal proof constructs its own return sections and checks
+inequalities by integer arithmetic. On the 16 uncut ovals it
+uses a different calculation of the leading nonzero displacement.
+It subtracts two terms with known integrals and approximates a
+primitive of the remaining integrand on six angular intervals.
+Bounds on the residuals control errors in the period and its
+derivative with respect to the level. The cap identity and the
+identification of individual orbits across the two proofs are
+outside the scope of the formalization.
+
+See \texttt{anc/lean/FULL.txt} for the theorem statements, data
+and build instructions. The Lean kernel checks the estimates on
+the proposed coefficients. The proof does not depend on the
+correctness of the numerical programs that generate them.
+
+\paragraph{Use of computational tools.}
+OpenAI Codex was used to develop the construction and proof,
+generate the Python verifier and Lean proof of the main theorem,
+draft the manuscript and carry out internal checks.
+
+\input{references}
+\end{document}

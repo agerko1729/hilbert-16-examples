@@ -1,0 +1,72 @@
+At least 36 hyperbolic limit cycles of the fixed rational quartic
+
+What Lean proves
+----------------
+The theorem DeepChord.thirty_six in Quartic75/Deep/DPThirtySix.lean
+has no hypotheses. Its statement is
+
+  (36 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+The theorem DeepChord.thirty_six_images exhibits an injective
+family of 36 periodic orbit images of that field. Each is isolated
+among periodic orbits and has a transverse forward first return of
+positive derivative different from one.
+
+The first seventeen pairs are described in LATE.txt and the guides
+to the preceding extensions. The additional pair comes from the
+central level near t = 0.642263 in the paper's coordinate t. Its
+left and right contacts are near -0.116739 and 0.539389. The
+rotated coordinate U changes sign between them and W stays
+negative on the arc used in the chord integral. Along this arc
+the value of the ellipse polynomial K when U vanishes is about
+1.61 × 10^(-115). Call this value τ.
+
+Where the small factor matters
+------------------------------
+The test N(ℓ), with ℓ = log τ, is the limiting central test
+multiplied by τ. Its values at the endpoints of the new interval
+are of order 10^(-159). To use the secant slope we control the
+variation of the derivative on the whole interval.
+
+1. DPAnchor proves the geometry on that interval from checks at
+   the two endpoints. DPContact and DPContactX retain a factor K
+   in the bounds for the first two derivatives of each contact.
+   Multiplying K by the corresponding marker J gives exactly τ.
+
+2. DPArc and DPIntegral bound the second derivative of the
+   normalized arc integral by 10^28 τ. DPWallInt uses a logarithmic
+   majorant up to the contact close to the ellipse. DPEdge bounds
+   the derivatives of the moving endpoint terms. DPWall bounds
+   the second derivative of the normalized wall term by 10^27 τ.
+
+3. DPBatch, DPProbeData and DPResult files check the input
+   inequalities and polynomial residuals in the Lean kernel.
+   Each endpoint uses 71 arc panels and one wall polynomial.
+   DPPanel and DPWallCheck each bound their integral error by
+   10^11 times the tolerance 10^(-186). DPTotal gives opposite
+   signs of magnitude greater than 10^(-160) on an interval
+   of width at most 10^(-38) in ℓ.
+
+4. DPLabel transfers the slope bound to the energy deficit used
+   by the return maps. It also proves separation from the earlier
+   seventeen windows. The general counting result is in
+   Quartic75/Center/CCNominalCount.lean.
+
+This work uses the fixed inputs in coefficients.json. Its witnesses
+use different narrowed intervals from those of the article. The
+bounds of 36 and 75 cannot be added. The Lean statements for all
+75 cycles in Audit.lean still have hypotheses.
+
+Checking and attribution
+------------------------
+Use the pinned Lean 4.30.0 and mathlib v4.30.0. In lean/ run
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditDeep.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The audit checks the type of the count and prints the axioms.
+This extension was developed using OpenAI Codex. For mathematical
+and software sources see README.txt, the earlier extension guides
+and the article.

@@ -1,0 +1,85 @@
+Verification materials for the two quartic papers
+=================================================
+
+All numerical inputs and verification scripts are in the two ancillary
+directories. Both papers concern the same fixed rational field. The
+specification uses epsilon = 10^(-50000000) exactly. Read the decimal
+strings as rationals. Floating-point conversion changes the example.
+
+To run the numerical checks for BOTH papers, enter companion/anc and run
+
+    python -I -B check_all.py
+
+Expect "14 full commands passed". The script checks its input manifest
+before and after running. The analytic proof of the upper bound requires
+the companion article and its ancillary notes. Section 8 maps the notes
+to the computations. The result for nearby fields gives no explicit
+radius. To check the lower bound alone, enter main/anc and run
+
+    python -I -B check.py
+
+Use Python with python-flint importable in isolated mode. The recorded
+versions are Python 3.14.3 and python-flint 0.9.0. Do not disable
+assertions. Neither numerical command rebuilds the Lean proof.
+
+Lean
+----
+
+The simplest route is the separate quartic75-full.zip, with 1,413 Lean
+source files, the complete tables and the pinned build inputs. Extract
+it into its own directory and follow lean/FULL.txt. The project uses
+Lean 4.30.0. The toolchain and the third-party libraries are external
+dependencies. Allow several hours and substantial memory for a fresh
+build. Lean verifies the degree and the lower bound of 75 disjoint
+hyperbolic limit cycles of the fixed field. The upper bound and the
+neighborhood statement do not have Lean proofs.
+
+Alternatively, reconstruct the same Lean code in a scratch copy of
+main/anc using the compact source listings shipped here. Follow
+main/anc/README.txt. For an independent comparison of the Lean field
+and the rational monomial table, run compare_field.py after read_lean.py.
+
+Optional cross-checks
+---------------------
+
+From main/anc, run
+
+    python -I -B period_crosscheck.py --anc .
+
+From companion/anc/Next106/global/rest, run
+
+    python -I -B review.py
+
+These are internal consistency checks. The directory names After75 and
+Next106 in the companion materials preserve the locations used by the
+proof and the scripts. Only files relevant to the two manuscripts are
+included. No claim about a quartic with 106 cycles is made.
+
+Optional design code and figures
+--------------------------------
+
+Make a scratch copy of optional/ before running any of its scripts.
+The files under Fixed75, Twist and Alien document how the coefficients
+were selected. The solvers write or replace JSON files. The proof uses
+the distributed coefficients as fixed inputs and never calls these
+solvers. Solver output must not replace the certified coefficient file.
+
+The illustrations are already in the manuscript source ZIPs. To redraw
+them in the scratch copy, use Python with SciPy, PyMuPDF and pypdf
+installed and run the following from optional/.
+
+    python -B Paper75/dev/figure.py
+    python -B Exact75/figure.py
+
+The first script writes Paper75/arxiv/contours.pdf and a PNG preview.
+The second writes Exact75/regions.pdf. These drawings are illustrative.
+
+Manuscript sources
+------------------
+
+To restore the original directory layout, extract main-source.zip
+into main/ and companion-source.zip into companion/. Build main.tex
+in each directory separately using pdfLaTeX twice or Tectonic.
+The complete verification files remain under each article's anc/.
+The SHA256SUMS.txt file records the unmodified contents of this ZIP
+before any regeneration, apart from the manifest itself.

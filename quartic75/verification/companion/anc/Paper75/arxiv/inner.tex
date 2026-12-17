@@ -1,0 +1,291 @@
+\section{How the cap determines the fractional powers}
+\label{sec:cap}
+Keep the conics centered and put $s=f-f_\tau$ on central ovals.
+For $s<0$ near zero the upper contour integral is
+\[
+ C(s)=I_+(h)/h=\sum_{p\ge1}c_{2p+1}(-s)^{p+1/2}.
+\]
+It is the negative of the integral of $\psi$ around the lower cap.
+For $s>0$ the full oval stays above the cut. Define
+\[
+ B(s)=\left.\partial_\epsilon\right|_0
+     \oint_{f_\epsilon=f_\tau+s}
+       \big(\psi+\epsilon b\,dx/(QK)\big).
+\]
+
+\begin{lemma}[Cap identity]\label{lem:cap}
+There is a function $\mathcal D$ real analytic at zero such that,
+for small $s>0$,
+\begin{equation}\label{frac}
+ B(s)=\mathcal D(s)+\pi\sum_{p\ge1}(-1)^p(p+1/2)c_{2p+1}s^{p-1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Near contact use coordinates $\zeta,s$ with
+$\zeta=\operatorname{sign}(x-x_\tau)\sqrt{f_\tau-f(x,-d)}$.
+The maximum on the cut is nondegenerate, so $\zeta$ is analytic
+with positive derivative. Also $f_y>0$ at contact by concavity
+and $f(0,0)>f_\tau$. Thus the coordinates preserve orientation
+and $L=(s+\zeta^2)\Lambda(\zeta,s)$ with $\Lambda$ analytic and
+positive. Write $d\psi=F(\zeta,s)\,d\zeta\wedge ds$. For $s<0$,
+Stokes' theorem gives
+\[
+ C(s)=-\int_{-\sqrt{-s}}^{\sqrt{-s}}\int_s^{-\zeta^2}
+              F(\zeta,v)\,dv\,d\zeta,
+ \qquad C'(s)=\int_{-\sqrt{-s}}^{\sqrt{-s}}F(\zeta,s)\,d\zeta .
+\]
+If $F_e$ is the even part in $\zeta$, write
+$\int_0^\zeta F_e(t,s)\,dt=\zeta\,\mathcal A(\zeta^2,s)$ with
+$\mathcal A$ analytic. Then $C'(s)=2\sqrt{-s}\,\mathcal A(-s,s)$.
+
+For $s>0$ the oval moves to first order by $-V\log L$,
+up to a tangent vector, where $df(V)=1$. Differentiation of
+the integral on the closed oval gives the motion term
+$-\oint\log L\,\iota_V d\psi$. The explicit $b\,dx/(QK)$ term
+integrates to zero by the half-turn. On the lower arc take
+$V=\partial_s$ and note that $\zeta$ increases. For fixed
+small $a>0$, the contribution from $\log\Lambda$ on
+$|\zeta|\le a$ is analytic in $s$ at zero. The rest of the
+oval stays away from $L=0$ and has analytic moving endpoints.
+Thus up to analytic terms $B(s)$ equals
+$\int_{-a}^a \log(\zeta^2+s) F_e(\zeta,s)\,d\zeta$.
+Integration by parts gives an analytic boundary term and
+\[
+ -2\int_{-a}^a\frac{\zeta^2\mathcal A(\zeta^2,s)}
+                         {\zeta^2+s}\,d\zeta .
+\]
+Subtracting the numerator's value at $\zeta^2=-s$ gives
+an analytic divided difference. The remaining integral is
+\[
+ 2s\,\mathcal A(-s,s)\int_{-a}^a\frac{d\zeta}{\zeta^2+s}
+   =\big(2\pi\sqrt{s}-4\sqrt{s}\arctan(\sqrt{s}/a)\big)
+       \mathcal A(-s,s).
+\]
+The arctangent term is analytic in $s$. Expanding
+$2\mathcal A(-s,s)$ using $C'(s)/\sqrt{-s}$ on the negative
+side gives \eqref{frac} on the positive side.
+\end{proof}
+
+\section{The normalized return on full ovals}
+\label{sec:ordinary75}
+On a regular compact band of full central ovals with $s>0$,
+the change in the starred energy $f_\epsilon^*$ divided by
+$\sigma\epsilon$ tends to
+\begin{equation}\label{mix}
+            M(s)=B(s)+\sum_{j=1}^6 y_j F_j(s)+\gamma H(s).
+\end{equation}
+The $F_j$ are the derivatives of the uncut full period
+$\oint\omega/(QK)$ using the six controls in
+\texttt{regular.py}. Section~\ref{sec:controls}
+gives them explicitly. The function $H$ is the second order
+coefficient in $\sigma$ of the uncut displacement.
+All seven functions are analytic across tangency because
+their calculation uses full ovals with the cut omitted.
+Treat $\sigma,\epsilon$ as independent for this expansion.
+There is no pure $\epsilon$ term of any order since the
+starred energy is conserved at $\sigma=0$. To second
+order the displacement is
+\[
+ \sigma\epsilon\Big(B+\sum_{j=1}^6 y_j F_j\Big)+\sigma^2 H .
+\]
+To see this, expand the analytic return at $\sigma=0$,
+keeping all starred data and $\epsilon$ fixed at first.
+The linear coefficient there is the integral of the numerator of
+$\Theta$ in \eqref{id} divided by $QK^*$ on the integrable oval.
+At $\epsilon=0$ this coefficient is identically zero.
+Differentiating it in $\epsilon$ at zero gives
+$B+\sum_{j=1}^6 y_j F_j$. In particular a first-order change of
+section or level label has no effect. Substitution of
+$\sigma=\epsilon\gamma$ gives the remaining term.
+Lemma~\ref{lem:mixbound75} below quantifies this expansion.
+
+\subsection*{Full periods and the analytic part of the cut term}
+
+Row $j$ of the table computed by \texttt{periods.columns} encloses
+\begin{equation}\label{eq:columns}
+ [s^j]\,\frac{1}{2\pi}\big(F_1(s),\ldots,F_6(s),H(s),\mathcal D(s)\big).
+\end{equation}
+Here $[s^j]$ extracts a Taylor coefficient at zero. The last column
+uses only the analytic part of $B$. The other powers of $s$
+come from Lemma~\ref{lem:cap}.
+
+Put $\nu=1/m$, $U=\sqrt z\cos\theta$, $W=\sqrt z\sin\theta$,
+$x=cU+eW$, $y=cW-eU$, and
+\[
+ J=p\cos^2\theta+q\sin^2\theta,\qquad Q=1-z,\qquad K=1-Jz.
+\]
+Use $f=\log Q+\nu\log K$ on the central ovals and solve this
+equation for $z=z(f,\theta)$. Subscripts $f,\theta$ mean
+differentiation holding the other coordinate fixed. Write
+$\mu=n\,d\theta+u\,df$, and let angle brackets denote the angular
+mean. We have $\langle n\rangle=0$ by the full-oval identity.
+For a periodic function $g$ of zero mean, let $\mathfrak p g$
+be its periodic primitive in $\theta$ with zero mean. Put
+$u_*=u-\mathfrak p n_f$.
+
+The first four columns are the means of
+\[
+ z/Q,\qquad z/(QK),\qquad z^2/(QK),\qquad UW_\theta/(QK).
+\]
+For the next two use respectively $(P,\eta)=(U,dW)$ and $(W,-dU)$.
+Write $\eta/(QK)=n_1\,d\theta+u_1\,df$. Each column is
+\[
+ \left\langle -(n_1+\nu\partial_f n_1)P/K
+                      -\nu u_1\partial_\theta(P/K)\right\rangle .
+\]
+In fact the replacement $K\mapsto K+\lambda P$ moves the old
+level coordinate by $-\lambda\nu P/K$ to first order.
+The direct variation of the denominator gives $-n_1P/K$.
+
+
+For the seventh column we have
+\[
+   \mu=d(\mathfrak p n)+u_*\,df,\qquad
+   H=\oint u_*\,\mu=2\pi\langle n\,u_*\rangle .
+\]
+This is the second step of Fran\c{c}oise's algorithm~\cite{francoise}
+on the regular annulus. To check the sign directly, at $\epsilon=0$
+write the equation as $df/d\theta=\sigma n/(1-\sigma u)$.
+The first variation of $f$ is $\mathfrak p n$ plus a constant.
+Thus $H/(2\pi)=\langle n\,u+n_f\,\mathfrak p n\rangle$ since
+$\langle n_f\rangle=0$. Integration by parts gives the stated formula.
+
+To obtain the last column, first compute $B$ for $s>0$.
+With $\ell=L_\theta/L$ we have
+\begin{equation}\label{eq:finiteb}
+ \frac{B(s)}{2\pi}=\langle -\ell(u_*-\tau)\rangle .
+\end{equation}
+Here $f=f_\tau+s$ and $\tau=T/(QK)$. The moving oval changes
+$f$ by $-\epsilon\log L$ to first order. Differentiating the
+integral of $\psi=n\,d\theta+(u-\tau)\,df$
+gives the mean of $-n_f\log L-(u-\tau)\ell$, which yields
+\eqref{eq:finiteb} by parts. The integral from $b(x)\,dx/(QK)$
+vanishes by the half-turn.
+
+Let $A_\pm(s)$ be the means in \eqref{eq:finiteb} taken at
+$\operatorname{Im}\theta=\pm0.19$. We claim that
+\begin{equation}\label{eq:shifted}
+ \frac{\mathcal D(s)}{2\pi}=\frac{A_+(s)+A_-(s)}{2},
+ \qquad A_-(s)=\overline{A_+(\overline{s})}.
+\end{equation}
+This average is holomorphic in $s$ and each of its Taylor
+coefficients is the real part of the corresponding coefficient
+of $A_+(s)$.
+
+The bounds below show that $n,u,\tau$ extend holomorphically
+to $|\operatorname{Im}\theta|\le0.30$, $|s|\le10^{-5}$.
+The identity $\langle n_f\rangle=0$ continues to complex $s$.
+Consequently $\mathfrak p n_f$ extends periodically in $\theta$,
+with its zero mean preserved under horizontal contour shifts.
+The first seven column means are unchanged by these shifts.
+The bounds also show that $L$ has exactly two zeros per period
+in this strip, both in $|\operatorname{Im}\theta|<0.08$,
+counting multiplicity. Thus $A_\pm$ are holomorphic, and
+conjugation gives the second identity in \eqref{eq:shifted}.
+
+At $s=0$ the two zeros coincide at contact. For small real
+$s>0$ they have contact coordinates $\zeta=\pm i\sqrt{s}$.
+On the line $d\theta/dx=d/(x^2+d^2)>0$ near contact.
+The two angles $\theta_\pm(s)$ are therefore conjugate
+and interchanged by negating $\sqrt{s}$ in their convergent
+series. At either simple zero of $L$, the residue of $\ell$
+is one. Shifting the real contour upward gives
+\[
+ \frac{B(s)}{2\pi}
+   = A_+(s)-i(u_*-\tau)(\theta_+(s),f_\tau+s).
+\]
+The real part of the residue term is odd in $\sqrt{s}$ by
+conjugation. Taking the even powers of $\sqrt{s}$ and
+using \eqref{frac} proves the first identity in \eqref{eq:shifted}.
+
+\subsection*{Complex domain and quadrature error}
+
+The script \texttt{periods.py} uses the tangency height
+$f_\tau$ computed at the certified abscissa of
+Section~\ref{sec:fixedchords75}.
+
+On $|\operatorname{Im}\theta|\le 0.30$, $|s|\le10^{-5}$,
+we use the disc $|z-0.0665|\le0.0036$. Put
+$J_0=q+(q-p)\sinh^2(0.30)$. Then $|J|\le J_0<14$.
+The script checks $1-0.0701J_0>0.04$ and $\nu J_0/0.04<1/2$.
+Thus $\operatorname{Re} K>0.04$, $|K|<2$ and
+$|\log K+1.25|<2.54$ by the rectangle bounds on the real and
+imaginary parts of the principal logarithm.
+With $a_0=\exp(f_\tau+1.25\nu)$ the script checks
+\[
+ |1-a_0-0.0665|+a_0\big(\exp(10^{-5}+2.54\nu)-1\big)
+                 <0.0036 .
+\]
+Consequently $\Phi(z)=1-\exp(f_\tau+s-\nu\log K)$ maps the
+disc into itself. Since $|1-\Phi(z)|<1$,
+$|\Phi'(z)|\le\nu J_0/0.04<1/2$. The unique fixed point is
+holomorphic and periodic in the strip. For any trial point
+$\widehat z$ in the disc the error is at most
+$r=2|\Phi(\widehat z)-\widehat z|$.
+
+For the zero count put $\alpha=\arctan(e/c)$ and
+$L_*=d(1+\sin(\theta-\alpha))$.
+At $\theta=t+ih$,
+$|L_*|=d(\cosh h+\sin(t-\alpha))$.
+Also $\operatorname{Re}\sqrt z>0.25$ and $d>0.25$, so
+\[
+ |L-L_*|\le 2\cosh h\big(|\widehat z-d^2|+r\big).
+\]
+For $h=0.08,0.30$ the script covers $0\le t\le 2\pi$
+by 2048 equal intervals and checks
+$|L_*|-2\cosh h(|\widehat z-d^2|+r)>10^{-4}$ on each.
+The residual is enclosed for the entire interval of angles
+and the full disc of offsets. Conjugation gives the same
+estimates at the two negative heights. Rouch\'e's theorem
+on each periodic strip, equivalently on its exponential
+annulus, gives the claimed zero counts. By the maximum modulus
+principle for $1/L$, $|L|>10^{-4}$ throughout
+$0.08\le\operatorname{Im}\theta\le0.30$.
+
+Here are sufficient uniform bounds for the quadrature. We have
+$|Q|>0.9$, $|U|,|W|<0.3$, $|J_\theta|<30$, $|z_f|<2$
+by the contraction, and
+$|z_\theta|=|\nu z_f z J_\theta/K|<0.15$.
+It follows that $|U_\theta|,|W_\theta|<1$,
+$|U_f|,|W_f|<5$, $|K_\theta|<6$ and $|K_f|<28$.
+All eleven input coefficients of $\omega,T$ have absolute value
+below six. Substitution gives
+$|n|,|u|,|n_1|,|u_1|,|\tau|,|\ell|<10^5$ on the shifted strip.
+On $|s|\le 5\cdot10^{-6}$ the $f$ derivatives of $n,n_1$
+are bounded by $2\cdot10^{10}$ by Cauchy's inequality.
+Thus with $M=10^{12}$ each of the first six integrands has
+modulus below $M^2$, and each individual factor in the products
+$n\,u$, $\ell(u-\tau)$, $n\,\mathfrak p n_f$ and
+$\ell\,\mathfrak p n_f$ is bounded by $M$ before taking primitives.
+
+We use the periodic trapezoidal rule~\cite{trapezoid}. Take $N=10240$ equally spaced nodes on the shifted contour.
+To form $\mathfrak p n_f$ at the nodes, take the discrete Fourier
+transform, delete the constant mode, divide each remaining mode
+by $ik$ in the range $-N/2<k\le N/2$, and invert the transform.
+Let $r_0=\exp(-0.11)$. A factor bounded by $M$ has Fourier
+coefficients at most $Mr_0^{|k|}$ on this contour.
+In a mean of the product of two factors, with the primitive
+applied to one, the discrete and exact contributions of a
+frequency pair $(j,k)$ agree if $|j|+|k|<N$. Indeed an alias
+in the mean requires $j+k$ to be a nonzero multiple of $N$,
+and if $j+k=0$ both indices in this range are strictly below
+$N/2$ in absolute value. For the other pairs the error is at
+most $2M^2 r_0^{|j|+|k|}$ per pair. There are $4a$ pairs
+with $|j|+|k|=a>0$. For a single integrand bounded by $M^2$
+the mean error is at most $2M^2 r_0^N/(1-r_0^N)$.
+Summing these bounds and applying Cauchy's inequality in $s$
+gives the following error allowance for each column at degree $j$,
+\[
+              100N M^2\,\frac{r_0^N}{(1-r_0)^2}\,200000^j .
+\]
+
+At each node the script encloses $z$ at $s=0$ with the
+residual bound above. Its coefficients through degree twelve
+follow successively from
+\[
+ [1+\nu J-(1+\nu)Jz]\,z_f=-(1-z)(1-Jz).
+\]
+All subsequent evaluations, including the discrete transforms,
+use ball arithmetic. The script adds the quadrature error
+to the real part of each coefficient through degree eleven.

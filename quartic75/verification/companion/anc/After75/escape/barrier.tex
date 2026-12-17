@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=26mm}
+\newtheorem{proposition}{Proposition}
+\title{Confinement of all periodic orbits of the fixed quartic}
+\author{}\date{}
+\begin{document}\maketitle
+This search note uses the notation and the exact rational inputs of
+\emph{A planar quartic with rational coefficients and at least 75
+hyperbolic limit cycles}. It concerns the actual perturbed field,
+including periodic orbits that may have escaped the displacement tests.
+No upper bound on their number is implied.
+
+\begin{proposition}
+Every periodic orbit of that field stays in one open half-plane
+$Z>0$ or $Z<0$ and satisfies, at all times,
+\[
+              X^2+(1-dZ)^2 < (1+2\cdot10^9\epsilon)Z^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+For $Z\ne0$ put $v=(x,y)=(X/Z,1/Z-d)$, $r=|v|$,
+$S=(0,d)$ and $V=v+S=(x,L)$. All norms of vectors below are
+Euclidean. Write $\rho=\omega+\epsilon\omega_1+\epsilon b\,dx$
+and $H=QK^*-\sigma T$. The one-form of the field is
+\[
+   \alpha=K^*dQ+\nu Q\,dK^* +\epsilon H\,dL/L-\sigma\rho .
+\]
+In the physical time of the polynomial system
+$\dot X=-Z^4D$ where $D=\alpha(V)$.
+We first claim that throughout $r\ge1$
+\[
+                    D>.02 r^4 .
+\]
+Indeed $1.025<p<q<13$, $0<d<.26$, $m>700$,
+$0<\sigma<\epsilon<10^{-30}$. The linear shift
+$K_1=(K^*-K)/\epsilon$ has gradient of norm $<2\cdot10^{16}$.
+Hence $.02 r^2<-K^*<14r^2$ and $dQ(V)\le-1.48 r^2$.
+Use the quadratic norm $a(v)=(pU^2+qW^2)^{1/2}$.
+Since $a(v)>r$ and $a(S)<.26\sqrt{13}<.94$,
+\[
+ dK(V)\le-2a(v)(a(v)-a(S))\le-.12 r^2 .
+\]
+The shift preserves strict negativity. Both $\nu Q\,dK^*(V)$
+and $\epsilon QK^*$ are nonnegative. By Section~2 and the proof of Theorem~1 in the paper,
+the sum of the absolute coefficients of $\omega$ in rotated
+coordinates is bounded by $900$, and that of $\omega_1$
+by $10^{18}$. The homogeneous degree-four part of $\omega$
+annihilates $v$ and $\omega_1$ has degree at most three. Thus
+$|\omega(V)|\le 900(1+d)r^4$ and
+$|\omega_1(V)|\le10^{18}(1+d)r^4$. Since
+$xb+T=t_0+t_1x+t_3x^3$, we have $|xb+T|\le18 r^3$.
+Consequently
+\[
+ D\ge 1.48\cdot.02r^4-2000\epsilon r^4>.02r^4.
+\]
+Taking limits in polynomial coordinates gives
+$\dot X\le-.02(X^2+1)^2$ on $Z=0$.
+
+For $r\ge1$ set
+\[
+ B=(r^2-1)(-K^*)^\nu,\qquad
+ b_0(X)=\epsilon(10^9-10^8\arctan|X|).
+\]
+We prove that the set $r\ge1$, $B\ge b_0(X)$, together with the whole
+line $Z=0$, cannot meet a periodic orbit. Near any finite point
+of $Z=0$ one has $r\to\infty$ and $B\to\infty$, so points of
+this line are interior points of the set. Every finite boundary
+point therefore satisfies $B=b_0(X)$, $r>1$.
+
+On this boundary $(-K^*)^\nu>1/2$ since $-K^*>.02$.
+It follows that $r^2-1<2\cdot10^9\epsilon$ and $r<1.001$.
+Now $(-K^*)^\nu<2$ and $\arctan|X|<2$ give
+$r^2-1>4\cdot10^8\epsilon$. Hence $0<H<1$, using
+$.02<-K^*<15$ and $|T|<30$. Moreover
+\[
+ \nabla B=(-K^*)^\nu
+        \left(2v+\nu (r^2-1)\frac{\nabla K^*}{K^*}\right),
+ \qquad |\nabla B|<5 ,
+\]
+since $|\nabla K^*|<30$. Also $|\rho|<1000$. For $|X|\ge1$,
+$|L|\le|x|$ and consequently $|x|>1/4$, as otherwise
+$|y|<.51$ and $r<1$. Thus $B_x$ has the sign of $x$ there.
+
+Along solutions, $X$ is a regular coordinate in this set.
+The first two terms of $\alpha$ sum to $QK^*dB/B$ for $r>1$.
+Using $(\dot x,\dot y)=Z^2(-\alpha_y,\alpha_x)$ gives
+\[
+ \frac{dB}{dX}
+    =\frac{\epsilon L H B_x
+          +\sigma L^2(\rho_x B_y-\rho_y B_x)}{D}.
+\]
+Here subscripts on $\rho$ denote its coefficients. At a
+boundary point with $|X|\ge1$ the first term gives a
+nonnegative contribution to $dB/d|X|$. For $|X|\le1$
+its absolute contribution multiplied by $1+X^2$
+is at most $2\epsilon\cdot2\cdot5/.02=1000\epsilon$.
+For the other term use $L^2(1+X^2)=|V|^2<4$ everywhere
+on the boundary. Thus, in the direction of increasing $|X|$,
+\[
+ (1+X^2)\frac{d(B-b_0)}{d|X|}
+       \ge (10^8-1000-4\cdot1000\cdot5/.02)\epsilon>0 .
+\]
+At $X=0$ this applies to either outward one-sided derivative.
+
+At any point of a hypothetical periodic orbit in the set,
+choose the time direction making $|X|$ increase. As long as
+the orbit stays in the set, $X$ moves strictly in the same
+direction. The strict boundary inequality prevents a first
+exit. Hence $|X|$ increases for an entire period, a
+contradiction. This excludes $Z=0$. At any remaining point
+with $r\ge1$ we have $B<b_0\le10^9\epsilon$ and
+$(-K^*)^\nu>1/2$, giving the asserted bound.
+\end{proof}
+\input{clearance}
+\end{document}

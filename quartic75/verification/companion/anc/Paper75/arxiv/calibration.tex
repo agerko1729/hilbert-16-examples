@@ -1,0 +1,72 @@
+\section{Computing the upper reference from rational data}
+
+Write $L_0=1-1/p$, $A=1-1/q$, $V=1-d^2$. On $y=-d$ we have
+$U=cx+ed$, $W=ex-cd$, $Q=V-x^2$ and $K=-ax^2+2bx+f_0$,
+where
+\[
+ a=pc^2+qe^2,\qquad b=(q-p)ced,\qquad
+ f_0=1-(pe^2+qc^2)d^2 .
+\]
+Thus our two abscissas are $x_p=(b+\sqrt{b^2+af_0})/a$ and
+$x_m=(b-\sqrt{b^2+af_0})/a$. This calculation uses the rational
+parameters directly, with $c^2+e^2=1$ imposed exactly.
+
+For either abscissa $x$ put $r=Q(x)/A$, $k=L_0/A$ and
+\[
+ J_j(z)=\int_0^1\big[z+(r-z)t^2\big]^{j-1}\,dt .
+\]
+Assume $0<k<r<1$, $m>0$ and $\cos(\pi m)\ne0$. Define
+\[
+ C_m=\sqrt{\pi}\,\Gamma(m)/\Gamma(m+1/2),\qquad s=1/2-m.
+\]
+Then the two moments needed at $x$ are
+\begin{align*}
+ J_m(k)&=\frac{k^{-s}}{2\sqrt{r-k}}
+          \big[C_m\tan(\pi m)-\mathrm B_{k/r}(s,1/2)\big],\\
+ J_m(1)&=\frac{\mathrm B_{1-r}(1/2,m)}{2\sqrt{1-r}}.
+\end{align*}
+Here $\mathrm B_z$ denotes the lower incomplete beta function with
+analytic continuation in its parameters. Indeed, substituting
+$u=k/(k+(r-k)t^2)$ in the first integral gives the factor
+$k^{-s}/(2\sqrt{r-k})$ times
+$\int_{k/r}^1 u^{s-1}(1-u)^{-1/2}\,du$.
+For $0<m<1/2$ this integral is a difference of beta functions,
+and Euler's reflection formula gives
+$\mathrm B(s,1/2)=C_m\tan(\pi m)$. The integral from $k/r$ to $1$
+is entire in $s$, so the difference continues to the stated $m$.
+The second formula follows by substituting $u=(1-r)t^2$.
+For $r<1/2$ we use $C_m-\mathrm B_r(m,1/2)$ in its numerator.
+Integration of the derivative of $t[z+(r-z)t^2]^m$ gives
+\[
+ (2m+1)J_{m+1}(z)=r^m+2mzJ_m(z).
+\]
+
+Write $(v,b_1)=(J_m(k),J_{m+1}(k))$ and
+$(w,b_2)=(J_m(1),J_{m+1}(1))$. The coefficient vector is
+\[
+ P=(A_{1,0},A_{1,1},A_{1,2},A_{2,0},A_{2,1},A_{2,2},
+ G,t_0,t_1,t_3,t_5).
+\]
+The normalized upper reference $\mathcal B_+/A^{m-1}$ equals
+$R\cdot P$, where $R=H(x_p)-H(x_m)$ and $H$ is the row vector
+\[
+ H(x)=\big(-Wv,-WAb_1,-WL_0Ab_1,Uw,UAb_2,UA^2b_2,0,
+             r^{m-1}(1,x,x^3,x^5)/m\big).
+\]
+Indeed, on $K=0$ the coefficients of $dW$ and $-dU$ in $\omega$
+reduce respectively to $A_{1,0}+(A_{1,1}+L_0 A_{1,2})Q$ and
+$A_{2,0}+(A_{2,1}+A A_{2,2})Q$. Their primitives weighted by
+$(Q/A)^{m-1}$ are obtained by integrating each coordinate from
+zero. The arc runs from $x_p$ to $x_m$ and the last four entries
+give the oppositely oriented wall term.
+
+\paragraph{The numerical certificate.}
+The function \texttt{reference} in \texttt{check.py} sets
+the working precision to 19,000 decimal digits before converting
+any coefficients to balls. It uses \texttt{calibration.py} to
+enclose $R$ and evaluates $R\cdot P$ with these same
+ball-arithmetic operations. The resulting interval lies
+strictly between $-1.01\cdot10^{-16000}$ and
+$-.99\cdot10^{-16000}$. The entry $A_{2,0}$ has
+16,010 decimal places. The check needs only this interval,
+regardless of how the entries were chosen.

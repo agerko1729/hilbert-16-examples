@@ -1,0 +1,2 @@
+# Preserve the mixed line endings covered by the source and input digests.
+quartic75/** -text

@@ -1,0 +1,88 @@
+At least 59 hyperbolic limit cycles of the fixed rational quartic
+
+Result
+------
+PeakEarly.fifty_nine in Quartic75/Exterior/PEFiftyNine.lean proves
+
+  (59 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+The theorem has no hypotheses. PeakEarly.fifty_nine_images gives
+an injective family of orbit images in the polynomial plane.
+The count comprises 44 cut central cycles, three from each
+exterior half-annulus and nine in the peak regions. Eight
+of the peak cycles are in the lower half-plane and one is in
+the upper half-plane.
+
+The last two lower peak windows bring the exterior count to
+15. See LOW.txt, EXTERIOR.txt and ANNULUS.txt for the earlier
+groups. The article's 16 uncut central cycles remain outside
+the unconditional Lean count in this release. The theorem
+does not identify individual orbits with the witnesses of
+the conditional results in Audit.lean.
+
+Rechecking
+----------
+Use Lean 4.30.0 and the pinned mathlib v4.30.0. In lean/ run
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditPeak.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+AuditPeak.lean checks the explicit lower bound and prints
+the axioms of both results. The only axioms are propext,
+Classical.choice and Quot.sound. The field check compares
+every digit of the 24 rational inputs. The large integer
+calculations in the proof can take substantial time and memory.
+
+Two more levels of the lower peak
+---------------------------------
+The contour test is the one from EPNominal, evaluated at the
+return label h = Peak75.F0 − F. In PEProbeData, the integer
+l0 gives the left contact abscissa x in units 2^−1200.
+The corresponding level is F = log Q(x) + log(−K(x))/m.
+The two pairs of contacts give intervals of width at most
+10^−38 in F. For orientation, the endpoint values of exp F
+round to the same number in each pair.
+
+    Pair     exp F            Signs in order of increasing F
+     0       0.114283626142        −  +
+     1       0.634596314226        +  −
+
+1. PEContact locates the nominal turns and both intersections
+   with the cut. The right contact is within 10^−85 of the
+   left intersection of the ellipse with the cut. The larger
+   turn value of Q is within 10^−100 of its maximum on the
+   ellipse. Separating the ellipse contribution simplifies the
+   estimates in this region.
+
+2. PEReduction decomposes the test into a body term, a wall
+   integral with an endpoint contribution, a shift, a crest
+   term and the reference from LOW.txt. PERegular cancels
+   the pole of the wall integrand at the ellipse. PEWall
+   approximates the combined wall and shift terms to within
+   10^−50, and PECrest estimates the error in replacing the
+   crest term by a fixed integral. PEReference bounds the
+   absolute reference contribution by 10^−60.
+
+3. PEPanelData specifies the polynomials' residual conditions
+   on subintervals. PEScore bounds the error of a combination
+   of the resulting integral estimates by 10^−43. PEResult00,
+   PEResult01, PEResult10 and PEResult11 supply the four
+   signed tests, each of absolute value greater than 10^−42.
+
+4. PEVariation estimates the derivative using the body term
+   and the regular wall approximation. Its variation on each
+   interval is at most 10^−4. The endpoint secant has absolute
+   slope greater than 2 × 10^−4. PELabel concludes that the
+   absolute derivative exceeds 10^−4 throughout each interval.
+
+PECount joins the two new windows, where h > 0.15, to the
+six lower peak windows of EXTERIOR.txt, where h < 0.15.
+The established first return and separation theorems apply
+to the enlarged list. PEFiftyNine supplies the complete
+evidence to those theorems.
+
+This extension was developed using OpenAI Codex. The article,
+README.txt and the earlier guides describe the mathematical
+and software sources, including the FourCycles project.

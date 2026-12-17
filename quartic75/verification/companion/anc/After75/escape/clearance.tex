@@ -1,0 +1,291 @@
+\section*{Separation from the circle and the ellipse}
+
+\begin{proposition}\label{prop:clearance}
+On every periodic orbit of the same field,
+\[
+       Q>0,\qquad |L|^{m\epsilon} Q^m|K|>10^{-17801}.
+\]
+In particular $K$, $K^*$ and $H$ have the same constant nonzero
+sign there. The following bounds hold throughout each orbit,
+\[
+ Q>10^{-25},\qquad |L|>10^{-25/\epsilon},\qquad
+ \min\{|K|,|K^*|,|H|,|L|^{m\epsilon}Q^m|K^*|\}>10^{-17802}.
+\]
+\end{proposition}
+
+\begin{proof}
+By the preceding proposition, a periodic orbit projects to a simple
+closed curve $\Gamma$ in one half-plane of fixed sign $s$ of $L$,
+within $r<M=1.001$. Traverse it once in forward time over a least period. Put $t=|L|$
+and $w=t^{m\epsilon}$. We use a function continuously differentiable
+across both conics. If this function is small anywhere on $\Gamma$,
+it stays small throughout. We will show that the resulting passages
+along the ellipse are incompatible with a zero period of a
+differential form.
+
+\paragraph{Length and an exact identity.}
+For any rectangle of width $a$ and height $b$ parallel to the axes,
+the length of the portion of $\Gamma$ inside it is at most $6(a+b)$.
+Indeed $L(-\alpha_y,\alpha_x)$ is polynomial of degree at most five
+and has fixed orientation relative to the flow on $\Gamma$. For a
+regular value of the horizontal coordinate, all intersections with
+the corresponding vertical line are transverse. The signs of the horizontal
+component at the intersections alternate in vertical order. This
+follows because the line crosses alternately into and out of the
+Jordan interior, which stays on one side of the oriented curve.
+Thus the restriction of that polynomial component to the line has
+a zero between each pair of consecutive intersections, giving at
+most six intersections. A component vanishing identically on the
+line gives no transverse intersection. The same argument applies
+horizontally.
+The coordinate functions on the periodic orbit are analytic and
+nonconstant. Splitting at their finitely many critical points per
+period and integrating the intersection counts bounds the total
+variations inside the rectangle by $6a$ and $6b$. In particular
+$\operatorname{length}(\Gamma)\le24M<30$.
+
+Use the positive part $z=\max(Q,0)$ and set
+\[
+ J=w z^{m-1}H,\qquad
+ R=z^{m-2}\big[Q(\rho-\nu\,dT)-(1-\nu)T\,dQ\big].
+\]
+On $Q>0$ the product rule gives
+\[
+           dJ=m w z^{m-1}\alpha + m\sigma w R .
+\]
+Both sides vanish on $Q\le0$ since $m>2$. Thus
+$dJ=m\sigma w R$ along $\Gamma$, and
+\begin{equation}\label{eq:zero-period}
+                        \oint_\Gamma w R=0 .
+\end{equation}
+
+The paper's \texttt{geometry} and \texttt{epsilon\_power} in
+\texttt{coefficients.json} give $735<m<736$ and
+$\epsilon=10^{-50\,000\,000}$. On $r\le M$,
+the coefficient bounds of the preceding proof give
+\begin{gather*}
+ |K|,|K^*|<15,\quad |dK|,|dK^*|<30,\quad |Q|\le1,\quad |dQ|<3,\\
+ |T|<30,\quad |T'|<100,\quad |\rho|<1000,\quad
+ |\rho-\omega|<2\cdot10^{18}\epsilon,\quad |H|<16,\\
+ |K^*-K|,\ |dK^*-dK|,\ |H-QK| < 10^{17}\epsilon .
+\end{gather*}
+For example, $|T'|\le6(1+3M^2+5M^4)$ and
+$|H-QK|\le(2\cdot10^{16}M+30)\epsilon$.
+As $t<2$ and $m\epsilon<1$, we have $w<2$ and
+\[
+       |R|\le10^4 z^{m-2},\qquad
+       |J-w z^m K|<10^{18}\epsilon,\qquad
+       \operatorname{osc}_\Gamma J<10^9\epsilon .
+\]
+The last estimate uses the length bound and $0<\sigma<\epsilon$.
+Suppose $w z^m|K|\le 10^{-17801}$ anywhere. Then
+\[
+          |J|<g=10^{-17800}\quad\text{on all of }\Gamma .
+\]
+For the rest of the contradiction argument put
+$k=10^{-6}$ and $u=10^{-16200}$.
+
+\paragraph{Every such orbit reaches the ellipse band.}
+Write $C=K^*dQ+\nu Q\,dK^*-\sigma\rho$, with $|C|<100$.
+Suppressing the positive speed factor $Z^2$ in the auxiliary
+equations gives
+\[
+           x'=-C_y-s\epsilon H/t,\qquad y'=C_x,\qquad t'=s C_x .
+\]
+At any point of $\Gamma$ where $Q\ge .001$ and $|K|\ge k$,
+$H$ has the sign of $K$ with $|H|\ge Q|K|/2$. Hence
+\[
+             w\le\frac{2g}{kQ^m}\le\frac{2g\,10^{3\cdot736}}k<.1 .
+\]
+Since $(\epsilon^2)^{m\epsilon}
+\ge 1-2m\epsilon\,50\,000\,000\log 10>1/2$, this gives $t<\epsilon^2$.
+In particular
+\begin{equation}\label{eq:large-speed}
+ \operatorname{sign} x'=-s\operatorname{sign} K,\qquad
+ |x'|>\frac{.001 k}{2\epsilon}-100>10^{10}.
+\end{equation}
+
+If $\Gamma$ misses $|K|\le k$, its sign of $K$ is constant.
+For $K>k$ we have $Q\ge1-1/p>.02$, so $x$ moves monotonically.
+Suppose $K<-k$. The orbit cannot lie wholly in $Q\le.001$
+because $D>0$ there. Indeed the preceding proof treats $Q\le0$.
+For $0<Q\le.001$ we have $-K^*\ge .999p-1-10^{17}\epsilon>.02$,
+$dQ(V)\le-1.998+2d<-1.47$, $|\nu Q\,dK^*(V)|<.0001$, and
+$|\epsilon H-\sigma\rho(V)|<3000\epsilon$.
+Nor can the orbit lie wholly in $Q\ge .001$, by
+\eqref{eq:large-speed}. On $Q=.001$ we have $|y|<.27$ and $|x|>.9$
+since $t<\epsilon^2$. The sign of $Q'=-2xx'-2yy'$ is then
+$-s\operatorname{sign}x$, using $|y'|<100$.
+Thus each passage through $Q>.001$ must start with
+$\operatorname{sign}x=-s$ and end with $\operatorname{sign}x=s$.
+It passes through $x=0$ with $t<\epsilon^2$, where
+$K\ge K(0,-d)-30\epsilon^2>0$. This contradiction proves
+that $\Gamma$ meets $|K|\le k$.
+
+\paragraph{First passage out of the strip.}
+Throughout $|K|\le k$ we have $Q\ge1-(1+k)/p>.02$.
+Write the restriction of the centered ellipse polynomial as
+\[
+ K(x,-d)=-a(x-x_m)(x-x_p)=-ax^2+2b_c x+f_0,\qquad x_m<x_p ,
+\]
+where $a=pc^2+qe^2$, $b_c=(q-p)ced$ and
+$f_0=1-(pe^2+qc^2)d^2$. The rational inputs give
+$1<a<13$, $f_0>.12$, and $a(x_p-x_m)=2\sqrt{b_c^2+af_0}>2$.
+If $|K|\le k$ and $t\le2u$, the distance in $x$ to the
+nearer root $x_j$ satisfies
+\begin{equation}\label{eq:root-patches}
+     |x-x_j|\le |K(x,-d)|\le |K|+30t .
+\end{equation}
+Indeed the distance to the farther root is at least half the root
+separation, and the vertical segment to the cut stays in $r<M$.
+This gives disjoint patches about $x_m$ and $x_p$.
+Since $\|D^2K\|=2q$, the difference between $K_x$ and
+$K_x(x_j,-d)$ is at most $2q(k+62u)<1$.
+Thus $K_x>1$ in the left patch and $K_x<-1$ in the right.
+In either patch
+\[
+ |C_x-\nu Q K_x|
+ \le 3(k+10^{17}\epsilon)+\nu 10^{17}\epsilon+1000\epsilon<4k .
+\]
+Consequently $C_x$ has the sign of $K_x$ and
+$|C_x|>.02/736-4k>10^{-5}$.
+
+From any band point with $t<u$, follow the time direction in
+which $t$ increases. On $|K|=k$, $0<t\le u$,
+\[
+                 \frac{dK}{dt}=\frac{K_x x'}{s C_x}+sK_y .
+\]
+By \eqref{eq:large-speed} the first term has sign
+$-\operatorname{sign}K$ and magnitude $>10^{10}/100$,
+whereas $|K_y|<30$. Both sides $K=\pm k$ therefore point
+strictly into the band for increasing $t$. A first exit through
+either side is impossible, and $t'$ cannot change sign there.
+The orbit must reach $t=u$, since otherwise $t$ would be
+strictly monotone for an entire period.
+
+\paragraph{Traversals along the ellipse.}
+At $t\ge u$, $|m\epsilon\log t|\le736\cdot16200\log(10)\epsilon$,
+so $|w-1|<10^9\epsilon$ and $w>1/2$. In the band this gives
+\[
+             |K|\le\frac{g+10^{18}\epsilon}{w Q^m}
+                    <\frac{4g}{.02^{736}}<\frac{u}{100}.
+\]
+Thus the portions with $|K|\le k$, $t>u$ can end only at $t=u$.
+There is at least one such portion by the preceding arguments
+and transversality at $t=u$ in the band.
+
+Radial projection $\widehat v=v/\sqrt{1-K}$ onto $K=0$ satisfies
+$|\widehat v-v|\le2M|K|<u/10$. Hence $\widehat v$ stays on the
+same side of the cut. Its polar angle decreases in forward time,
+since $xy'-yx'=\alpha(v)$ and
+\[
+ \big|\alpha(v)+2\nu Q(1-K)\big|
+ \le 2M^2(u/100+10^{17}\epsilon)
+     +M\big(\nu10^{17}\epsilon+1000\epsilon+16\epsilon/u\big)
+ < u .
+\]
+Here $2\nu Q(1-K)>10^{-5}$. The projected points lie on a proper
+arc of the ellipse, so the decreasing angle precludes a whole
+period in this portion. Each maximal traversal has two ends at
+$t=u$. Since $t'=sC_x$ has opposite signs at the two ends,
+they belong to opposite patches. There are at most six traversals
+by the horizontal intersection bound. If the line $t=u$ has
+tangencies elsewhere, all the transverse intersections persist
+on a nearby regular line.
+
+Each projection travels once clockwise along the ellipse arc on
+side $s$, up to two missing end pieces. At the projected ends
+$|L|<2u$ and the nearer root is unchanged. On $K=0$, $|L|\le2u$
+the graph in each patch extends to the cut with
+$|dx/dy|=|K_y/K_x|<30$, by \eqref{eq:root-patches}, compactness
+and $|K_x|>1$. The combined missing length is $<4u(1+30)<10^3u$.
+
+\paragraph{The contribution of one traversal.}
+On $Q>0$ put
+\[
+                 R_0=Q^{m-1}\omega-\nu\,d(Q^{m-1}T).
+\]
+Let $\mathcal B_s$ denote its integral along the counterclockwise
+ellipse arc on side $s$. The upper arc goes from $x_p$ to $x_m$.
+These are the references of the paper. On the full ellipse
+the exact term integrates to zero, the $dK$ term vanishes, and
+the other terms cancel by half-turn symmetry. Hence
+$\mathcal B_-=-\mathcal B_+$. With $A=1-1/q>.9$ the verified
+enclosure in \texttt{calibration.tex} is
+\[
+       -1.01\cdot10^{-16000}
+       <\mathcal B_+/A^{m-1}<-.99\cdot10^{-16000}.
+\]
+In particular $|\mathcal B_s|>.99\cdot .9^{735}10^{-16000}
+>10^{-16100}$.
+
+On a traversal, $R-R_0=Q^{m-1}(\rho-\omega)$, giving
+$|wR-R_0|<(10^{13}+2\cdot10^{18})\epsilon<u$.
+The straight homotopy from the traversal to its projection
+stays in $Q>0$ by convexity of the open unit disk.
+Here $|R_0|<10^4$ and
+\[
+ |dR_0|=|d(Q^{m-1}\omega)|
+ \le 735\cdot 3\cdot 1000+4\cdot900 M^3<10^8.
+\]
+The second term uses the degree and coefficient sum of $\omega$.
+The homotopy area counted with multiplicity is bounded by $u$
+times the sum of the two lengths, since its derivative across
+the paths has norm $<u$ and its derivative along them interpolates
+their tangents. This is $<40u$ since the projected length is at
+most the ellipse perimeter, $\le2\pi/\sqrt p<7$.
+Stokes' formula with two straight end connectors and the missing
+ellipse pieces thus gives, for each traversal $\Gamma_i$,
+\[
+   \left|\int_{\Gamma_i} wR+\mathcal B_s\right|
+   <30u+10^8\cdot40u+10^4(2u+10^3u)<10^{15}u .
+\]
+
+\paragraph{The rest of the orbit.}
+For $|K|\ge k$ and $Q\le h_0=10^{-24}$ use
+$|wR|\le2\cdot10^4 h_0^{733}$. For $|K|\ge k$ and $Q\ge h_0$,
+$|H|\ge Q|K|/2$ since $10^{17}\epsilon<h_0 k/2$. Thus
+\begin{equation}\label{eq:weighted-remainder}
+   |wR|\le\frac{10^4 |J|}{Q|H|}\le\frac{2\cdot10^4 g}{Q^2 |K|}.
+\end{equation}
+The integral of the norm on these two parts together is at most
+$30\cdot2\cdot10^4(h_0^{733}+g/(h_0^2 k))$.
+
+Only $t\le u$, $|K|\le k$ remains. For $|K|\le u$,
+\eqref{eq:root-patches} puts all such points in two rectangles
+of width $62u$ and height $u$. Their combined orbit length is
+at most $12\cdot63u<10^3u$. Here $|wR|\le2\cdot10^4$.
+For $u\le|K|\le k$ use the $16194$ shells
+\[
+       \ell\le |K|\le10\ell,\qquad \ell=u,10u,\ldots,k/10.
+\]
+In each shell \eqref{eq:root-patches} gives widths at most
+$2(10\ell+30u)\le80\ell$ and height $u\le\ell$, so the combined
+orbit length is at most $12\cdot81\ell<10^3\ell$.
+Since $Q>.02$ and $10^{17}\epsilon<.02u/2$, we again have
+$|H|\ge Q|K|/2$. By \eqref{eq:weighted-remainder},
+$|wR|\le 2\cdot10^4g/(.02^2\ell)<10^8g/\ell$.
+The factor $\ell$ in the length bound cancels the singular factor
+in this estimate. Altogether the remaining contribution is at most
+\[
+   30\cdot2\cdot10^4\left(h_0^{733}+\frac{g}{h_0^2 k}\right)
+           +2\cdot10^7u+16194\cdot10^{11}g<10^{-16150}.
+\]
+For $1\le n\le6$ traversals, \eqref{eq:zero-period} now implies
+$n|\mathcal B_s|<6\cdot10^{15}u+10^{-16150}<10^{-16100}$,
+a contradiction.
+
+We conclude $w z^m|K|>10^{-17801}$. In particular $Q>0$.
+Since $w<2$, $|K|<15$ and $Q\le1$, both $Q^m$ and $w$
+exceed $10^{-17803}>10^{-25m}$. Also
+$|K|\ge Q|K|\ge Q^m|K|>10^{-17801}/2$.
+The bounds on $K^*-K$ and $H-QK$ give all the remaining
+inequalities and the sign assertion.
+\end{proof}
+
+In physical coordinates this also gives
+$\max(|X|,|Z|)<10^{25/\epsilon}$. The argument uses no count
+of the periodic orbits. The script \texttt{clearance.py} checks
+the scalar inequalities against the paper's \texttt{coefficients.json}.
+Its option \texttt{--reference} also runs the paper's
+\texttt{check.reference()} enclosure at 19,000 decimal digits.

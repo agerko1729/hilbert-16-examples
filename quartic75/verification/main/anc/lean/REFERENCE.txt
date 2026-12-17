@@ -1,0 +1,125 @@
+The reference value on the ellipse K = 0
+
+What Lean proves
+----------------
+The theorem EllipseRef.reference_bounds in Quartic75/Low/RCTotal.lean
+has no hypotheses. For the fixed rational field it gives
+
+    -1.01 × 10^(-16000) < EllipseRef.reference < -0.99 × 10^(-16000).
+
+The reference is a difference of integrals and boundary terms on
+the ellipse. Its small size matters because in the low central
+windows this difference is divided by an exponentially small
+positive weight. The reference estimate alone gives no cycle count.
+
+How to check
+------------
+In lean/, use Lean 4.30.0 and the pinned mathlib v4.30.0.
+
+  lake exe cache get
+  lake build Quartic75.Low.RCTotal
+  lake env lean -DwarningAsError=true Quartic75/Low/RCTotal.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The first command is optional if mathlib is already built. The
+third prints the axioms used by the reference estimate. They are
+propext, Classical.choice and Quot.sound. AuditLow.lean also
+checks the theorem after the full build.
+
+Which integrals occur
+---------------------
+Write A = 1 - 1/q, L = 1 - 1/p and α = m - 1. At either
+intersection x of the cut with K = 0, write R = Q(x)/A. The two
+moments needed at x are M(1,R) and M(L/A,R), where
+
+    M(C,R) = ∫₀¹ (C + (R-C)t²)^α dt.
+
+The next power has integral
+
+    M₂(C,R) = (R × R^α + 2m C M(C,R)) / (2m+1).
+
+This follows by integrating the derivative of t(C+(R-C)t²)^m.
+Write U and W for the rotated coordinates at x and T(x) for the
+wall polynomial. The contribution at x is
+
+      U [a₃ M(1,R) + A (a₄+a₅ A) M₂(1,R)]
+    - W [a₀ M(L/A,R) + A (a₁+a₂ L) M₂(L/A,R)]
+    + R^α T(x)/m.
+
+RCFormulaBase defines the reference as the right contribution
+minus the left. RCFormulaMoment proves the identity for M₂.
+RCFormulaRow and RCFormula relate the moments to integrals along
+the two coordinate axes and to the boundary correction.
+
+A stable direction for integration
+----------------------------------
+For each endpoint, first follow (1+(R-1)t²)^α from t = 0 to 1.
+Its initial value is one. Then follow (L/A+(R-L/A)t²)^α from
+t = 1 to 0. The final value of the first function and the initial
+value of the second are both R^α. Each function decreases in
+the chosen direction, so an earlier error is never amplified.
+RCAssemble reverses the sign of the second integral.
+
+The following lists specify the panel endpoints in units of 1/32.
+The right intersection uses RCRun00 through RCRun05. The left
+uses RCRun06 through RCRun10.
+
+    intersection    first moment         second moment
+    right           0,16,26,30,32        32,13,0
+    left            0,32                 32,16,8,4,0
+
+The integer checks
+------------------
+1. RCRead and RCChunks reduce the decimal field inputs in blocks,
+   including the long coefficient a₃. RCBox proves the interval
+   rules at scale S = 2^54216. RCGeo checks the two intersections
+   by the quadratic formula and an interval for the square root.
+
+2. RCPoint maps each panel onto -1 ≤ s ≤ 1 by t = mid + step s.
+   Divide C+(R-C)t² by its midpoint value to obtain 1+us+vs².
+   With x = αu and y = (2α+1)v the scaled power f satisfies
+
+       (1+us+vs²) f' - (x+(y-v)s) f = 0.
+
+   RCParam checks u, v, x and y with absolute error ≤ 2^400/S.
+
+3. RCData uses integer division to approximate the coefficient
+   recurrence
+
+       (n+1)c[n+1] = (x-nu)c[n] + (y-nv)c[n-1].
+
+   The state holds the two latest coefficients, the maximum
+   absolute coefficient so far, both endpoint sums and a rounded
+   half-integral. The eleven traces check 294674 coefficient
+   updates by reduction in the Lean kernel, in blocks of at most
+   2000 updates. RCBounds, RCInv and RCTail account for rounding,
+   parameter error and the two highest terms of the residual.
+   They bound the absolute residual by B = 2^1010 in scaled units.
+
+4. RCStable and RCSolve compare the polynomial to the exact
+   solution. For evaluation at s, multiply the error at an
+   earlier point b by f(s)/f(b). This ratio is at most one.
+   The derivative of the product is bounded by 100B because
+   1+ub+vb² ≥ 1/100. The increase in error on the panel is at
+   most 200B. RCIntegral also accounts for integral rounding.
+
+5. RCChain checks the discrepancy at every join, beginning
+   with the exact value S. RCFinal gives both moments and R^α
+   in intervals of radius 9000B/S. RCTotalBox substitutes these
+   intervals into the endpoint expressions and checks the
+   difference against the stated rational bounds.
+
+Scope of the numerical proposals
+--------------------------------
+The working script reference.py uses python-flint to propose the
+midpoint coefficients and prints a separate residual estimate.
+The traces can be proposed with the arguments 16020 --chunk 2000.
+The working script reference_boxes.py uses their final states to
+propose the six interval centers. Lean needs no assumption about
+the accuracy of either script, including its evaluation of real
+powers at panel midpoints. The checked residuals and the known
+value at the start of each pair of chains suffice.
+
+This extension was developed with OpenAI Codex. See LOW.txt for
+the application of the estimate and README.txt for the field
+data and software references.

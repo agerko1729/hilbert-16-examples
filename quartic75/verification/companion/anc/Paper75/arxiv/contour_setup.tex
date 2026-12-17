@@ -1,0 +1,159 @@
+\section{Energy levels and limiting contours}
+\label{sec:contours75}
+In $Q>0$, define
+\begin{gather*}
+ h=Q^m K,\qquad f=\log Q+\nu\log|K|,\qquad f_\epsilon=f+\epsilon\log|L|,\\
+ \mu=\omega/(QK),\qquad \tau=T/(QK),\qquad \psi=\mu-\tau\,df .
+\end{gather*}
+Use a star when replacing $K$ by $K^*$ and $\omega$ by
+$\omega^*$. Along trajectories with the denominators
+nonzero we have
+\begin{equation}\label{id}
+ df_\epsilon^*=\sigma\Theta,\qquad
+ \Theta=\frac{\omega^*+\epsilon b\,dx-T\,df^*}{QK^*-\sigma T}.
+\end{equation}
+This follows by substituting $\epsilon\,dL/L=df_\epsilon^*-df^*$
+in $\alpha=0$.
+
+Multiplying the auxiliary field by $L^3$ gives
+$(-L\alpha_y,L\alpha_x)$, analytic across the line and equal to
+$(-\epsilon(QK^*-\sigma T),0)$ there. At
+$\epsilon=\sigma=0$ the line consists of equilibria.
+Where $QK\ne0$, the transverse eigenvalue is $QKf_x$.
+Dividing it by the leading slow speed $-QK$ gives
+$-f_x(x,-d)$. Its integral between two points on the
+line vanishes precisely when their heights agree. This
+balance of contraction and expansion is an entry--exit
+relation (compare~\cite{entryexit}). Section~\ref{sec:exteriorquant}
+proves the passage estimates directly.
+
+In a chosen component of $Q>0$ with $K$ of either fixed sign,
+take the superlevel sets $|Q^mK|\ge |h|$. Intersect them with
+either closed half-plane bounded by $L=0$. Orient each boundary
+of a clipped disk counterclockwise, with the superlevel region
+on the left. Take the first return
+in this orientation, using negative time where necessary.
+A return and its inverse have the same fixed points.
+A piece following the cut
+joins two points where $f$ on the cut has the same value, with
+strictly larger values in between. Define the contour integral by
+\[
+                  I_\pm(h)=h\oint\psi ,
+\]
+for the indicated boundary in $L\gtrless0$, including its
+segments on $L=0$. If several components occur, specify
+the component when using this notation. We allow an
+ordinary oval to have no cut segment. On an ordinary arc
+$df=0$, while on the line one uses the full $\psi$. We call $I/h$ the
+normalized integral. If $\Delta(F)$ is the change of
+$f_\epsilon^*$ from a section mark of energy $F=\log|h|/m$
+to its return, the two estimates we need are
+\[
+ \begin{array}{ll}
+ \Delta(F)/\sigma=I(h)/h+R_1(F)
+    &\text{on the exterior families},\\
+ \Delta(F)/(\sigma\epsilon)=M(F-f_\tau)+R_2(F)
+    &\text{on the uncut central family}.
+ \end{array}
+\]
+Here $f_\tau$ is defined below and $M$ in \eqref{mix}.
+Both $R_i$ and $R_i'$ are smaller than $10^{-50\,000}$
+in absolute value on the brackets used in the proof.
+
+\subsection{Which paths close}
+For $K>0$ the function $f$ is strictly concave and
+has one maximum at the origin. Its regular ovals bound convex
+disks. A cut across a disk gives one arc and a line segment
+on each side. Let $x_\tau$ be the maximizer of $f$ on the cut
+between the two roots $x_-<x_+$ of $K$ there. Write $f_\tau$
+for its value. Near the tangency use $s=f-f_\tau$ as the
+signed level offset. For small $s>0$ the full oval lies above
+the cut. For $s<0$ near zero the lower part is a short cap (Figure~\ref{fig:contours}).
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{contours.pdf}
+\caption{On the left, the cut crosses the ellipse at $x_-$ and
+$x_+$. The red point is $(x_\tau,-d)$. The disk inside the ellipse has $K>0$. On the right,
+arcs of three central ovals near the maximizer $x_\tau$ on the cut,
+with level offsets $s=-0.004,0,+0.004$. The shaded cap belongs
+to the lowest level. Vertical distances in the detail are
+magnified by a factor of about $2.86$. The sixteen uncut cycles
+and the nearest seven pairs have much smaller absolute offsets.}
+\label{fig:contours}
+\end{figure}
+
+For $K<0$ write $(U,W)=r(\cos\theta,\sin\theta)$ and
+$J=p\cos^2\theta+q\sin^2\theta$. On this ray
+\[
+       |h|=Q^m[J(1-Q)-1],\qquad 0<Q<1-1/J .
+\]
+The unique maximum occurs at $Q=m(1-1/J)/(m+1)$ and
+increases strictly with $J$. At heights below the maximum
+for $J=p$, the uncut region is an annulus bounded by two
+radial graphs. Above it and below the maximum for $J=q$,
+there are two disks near the two $W$ semiaxes. The graphs
+join smoothly at their ends since $J'$ is nonzero there.
+On either disk the indicated semiaxis passes through
+the center, where $|h|$ takes its maximum. We avoid
+the separating level with saddle points.
+
+Put $V=1-d^2$. Between the roots
+$-\sqrt V,x_-,x_+,\sqrt V$ on the cut, $f$ is strictly
+concave on each of the three intervals. This follows by
+factoring both quadratics and differentiating
+$\log|x-x_j|$ twice. In the checked geometry
+$W(x_-)<0<W(x_+)$ on the cut, and $W$ increases there.
+The two exterior intervals thus correspond to opposite
+signs of $W$. At small negative heights the annulus has
+two cut intervals, each joining the inner and outer
+boundaries. Each oval crosses the cut transversely twice
+and contributes one connected arc on each side. The two
+cut segments pair the four ends into a single circuit on
+each side. The inner arc runs clockwise around the hole. This description persists below
+the saddle level when both cut maxima are higher, as checked
+below. Above the saddle level each peak disk can have
+only one cut interval. The part on the side containing
+its center is called the major part. The whole radial segment
+through the peak stays on this side, including the outer
+mark of the circuit. The other part, if present,
+is the minor part. The major part continues into a full oval
+as the cut interval shrinks to a point. Indeed the $+W$
+semiaxis is above the cut outside $K=0$ and the $-W$
+semiaxis is below it since $d<c/\sqrt q$. The cut maxima
+are strictly below the disk maxima. The vanishing
+cut interval therefore gives a regular tangency, with
+the normal derivative of $f$ into the major side positive.
+
+\subsection{Cancellation on full contours}
+Under the half-turn $(U,W)\mapsto(-U,-W)$ the first three
+terms in $\omega$ change sign. The last term divided by
+$QK$ integrates to zero on any full level since
+$dK/(QK)=-m\,dQ/Q^2$ there. Thus the full central and
+annular boundary periods vanish. Splitting their boundaries
+with the cut gives opposite tests on opposite sides since
+the line contributions cancel. The two perturbed return maps
+can have their zeros at different heights in a common bracket.
+The two peak disks are
+exchanged by the half-turn, so their full periods are
+negatives of one another. We write $x_p=x_+$ and $x_m=x_-$.
+The upper reference $\mathcal B_+$ is the integral of
+$Q^{m-1}\omega$ along the upper arc of $K=0$ from
+$x_p$ to $x_m$, minus $\nu[Q^{m-1}T]_{x_p}^{x_m}$.
+The term $\mathcal B_+/|h|$ dominates the test at the very
+smallest levels and rapidly becomes negligible as $|h|$ grows.
+Its prescribed small size accounts for the exceptional precision
+of one of the input coefficients.
+
+For reference, the numerical tests use the following level
+coordinates, with $A=1-1/q$.
+\[
+\begin{array}{c|l}
+ F=\log|h|/m                 &\text{logarithmic energy}\\
+ t=e^F                       &\text{low and middle levels}\\
+ j=\log(m|h|/(qA^{m+1}))     &\text{levels near the exterior maxima}\\
+ s=F-f_\tau                  &\text{offset from central tangency}\\
+ v=\sqrt{-s},\quad u=\sqrt{s}&\text{cut and uncut sides, respectively}
+\end{array}
+\]
+In these tests the geometry, including the rotation parameter
+also denoted $t$ in Section~\ref{sec:field}, is held fixed.

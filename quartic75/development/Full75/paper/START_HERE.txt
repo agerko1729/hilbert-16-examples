@@ -1,0 +1,50 @@
+A planar quartic with rational coefficients and at least
+75 hyperbolic limit cycles
+
+Read pdf/quartic75.pdf (34 pages). The field is defined by equation
+(2.1), the 24 rational inputs in coefficients.json and the parameter
+epsilon = 10^(-50000000). The full monomial table is in monomials.txt.
+The lower bound concerns one fixed vector field. The number of
+cycles is not claimed to be exact.
+
+Paper and verifier
+
+quartic75-arxiv.tar.gz contains the TeX sources, the figure and
+ancillary materials. The top-level file is main.tex. To repeat
+the article's arithmetic, extract the archive, enter anc and run
+
+    python -I -B check.py
+
+See anc/README.txt for tested versions. This check needs python-flint.
+It can run without restoring the Lean source files.
+
+Formal proof
+
+quartic75-full.zip has all Lean source files, including the seven
+large coefficient tables, and the field inputs. Start from lean/FULL.txt.
+For a fresh source check with one Lean process at a time, run in lean/
+
+    lake exe cache get
+    lake env python -I -B tools/check_full.py --jobs 1
+
+This needs Lean 4.30.0 and the project's pinned mathlib dependencies.
+The build can take hours and substantial memory. The standalone source
+archive requires no coefficient regeneration. To obtain the same
+Lean modules from the compact arXiv archive, follow the two extra
+installation steps in anc/lean/FULL.txt.
+
+Checks and reviews
+
+validation.txt records the Lean checks. reconstruction.txt records the
+field comparison, arithmetic, and source recovery from the archives.
+files.sha256 lists the compact article source files, and expanded.sha256
+records the article with the Lean sources restored. SHA256SUMS lists
+the deliverables. The three internal review rounds and the further
+checks on the formal proof are in quartic75-reviews.zip.
+
+Submission status
+
+The article and arxiv-metadata.txt leave the authorship blank.
+The byline and PDF author metadata must be supplied by the consenting
+authors before submission. This manuscript has not been submitted or
+externally peer reviewed. Section 13 discloses the use of OpenAI Codex.

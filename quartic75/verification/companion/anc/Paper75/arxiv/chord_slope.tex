@@ -1,0 +1,84 @@
+\subsection*{Nonvanishing derivatives on the 24 chord intervals}
+\label{sec:chord-slopes}
+Write $G_c(v)=C(-v^2)$ for the upper test. The lower test
+is $-G_c(v)$. We narrow each of the twelve intervals in
+decreasing $v$ and verify opposite endpoint signs and a
+strict slope bound on every narrowed interval. In all twelve,
+the endpoint magnitudes exceed $10^{-394}$ and
+\[
+                 |C'(-v^2)|=\frac{|G_c'(v)|}{2v}>10^{-345}.
+\]
+Thus the slope bound uses the same logarithmic level variable as
+the finite-perturbation estimate.
+
+For the first five intervals the endpoints are
+$(n\pm1)10^{-100}$ for the integers in \texttt{centers}
+in \texttt{chord\_slope.py}. Their midpoints are approximately
+$.091226$, $.001997$, $.001734$, $.001414$ and $.001000$.
+The script checks strict containment in the original intervals,
+including the one starting at $j=3$. It verifies the required
+endpoint geometry at $v=.095$. This covers all twelve narrowed
+intervals. Indeed the wall intervals are nested by strict
+concavity of $f_w$, so the linear functions $U,W$ retain
+their signs on all shorter chords. Since $U$ increases with
+$x$ on the wall, the formula for $Q_U$ along the oval gives
+$Q(b)<Q(a)$. The script evaluates both integrals for $G_c$
+at the endpoints of the first five narrowed intervals.
+Opposite signs with magnitudes above $10^{-165}$ give an
+absolute secant slope above $10^{-65}$.
+
+We bound $|G_c''|$ by $2\cdot10^{22}$ on all five narrow intervals.
+For the last four, each disk of radius $10^{-10}$ about a point
+of the interval lies in $|v|<R$. For the first we verify
+$|G_c|<100$ on the complex disk $|v-v_0|\le r_v=2\cdot10^{-10}$
+about its midpoint. At each of the two real wall roots $z$
+at $v_0$, the routine \texttt{wide} verifies for $r_x=10^{-8}$
+\[
+  |f_w'(z)|r_x >
+  \tfrac12 r_x^2\sup_{|x-z|\le r_x}|f_w''(x)|
+                      +2v_0 r_v+r_v^2.
+\]
+Both logarithms are holomorphic there. Rouch\'e's theorem
+with the linear comparison function $f_w'(z)(x-z)$ gives a
+unique simple root in each disk for every such $v$.
+The continued endpoints are therefore holomorphic. Their
+real values have $U>0$, $W<0$ and $Q(a)>Q(b)$ throughout.
+The checker parametrizes each of the two straight integration
+segments by $[0,1]$. On each of 256 equal subintervals it
+verifies analyticity of the branches and bounds the modulus
+of the integrand, including the segment differential, by $50$.
+This proves the asserted bound of $100$. Now Cauchy's estimate
+on radius $10^{-10}$ gives the stated second-derivative bound.
+By the mean value theorem the derivative differs from the
+secant slope by at most $4\cdot10^{-78}$ anywhere in an interval.
+
+For the last seven intervals put $\lambda=v/a_*$. The endpoints
+in $\lambda$ are $n/10^5,(n+1)/10^5$, in order
+\[
+           n=523276,\ 238370,\ 134627,\ 77963,\ 42142,\ 18883,\ 5048.
+\]
+All lie in $.05<\lambda<6$. Write
+$d_k=10^{386}a_*^k c_k$ for odd $k\ge3$. The two normalized
+functions
+\[
+ \frac{10^{386}G_c(a_*\lambda)}{\lambda^3},
+ \qquad
+ \frac{10^{386}a_*G_c'(a_*\lambda)}{\lambda^2}
+\]
+have respective series with terms $d_k\lambda^{k-3}$ and
+$k d_k\lambda^{k-3}$. In both cases the absolute tail after
+$k=17$ is bounded by
+\[
+ \sum_{k=19,21,23,25} k|d_k|\,6^{k-3}
+                +54\cdot10^{386}(6a_*/R)^{27}<10^{-17}.
+\]
+Indeed $6a_*/R<1/10$, so the Cauchy bounds for the terms from
+$k=27$ onwards decrease by a factor less than $1/2$ at each step.
+
+The script encloses the first eight $d_k$ by rounding
+outwards to multiples of $10^{-10}$. With the displayed tail
+included, the first normalized function has opposite signs
+and magnitude above $10^{-4}$ at the two endpoints of each
+narrowed interval. The second has magnitude above $1$
+throughout each interval. Undoing the normalizations gives the
+claimed bounds since $a_*<3\cdot10^{-22}$.

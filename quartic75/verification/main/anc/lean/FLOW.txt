@@ -1,0 +1,93 @@
+Fourteen hyperbolic limit cycles of the fixed quartic in Lean 4
+
+What the extension proves
+-------------------------
+The entry point is Quartic75/Flow/UMFourteen.lean. The following
+statement has no arguments, including implicit hypotheses.
+
+  Cap75.fourteen
+    (14 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+The stronger theorem Cap75.fourteen_images indexes distinct images by
+Bool × Fin 7. The Boolean chooses the side of the line in the auxiliary
+plane and hence the sign of the second coordinate in the polynomial
+plane. Each index on that side identifies one closed interval of initial
+energy deficits. The seven intervals are those nearest the tangency in
+the short-chord calculation of the paper.
+
+The formal proof covers both sides of the seven shortest chord
+windows in the 75-cycle argument. The origins of the energy coordinate
+in the two charts differ by a small offset. The theorem does not
+identify its orbit images with the output of the conditional theorem.
+These two lower bounds cannot be added. Neither is an upper bound.
+The 75-cycle implications in the original project still take unproved
+hypotheses. See README.txt and Audit.lean.
+
+Building and inspecting the statement
+-------------------------------------
+Use the pinned Lean 4.30.0 toolchain and mathlib v4.30.0. From the lean
+directory run the following commands. The first fetches cached mathlib
+objects and may be skipped if they are available locally.
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditFlow.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The audit checks the theorem type and prints its axioms. The expected
+list is propext, Classical.choice and Quot.sound. The Python command
+is a separate digit comparison with the input to the article. It is not
+needed for the proof. The data and field in the Lean statement are
+Quartic75.Data and Quartic75.field from the original project.
+
+Proof guide
+-----------
+The files below are under Quartic75/Flow. LM and UM identify the lower
+and upper sides of the cut. Common arguments are in the LM files.
+
+1. LMData and UMData give the charts and the regular differential.
+   The true coordinate in LMStretch solves
+
+       l + eta log(l/eta) = Y^3 + eta Y,   l > 0,
+       eta = epsilon / a^2,   a = Cheb.ordinary.
+
+   It approximates max(Y,0)^3 through two derivatives. This allows
+   the implicit chart to reach the part of the trajectory very close
+   to the line. The physical distance to the cut in the auxiliary plane
+   is a^2 l below the line and l above it.
+
+2. LMPolar and UMPolar solve for radius at a given angle and scaled
+   energy deficit. On the upper side, the positive radial derivative
+   is only needed in a band of levels. UMPolarBand proves uniqueness
+   using that restricted estimate. LMTheta and UMTheta define the two
+   angular equations. The Boolean argument to these equations chooses
+   the actual or limiting dynamics.
+
+3. LMCompare and UMCompare verify the bounds in LMScalarBase.
+   LMScalar constructs the return after a turn of 2 pi. The normalized
+   displacement and its derivative are within 10^(-400) of the
+   corresponding limiting integral and derivative on the launch band.
+
+4. LMNominal and UMNominal identify those integrals with the same
+   chord test. UMPrimitive proves the cancellation on a complete oval.
+   LMNominalSigns uses the checked coefficients and remainder bounds
+   of the original Tangency development. LMSevenBase transfers the
+   signs and strict slope bounds to the actual returns.
+
+5. LMPhysical and UMPhysical build transverse first returns for the
+   polynomial ODE. Angle increases backward in physical time in the
+   lower chart. The general argument in Quartic75/Dynamics.lean
+   inverts this return locally. Each fixed point has a positive
+   forward multiplier different from one and gives an isolated
+   periodic image. The section separates images on each side.
+   UMFourteen separates the two families by the sign of the second
+   coordinate of points on the images.
+
+Provenance
+----------
+This extension was developed with OpenAI Codex. It uses the earlier
+Quartic75 formalization supplied here, including the orbit definitions
+and uniqueness arguments credited in README.txt to the FourCycles
+development. The argument through the cubic coordinate above replaces
+the separate passage estimates of the article for these 14 cycles.
+The paper and README.txt give the mathematical and software references.

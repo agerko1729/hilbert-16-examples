@@ -1,0 +1,80 @@
+\section{Short chords near the central tangency}
+\label{sec:fixedchords75}
+We describe the checks in \texttt{chords.py} for the upper test
+$C(s)=I_+(h)/h$ at $s=-v^2<0$. In functions of a single
+abscissa $x$ below, all the data are restricted to $y=-d$.
+Write $f_w=\log Q+\nu\log K$ on the central wall interval.
+Let $\xi=x_\tau$ maximize $f_w$, and put $Q_c=Q(\xi)$, $K_c=K(\xi)$.
+For real $v>0$ let $a<\xi<b$ solve
+\[
+             f_w(x)-f_w(\xi)+v^2=0 .
+\]
+The tangency and both endpoint computations use Newton
+approximations followed by strict opposite interval signs at
+the ends of each proposed root box. For $\xi$ the polynomial
+is $Q'K+\nu QK'$. The strict concavity of $f_w$ gives
+uniqueness on each indicated branch.
+
+The full central period is zero, so the upper test is the
+negative of the short lower test. On the wall write
+$\omega=P(x)\,dx$. The checker verifies $U>0$ and $W<0$
+at both ends and $Q(b)<Q(a)$. On the lower arc the variable
+$z=Q$ decreases with $U$ since
+$Q_U=-2\nu(q-p)UQ/(K+\nu qQ)$. More explicitly, between
+the endpoint values put
+\[
+ k(z)=K_c e^{-mv^2}(Q_c/z)^m,\quad
+ u(z)=\sqrt{\frac{q(A-z)+k(z)}{q-p}},\qquad
+ w(z)=-\sqrt{\frac{p(z-L_0)-k(z)}{q-p}}.
+\]
+The first radicand is decreasing and the second increasing,
+so both are positive throughout. The arc joins the endpoints
+on the lower $W$ graph over $U$. By strict convexity of the
+enclosed disk, the intervening graph lies below its chord.
+This means $L<0$ there since $L=-eU+cW+d$ and $c>0$.
+Integrating the wall from $a$ to $b$ and reversing the arc gives
+\[
+\begin{split}
+ C(-v^2)={}&
+  \int_a^b \frac{P(x)-T(x)f_w'(x)}{Q(x)K(x)}\,dx\\
+ &+\int_{Q(b)}^{Q(a)}
+   \frac{A_1(z)w'(z)-A_2(z)u'(z)
+       -z(A_{1,2}w(z)-A_{2,2}u(z))/2-Gk'(z)}{z\,k(z)}\,dz .
+\end{split}
+\]
+The function \texttt{chord} uses Acb quadrature with branch
+tests for the powers and radicals.
+
+\subsection*{A bound for higher coefficients}
+Set $R=.003$. For $|x-\xi|\le 2R$ the function \texttt{circle}
+checks $\operatorname{Re}Q(x)>0$, $\operatorname{Re}K(x)>0$
+and $\operatorname{Re}(-f_w''(x)/2)>1$ by enclosing the disk
+in a complex rectangle. The removable quotient
+\[
+            b_0(x)=\frac{f_w(\xi)-f_w(x)}{(x-\xi)^2}
+\]
+has real part greater than 1 on the same disk. Indeed it
+is the average of $-f_w''(\xi+t(x-\xi))/2$ against
+$2(1-t)\,dt$ on $[0,1]$. For $|v|\le R$ the equation
+$(x-\xi)\sqrt{b_0(x)}=v$ has exactly one root there
+counting multiplicities, by Rouch\'e's theorem on the circle
+of radius $2R$. This root $x(v)$ is analytic and satisfies
+$|x(v)-\xi|\le |v|$. The continued endpoints are
+$a=x(-v), b=x(v)$.
+
+Take straight segments between the complex endpoints of
+each integral. The first segment lies in
+$|x-\xi|\le R$ and the second in $|z-Q_c|\le R_Q$,
+where $R_Q=(|Q'(\xi)|+|[x^2]Q|R)R$.
+The script encloses each integrand on the respective disk
+for $|v|\le R$, using the analytic branch tests. The finite
+enclosures prove analyticity there. The two absolute bounds
+multiplied by $2R,2R_Q$ respectively have sum below 1.
+Thus $C(-v^2)$ extends to an odd analytic function of $v$
+with $|C(-v^2)|<1$ on the disk.
+
+Write $C(-v^2)=\sum_{k\ge1} c_{2k+1}v^{2k+1}$ for $v>0$
+in this disk. Replacing $v$ by $-v$ in the continuation
+interchanges the two endpoints and reverses both integrals.
+The linear term vanishes by tangency. Cauchy's inequality
+gives $|c_{2k+1}|\le R^{-2k-1}$.

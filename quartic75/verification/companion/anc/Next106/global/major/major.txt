@@ -1,0 +1,256 @@
+Eight zeros on the lower divided peak
+
+Use the fixed coefficients of ../../../Paper75/arxiv/anc. Take the
+counterclockwise lower major contour at W<0, K<0, L<0. Write
+
+  H=|h|,    t=H^(1/m),    E=log t,
+  j=log(mH/(qA^(m+1))),    P=I(h)/H=−∮ψ,    S=I'(h).
+
+Here A=1−1/q, L₀=1−1/p, D=q−p, and I is the signed-height
+integral of the paper. On the closed interval
+
+  t≥.110,    j≤−1.295,
+
+P has exactly eight zeros, all simple. Outside the interiors of
+the eight major return boxes of low_slope.py and late_slope.py,
+
+  |P| > 10^(−730).
+
+If |P|<10^(−1000000), the E-distance to either boundary of its
+box exceeds 10^(−50). In particular any E offset of size at
+most 10^(−3000000) preserves inclusion in the box.
+
+The band overlaps both the low exclusion through t=.112 and
+the high exclusion starting at the upper full-period zero in
+../../../After75/negative/RESULTS.txt. The last endpoint is
+strictly before lower tangency. This is a limiting contour
+result for the specified field. Detecting actual orbits and
+proving uniqueness for actual returns require separate arguments.
+
+From this directory run the original reference and low checks,
+then the new interval cover.
+
+  python -I -B ../../../Paper75/arxiv/anc/low_slope.py
+  python -I -B major.py
+
+With python-flint 0.9.0 the run checks the input digest, all
+sixteen pressure endpoints, and a cover by 79 intervals using
+3887 derivative evaluations. The options --disks and --smoke
+give partial checks only. Calibration at 19000 digits is
+inherited from the original paper for the first four endpoint
+values. Derivative evaluations need no calibrated reference.
+
+From derivative signs to pressure exclusions
+
+The following windows in j have radius .004. The program
+encloses |S|<B inside each one. On the eight closed intervals
+left between windows and endpoints, S has alternating signs,
+starting negative, and |S|>10^(−16). On [c−.10,c−.05]
+preceding a window centered at c it also checks |S|>B.
+
+  c              B
+  −270.01425     2·10^(−7)
+   −76.76028     1·10^(−9)
+   −31.02834     1·10^(−10)
+   −14.38068     3·10^(−11)
+    −6.85552     2·10^(−11)
+    −3.17214     4·10^(−11)
+    −1.51101     5·10^(−10)
+
+Each of the eight intervals of fixed sign contains precisely
+one original pressure box, before c−.10 when a window follows.
+The first two have centers .114283626142 and .634596314226
+in t, radius 10^(−11). The remaining six are MAJOR in the
+paper's late_slope.py, radius 10^(−17) in j. At the box
+boundaries the pressures have opposite signs and absolute
+value exceeding 10^(−32).
+
+Set Y=e^j P. Since h=−H, we have Y'=−e^j S. Thus Y is
+strictly monotone on each of the eight intervals, proving
+uniqueness, simplicity and a lower bound e^(−1600)10^(−32)
+for |Y| outside the box interior there. Here −1600<j<0.
+The growth of |Y| on [c−.10,c−.05] is at least .05 e^(c−.10)B,
+since the preceding pressure zero has already been passed.
+The loss anywhere in the window is at most .008 e^(c+.004)B.
+The first quantity exceeds the second. This proves the claimed
+margin since |P|≥|Y|. No count of stationary points within
+the windows is required. Finally the uniform bound |S|<10^13
+proved below gives, at j-distance d from a point with small P,
+
+  |P_new| ≤ e^d |P| + (e^d−1)10^13
+
+by integration of P_j+P=−S. For |P|<10^(−1000000) and
+d≤10^(−47) the new value is smaller than 10^(−32).
+Since dj/dE=m<736, this proves the claimed separation.
+
+Real derivative formula
+
+On the wall use the abscissa x and the polynomials Q(x), K(x)
+of contours.py. Let a<b be the two left-wall intersections
+with height −H. Put y=Q(a), z=Q(b). In the variable u=Q put
+
+  R_U(u)=q(A−u)−H/u^m,      R_W(u)=p(u−L₀)+H/u^m.
+
+The first radical has two zeros l<r. Throughout the band
+l<y<z<r. The endpoint signs U,W<0 and this ordering follow
+from the geometry in After75/negative and are also checked at
+the probes. Write J_U(s,t) for the increasing integral of
+E₂(u)/(2u²√(D R_U(u))) between s and t, and similarly J_W
+with E₁ and R_W. Put N(x)=(m−1)G/Q(x)+F_cut(x) using the
+primitive of lowcheck.tex. Then
+
+  S=N(a)−N(b)+J_U(l,r)+J_U(l,y)+J_U(z,r)−J_W(y,z).
+
+Indeed subtract the derivative of the upper minor from that
+of the full lower contour. The full contribution is 2J_U(l,r)
+and the subtracted U integral is J_U(y,z). This uses the signed
+h derivative throughout. Split J_U(l,r) at c₀=(l+r)/2.
+
+The four U integrals are now anchored at a turn e=l or r.
+For the other endpoint f put d=f−e, τ=d/e, k_e=H/e^m.
+Substitute u=e+d v² with 0≤v≤1, giving each increasing integral
+as
+
+  |d|/√D ∫ E₂(u)/(u²√(k_e τ B(τv²)−qd)) dv,
+  B(w)=(1−(1+w)^(−m))/w=m · ₂F₁(1,m+1;2;−w).
+
+Use the second expression near the removable singularity.
+At r near A evaluate k_r using log H to avoid cancellation.
+The W integral uses a straight segment. In N replace the
+logarithm of the very small distance to the left K root x_m
+by
+
+  log H−m log Q(x)−log(−K[2](x_p−x)),
+
+valid at either wall root by factorization of K. The notation
+K[2] means the quadratic coefficient and x_p is the other K
+root. The original partial fractions supply all other terms.
+The quadratures use acb.integral with checked square-root and
+power branches. A real root within 10^(−30) of A or x_m is
+enclosed about that endpoint after checking the function sign
+at the point 10^(−30) below it. The other roots use bisection.
+
+Complex disks
+
+Here are the analytic details underlying radius() in major.py.
+Following the central interpolation method in ../../transition,
+use a disk of radius ρ about a real j. Since log H is j plus a
+constant, this is also a disk in log H. All majorants below
+are checked by interval arithmetic. Centers for root bounds
+are the true real roots unless a pole-centered disk is used.
+Real root enclosures in the program include the true centers.
+
+For an ordinary inverse let the local log-height increment
+at displacement w be Σ d_i log(1+w/u_i). The u_i are the
+signed distances to the roots of each factor. For a turn they
+are e,e−A with weights m,1. For a wall endpoint they are
+x±√(1−d_wall²), x−x_m, x−x_p with weights m,m,1,1. The
+code chooses α>1 and a radius h₁=αρ/|Σ d_i/u_i| smaller
+than every |u_i|, satisfying
+
+  Σ d_i h₁²/(2|u_i|(|u_i|−h₁)) < (α−1)ρ.
+
+The left side bounds the log-series remainder beyond the
+linear term. Rouché gives exactly one simple inverse in the
+disk of displacement h₁ for each log-height increment of
+modulus ≤ρ. It continues analytically throughout.
+
+At the upper turn one can instead center at A with
+h₁=2H exp(ρ)/(q A^m). The tested inequality
+(1−h₁/A)^m>1/2 implies |q(A−u)u^m|>H exp(ρ) on the
+boundary. At the inner wall root use center x_m and
+h₁=2H exp(ρ)/(Q(x_m)^m |K'(x_m)|). Factorization of K
+and the Q polynomial give the analogous inequality from
+
+  (1−h₁/(x_p−x_m))(1−h₁(2|x_m|+h₁)/Q(x_m))^m > 1/2.
+
+These disks also give one simple analytic inverse by Rouché.
+The radii lie below 10^(−5), and the disk edges are beyond
+the appropriate real maximum, selecting the desired branches.
+
+For each resulting radial endpoint u the code stores its real
+center, error du, the center k of H/u^m, and error dk.
+For the pole-centered cases the center k is zero. The errors
+follow by the linear turn polynomial or quadratic wall
+polynomials. All radial endpoints and the straight segments
+between them have real part >.05 and modulus <2.
+
+For any pair of endpoints e,f, bound the radius dτ of
+τ=f/e−1 about its real center τ₀ by quotient arithmetic.
+If both k centers exceed their errors, a second bound is
+
+  (1+τ₀)(exp(−log((1−dk_e/k_e)(1−dk_f/k_f))/m)−1).
+
+Indeed log(f/e)=(log k_e−log k_f)/m by continuation from
+the real centers. This bound preserves the cancellation
+between two nearby endpoints which move together.
+
+Lower anchors have Re τ≥T=τ₀−dτ>0. Put s=v². Then
+
+  |1−(1+sτ)^(−m)|/s ≥ (1−(1+sT)^(−m))/s
+                       ≥ 1−(1+T)^(−m)
+
+by concavity, including the continuous limit at zero.
+Multiply the last bound by a lower bound for |k_l| and
+subtract q times an upper bound for |d|. The result exceeds
+10^(−8) for both lower anchors. This bounds the modulus of
+the argument of the square root in the anchored formula
+away from zero.
+
+At the upper anchors use T≥|τ|, T<1. The same quotient
+is at most (1−T)^(−m)−1 by the binomial series. Here q
+times a lower bound for |d| minus this last bound times an
+upper bound for |k_r| exceeds 10^(−8). In all anchors
+replace |d| by the appropriate signed d in continuation.
+The disk is simply connected, so the square roots continue
+from their positive real values without zeros.
+
+On the W segment use u=y+(z−y)s and τ=z/y−1. The program
+checks T=τ₀−dτ>0 and a lower bound F>.01 on Re p(u−L₀).
+The remaining term is k_y(1+sτ)^(−m). If k_y+dk_y<F/2
+in center-error notation, its modulus never exceeds F/2.
+Otherwise set
+
+  V=min(1, ((2(k_y+dk_y)/F)^(1/m)−1)/T).
+
+For s>V the modulus is at most F/2. Up to V its argument
+has absolute value at most asin(dk_y/k_y)+m V dτ/(1+V T),
+checked below 1.57. Thus Re R_W(u)>.005 throughout.
+
+For the edge terms all signed pole distances except to x_m
+stay in the right half-plane with real part >.01 and modulus
+<3. The substituted log-distance to x_m has modulus below
+10000, using |log H|<3000, m<736 and the radial bounds.
+The partial fraction coefficients satisfy |b|<1, |c|<20,
+and |G|<6. Thus both edge terms together cost less than
+10^7. For |u|<2 we have |E₁|, |E₂|<20000. Each anchored
+integral costs at most 4·20000/(.05²·10^(−4)), and the
+regular integral less than this. These bounds give |S|<10^13
+on every tested disk, with holomorphy by integration on
+the fixed real parameter intervals.
+
+Interpolation
+
+On each closed interval [u,v] the program checks a disk
+about the midpoint with radius 1.065(v−u). This contains
+the Bernstein ellipse of parameter 4, with semimajor axis
+1.0625(v−u). A degree n Chebyshev interpolant at the n+1
+cosine extrema has uniform error below 10^15·4^(−n).
+Indeed Laurent expansion after x=(w+w^(−1))/2 on the
+normalized interval bounds each Chebyshev coefficient of
+positive degree k by 2·10^13·4^(−k). At the nodes each
+term of degree above n aliases to a single term of degree
+at most n. Both have modulus at most one on the interval,
+giving the bound by summation.
+
+The code uses a discrete Fourier transform of the reflected
+node list. It adds every coefficient radius and the full
+absolute bound of any discarded term to the error. It
+converts the retained midpoints to a power polynomial by
+the Chebyshev recurrence. After intersection with the sign
+test intervals, it subdivides and maps each part affinely
+to [−1,1]. The constant coefficient, sum of absolute
+higher coefficients and error establish the stated inequalities.
+All block boundaries are shared. Proposal radii alone give
+no certificate. Every final midpoint disk and interpolant
+is checked. This proof has no formal verification.

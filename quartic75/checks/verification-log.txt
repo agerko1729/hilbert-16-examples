@@ -1,0 +1,177 @@
+Numerical and source checks for the rational planar quartic
+==========================================================
+
+The full numerical suite and the supplementary checks below ran on
+scratch copies of the original distribution. The computations that
+require FLINT used Linux x86-64, Python 3.13.5, python-flint 0.9.0
+and FLINT 3.6.0. The standard-library checks used Python 3.12.16.
+Directory names below are relative to the verification tree.
+
+The upper bound requires the written analytic proof as well as the
+interval tests. The earlier Lean audit concerns degree, existence,
+disjointness and hyperbolicity. This run reconstructed and compared
+the Lean sources and checked the audit record. It did not rebuild
+the Lean proof.
+
+Full numerical suite
+--------------------
+In companion/anc
+    python -I -B check_all.py --parallel
+
+Python 3.13.5 python-flint 0.9.0
+32 numerical inputs match the manifest
+Next106/global/major/major.py passed in 57.9 s
+   Full cover 79 blocks 3887 nodes
+After75/wider/checkwide.py passed in 90.5 s
+   M(u^2) < 0 from 2*a through every regular oval up to the center.
+After75/escape/check_scalars.py passed in 0.8 s
+   All fixed-input and shell inequalities for barrier.tex passed.
+After75/escape/clearance.py --reference passed in 6.8 s
+   Normalized reference [-1.00000000000e-16000 +/- 1.07e-16012]
+After75/negative/peaks.py passed in 0.7 s
+   Peak checks passed.
+After75/negative/saddle.py passed in 6.1 s
+   Saddle approach checks passed.
+After75/negative/low.py --reuse-reference passed in 1.0 s
+   Low sign count passed. Exactly two central and three annular zeros per side.
+Next106/transition/sandwich.py passed in 0.3 s
+   Both envelopes have exactly one simple root in each of the seven windows.
+Next106/transition/four.py passed in 4.0 s
+   Four simple zeros on each side from 6a to .0021. Normalized tail [3.7971827e-25 +/- 4.69e-33]
+Next106/transition/anchors.py passed in 0.5 s
+   Inputs bounded and nine known root windows strictly between switches.
+Next106/global/geometry.py passed in 0.5 s
+   Ordered stationary heights and box Hessians passed.
+Next106/global/rest/checkrest.py passed in 7.0 s
+   Exterior sign, slope, contact and peak checks passed.
+Paper75/arxiv/anc/check.py passed in 151.0 s
+   All arithmetic checks passed for the fixed field (75 hyperbolic brackets).
+Next106/transition/middle.py passed in 273.5 s
+   blocks 268 nodes 15823 full
+32 numerical inputs match the manifest
+14 full commands passed
+
+Supplementary short-chord check
+-------------------------------
+In main/anc
+    python -I -B short_chord.py
+
+Input SHA-256 03fc939d94dda083a793f327e14f0083d85da8abf5c72116df6ea37075f3d19c
+k    enclosure of c_k    floor(10^396 * a_*^k * c_k)
+ 3   [-2523966876469, -2523966876468] 10^-333   -51289435781
+ 5   [1452012203070, 1452012203071] 10^-287   21972394288281
+ 7   [-655265093733, -655265093732] 10^-242   -738392025742242
+ 9   [5791073139441, 5791073139442] 10^-199   4859503075397657
+11   [-1377351938496, -1377351938495] 10^-155   -8606777639420878
+13   [973483235042, 973483235043] 10^-112   4529882968116251
+15   [-1909752428994, -1909752428993] 10^-70   -661756816211766
+17   [718366395083, 718366395084] 10^-28   18536605496127
+19   [-1496596656425, -1496596656424] 10^-22   
+21   [1047617659497, 1047617659498] 10^-16   
+23   [-2993193312850, -2993193312849] 10^-11   
+25   [2992632554790, 2992632554791] 10^-6   
+Upper bound on the tail expression [1541435738149, 1541435738150] 10^-32
+Upper bound with the additional DYSeries term [1541435738149, 1541435738150] 10^-32
+All eight floors and both finite tail inequalities passed.
+1200 bits, 4719 interval products, 43 reciprocals.
+
+Supplementary exterior check
+----------------------------
+In companion/anc/Next106/global/rest
+    python -I -B review.py
+
+The last two lines have the same label in the original script. They
+are evaluated in the order center - 9e-18, center + 9e-18.
+
+left contact [-0.001511036 +/- 8.17e-9]
+right contact [-1.180646e+9 +/- 3.90e+2]
+positive peak [-0.0001605754 +/- 6.93e-10]
+negative peak [0.0001605754 +/- 6.58e-10]
+Left minor throughout original full box [5.65951935e-11 +/- 1.14e-15]
+Full lower I'(h) throughout original full box [6.61096644e-8 +/- 1.20e-11]
+Full lower at smaller endpoint [5.013890181e-25 +/- 1.06e-31]
+Full lower at smaller endpoint [-6.886315297e-25 +/- 1.06e-31]
+
+Source reconstruction and independent comparisons
+-------------------------------------------------
+In a scratch copy of main/anc
+    python -I -B read_lean.py
+    python -I -B read_lean.py --check
+    python -I -B lean/tools/field_data.py coefficients.json
+    python -I -B compare_field.py
+    python -I -B make_full.py
+    python -I -B make_full.py --check
+    python -I -B period_crosscheck.py --anc .
+
+Verified 1391 modules. Wrote 1391 files.
+Verified 1391 modules. Wrote 0 files.
+Checked every digit of the 24 fixed rational inputs.
+All 24 rational inputs and the epsilon exponent agree.
+The two X^4 coefficients are respectively negative and positive for this epsilon.
+All 90 rational entries of the 30 monomial rows agree. No extra terms.
+Monomials SHA-256 (LF) f0f9bb058d390320b90e3d839a3e362e6cea854f733badf741e0c7a051e6c48d
+python-flint 0.9.0, FLINT 3.6.0
+Computed node 1/16
+Computed node 2/16
+Computed node 3/16
+Computed node 4/16
+Computed node 5/16
+Computed node 6/16
+Computed node 7/16
+Computed node 8/16
+Computed node 9/16
+Computed node 10/16
+Computed node 11/16
+Computed node 12/16
+Computed node 13/16
+Computed node 14/16
+Computed node 15/16
+Computed node 16/16
+cbf9228a389f6ac3e1d3c1a12dc53782d7d78840365dabdcdee308bbdfae763c FOTab0.lean
+8d3ca196f1f4b3c070d3a47cd3ff12b162790e8fb508ce6137a258f6290cc081 FOTab1.lean
+a1087ab0ae10385660203f243e15beeb8ac0348f7cc30d6e03d84c7966bf71bf FOTab2.lean
+d170d09fa5806b60b6a8b28c4ee90a0dcb45c536f84da9c2ff18bfea4f852a24 FOTab3.lean
+b4e1236c54f9dadb6baf71d96124ec855e6be921b021487a45f115abe0f876b9 FOTab4.lean
+c5d47507c6173c1729c3a2aeb8b813ee40669580b1d34db103d88d5e781f67aa FOTab5.lean
+b25d515fa69402f7a300f06981a31cc219e697ccd48c0f2a487bbae62b04e8c8 FOTabLabel.lean
+Verified all seven full-oval tables.
+cbf9228a389f6ac3e1d3c1a12dc53782d7d78840365dabdcdee308bbdfae763c FOTab0.lean
+8d3ca196f1f4b3c070d3a47cd3ff12b162790e8fb508ce6137a258f6290cc081 FOTab1.lean
+a1087ab0ae10385660203f243e15beeb8ac0348f7cc30d6e03d84c7966bf71bf FOTab2.lean
+d170d09fa5806b60b6a8b28c4ee90a0dcb45c536f84da9c2ff18bfea4f852a24 FOTab3.lean
+b4e1236c54f9dadb6baf71d96124ec855e6be921b021487a45f115abe0f876b9 FOTab4.lean
+c5d47507c6173c1729c3a2aeb8b813ee40669580b1d34db103d88d5e781f67aa FOTab5.lean
+b25d515fa69402f7a300f06981a31cc219e697ccd48c0f2a487bbae62b04e8c8 FOTabLabel.lean
+Verified all seven full-oval tables.
+Relative difference of the two scales [2.2768560978186e-24 +/- 3.05e-38]
+Weighted Chebyshev error with the Lean scale [4.3443120010804e-8 +/- 2.32e-22]
+Computing eight columns with 10,240 nodes.
+12 even coefficient bounds for Lean and 12 odd cross-checks passed.
+T16 weighted coefficient error [4.34431200e-8 +/- 1.09e-17]
+Normalized Cauchy tail bound [3.33401729e-66 +/- 6.81e-76]
+16 disjoint windows, opposite endpoint signs and absolute slope >14.
+Upper bound on the common-scale weighted difference [2.36049752648874e-112 +/- 7.19e-128]
+Both finite polynomial approximations agree within the stated tolerance.
+
+Comparison with the supplied release and earlier Lean audit
+-----------------------------------------------------------
+The source digests were checked against the original distribution
+manifests. Generated modules were compared with the files in the
+standalone ZIP. The historical object files are outside these archives.
+
+Verified all 26 entries of the journal distribution manifest.
+Verified all 152 manifest entries in submission/verification.zip.
+Verified all 95 manifest entries in author-materials/development-sources.zip.
+998d2c42a7e63652b643252453245b2073ef59d46b312279897391dd39a9a36b main-lean-validation.txt
+0e93886581d54af47e465a6dfb95a85ca67edef246580b4e75e9a7917617ff4a main-reconstruction.txt
+83e46c9337006020ad7b1fc23217f60cde8a74905b269d4d867b9ff44c235662 main-expanded.sha256
+1f6ba32dd40e35ed821c546edd39f7b46c45c4e8e2803d58a56215b42fb030c0 quartic75-full.zip
+The 17 shared numerical files in the two proof trees agree byte for byte.
+All 1,413 reconstructed Lean sources agree byte for byte with the standalone archive.
+All 1,413 Lean digests agree with the expanded release manifest.
+The field inputs, build pins and both Lean helper scripts agree.
+All 163 individual Full source digests in the earlier Lean audit match.
+The earlier audit labels 2 Full modules BUILD and 161 REUSE.
+It also records 1,238 reused base modules and a rebuild of the umbrella.
+Six earlier axiom reports list propext, Classical.choice and Quot.sound.
+This comparison checks source integrity and the earlier record. It does not run Lean.

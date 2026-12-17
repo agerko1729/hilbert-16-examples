@@ -1,0 +1,14 @@
+Title
+A planar quartic vector field with exactly 75 limit cycles
+
+Abstract
+We construct a planar polynomial vector field of degree four with rational coefficients and prove that it has exactly 75 nonconstant periodic orbits. All are hyperbolic. They form four disjoint nests of 38, 22, 11 and 4 cycles. This gives $H(4)\ge 75$ in Hilbert's sixteenth problem. In an auxiliary plane, a line representing infinity cuts the ovals of a first integral. On divided central ovals the two first-order displacements are opposites. Each of 22 zeros yields one cycle on each side of the line. A second-order calculation gives 16 more on uncut ovals, where the first-order displacement vanishes. The remaining 15 lie between two conics. To exclude further orbits, we bound the variation of energy along an arbitrary periodic orbit and compare its interior with explicit superlevel regions, even at a saddle connection. The exact count persists on an open set of coefficients. The proof uses interval arithmetic. A separate Lean proof covers existence and hyperbolicity of 75 cycles.
+
+Primary category
+math.DS
+
+MSC2020
+34C07 (Primary), 34C05 (Secondary)
+
+Comments
+52 pages, 2 figures. The coefficient data and an individual cycle catalog are included. The numerical proof and Lean formalization of the lower bound are available at https://github.com/agerko1729/hilbert-16-examples/tree/quartic75-v1/quartic75 . The manuscript describes the use of OpenAI Codex.

@@ -1,0 +1,62 @@
+\section{The rational vector field}
+\label{sec:field}
+Use the entries $p,q,d,t,m$ of \texttt{geometry} and put
+\[
+ c=(1-t^2)/(1+t^2),\qquad e=2t/(1+t^2),\qquad \nu=1/m .
+\]
+They give $p\simeq1.02575,\ q\simeq 12.5318,\ d\simeq.25762,\ t\simeq.1889045$
+and $m\simeq735.05549$. The value of $m$ only enters
+the equations as a scalar. In auxiliary coordinates put
+\[
+ U=cx-ey,\quad W=ex+cy,\quad L=y+d,\quad
+ Q=1-U^2-W^2,\quad K=1-pU^2-qW^2 .
+\]
+The eleven entries of \texttt{omega} in order are
+\[
+ (A_{1,0},A_{1,1},A_{1,2},A_{2,0},A_{2,1},A_{2,2},
+  G,t_0,t_1,t_3,t_5).
+\]
+Take $A_i(z)=\sum_{j=0}^2 A_{i,j}z^j$. Define
+\begin{align*}
+ \omega&= A_1(Q)dW - A_2(Q)dU
+  -\tfrac12 Q(A_{1,2}W-A_{2,2}U)dQ-G\,dK,\\
+ T(x)&=t_0+t_1x+t_3x^3+t_5x^5,\qquad b(x)=-t_5x^4 .
+\end{align*}
+The seven entries of \texttt{Y} are $y_1,\ldots,y_6,\gamma$.
+Use the six $y_j$ in the exact formulas of
+Section~\ref{sec:controls} to set
+\[
+ K^*=K+\epsilon(u_U U+u_W W),\quad
+ \omega^*=\omega+\epsilon\omega_1,\quad
+ \epsilon=10^{-50\,000\,000},\quad \sigma=\epsilon\gamma .
+\]
+The appearances of $K$ in $\omega$ and $\omega_1$
+remain centered. Put
+\[
+ \alpha=K^*dQ+\nu Q\,dK^*+\epsilon QK^*dL/L
+ -\sigma(\omega^*+\epsilon b\,dx+\epsilon T\,dL/L).
+\]
+The actual field in coordinates $(X,Z)$ is
+\begin{equation}\label{field75}
+ (\dot X,\dot Z)=Z^4(-x\alpha_x-L\alpha_y,-\alpha_x),\qquad
+ x=X/Z,\qquad y=1/Z-d .
+\end{equation}
+Here $\alpha_x,\alpha_y$ are coefficients of the form.
+The homogeneous part of degree four in $\omega$ annihilates
+the radial vector $(x,y)$, and $xb+T$ has degree at most four. Thus both
+entries in parentheses are polynomials of total degree
+at most four in $x,L$, with powers of $\epsilon$ at most
+two. Each $x^iL^j$ becomes $X^iZ^{4-i-j}$ after the
+substitution and multiplication by $Z^4$.
+In particular the formula extends polynomially to $Z=0$.
+The script \texttt{plane.py} expands it over the rationals,
+checks the table, and finds a coefficient of degree four
+whose constant part in $\epsilon$ has magnitude above one.
+All parts have magnitude below $10^{22}$, proving exact
+degree four. On $Z\ne0$ the auxiliary equations are
+$Z^2(-\alpha_y,\alpha_x)$. Each half-plane of fixed
+sign of $L$ maps diffeomorphically to the half-plane with
+that sign of $Z$.
+
+
+\input{controls}

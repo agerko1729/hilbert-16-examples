@@ -1,0 +1,85 @@
+At least 57 hyperbolic limit cycles of the fixed rational quartic
+
+Result
+------
+RingChord.fifty_seven in Quartic75/Exterior/ARFiftySeven.lean proves
+
+  (57 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+The theorem has no hypotheses. RingChord.fifty_seven_images gives
+an injective family of orbit images in the polynomial plane.
+The count includes 44 cut central cycles, seven exterior peak
+cycles and six cycles from the two exterior half-annuli. LOW.txt
+and EXTERIOR.txt describe the first two groups.
+
+These are lower bounds for the same field. The proof does not
+match individual orbits with the witnesses of the conditional
+results in Audit.lean. The two earlier lower peak levels and
+16 uncut central cycles of the article lie outside the scope
+of the present count.
+
+Rechecking
+----------
+Use Lean 4.30.0 and the pinned mathlib v4.30.0. In lean/ run
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditAnnular.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+AuditAnnular.lean checks the explicit lower bound and prints
+the axioms of both results. The only axioms are propext,
+Classical.choice and Quot.sound. The field check compares
+every digit of the 24 rational inputs. Rebuilding the earlier
+integer certificates can take substantial time and memory.
+
+Three intervals, two first returns
+----------------------------------
+The nominal contour in each half-annulus has inner and outer
+level arcs joined by two segments of the cut. EANominal identifies
+the angular integrals with opposite signs of the same function,
+RingChord.test F. Here F = log t and the return label is h = −F.
+Upper and lower refer to the two half-planes in the polynomial
+plane. The table gives the signs of RingChord.test at the ends of
+each interval, in order of increasing t within that interval.
+
+    t at start        t at stop         Signs
+    0.0022            0.0029             +  −
+    0.000005          0.00001            −  +
+    1.469 × 10^−22    1.472 × 10^−22     +  −
+
+1. EAData defines a fan of rays based on the cut. EAPolar
+   inverts the radial height function. EANominalContour joins
+   the four parts of each nominal path. In ARData the period
+   test is the inner contribution minus the outer contribution.
+   Each includes the endpoint difference of a cut primitive.
+
+2. ARTest differentiates the period with its four moving
+   contacts. ARValue separates an ellipse reference term from
+   the inner integral. ARRef uses the bounds in REFERENCE.txt
+   to estimate its contribution at the smallest values of t.
+   ARInnerCut isolates the large logarithmic terms of the cut
+   primitive. AROuterMass estimates the outer integral.
+
+3. ARProbes and ARSign prove that the test exceeds one in
+   absolute value at each endpoint and that its derivative
+   with respect to F exceeds one in absolute value throughout
+   each interval. ARLabel reverses the endpoints when passing
+   to h. ARCertified supplies three windows for each chart.
+
+4. EAWindow bounds the effect of passing from the nominal
+   integral to the normalized return displacement. It gives
+   a unique simple fixed point per window in each chart.
+   EAPhysical identifies the first returns of the polynomial
+   field. The proof handles each half-plane separately.
+
+EAImages separates the six images from the central group by
+the sign of Chart.ellipse. Every point on an annular image has
+Chart.energy strictly between −53 and −5, while the peak images
+have energies strictly between −3 and 0. The two half-planes
+are disjoint, and within each chart the first returns distinguish
+images from different windows.
+
+This extension was developed using OpenAI Codex. The article,
+README.txt and the earlier guides describe the mathematical and
+software sources, including the FourCycles project.

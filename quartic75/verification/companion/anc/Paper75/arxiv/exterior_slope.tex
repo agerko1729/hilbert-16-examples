@@ -1,0 +1,116 @@
+\subsection*{The return multiplier}
+
+Fix $\epsilon>0$. The field is analytic along the finite traversal
+just constructed. Analytic dependence of the flow on the initial
+mark and transversality at the final mark give a locally analytic
+hitting time. This hit remains the first return for nearby marks.
+Indeed, transversality controls both ends and the intervening
+compact subarc stays away from the closure of the section.
+The resulting local map is analytic, with the opposite-time
+return as its inverse. The path itself depends differentiably on
+$F$ if we rescale its travel time to $0\le v\le1$, allowing
+negative travel time for the prescribed orientation. Write
+$z_*(v,F)$ for this path, $\dot z_*=\partial_v z_*$ and
+$V_*=\partial_F z_*$. We need no bound on the travel time
+or on $V_*$.
+
+Recall that $E=f_\epsilon^*$ and $B=dE-\sigma\Theta$.
+Put $w=B(V_*)$. We have $B(\dot z_*)=0$, and
+\[
+ \partial_v w
+ =\partial_F\big(B(\dot z_*)\big)+dB(\dot z_*,V_*)
+ =\sigma\,d\Theta(V_*,\dot z_*) .
+\]
+The factor $\epsilon\,dt/t$ in $B$ disappears in $dB$.
+Choose any vector $N_B$ along the path with $B(N_B)=1$.
+In the plane $V_*-wN_B$ is parallel to $\dot z_*$,
+so the scalar equation integrates to
+\begin{equation}\label{eq:extmult}
+ w(1)=w(0)\exp(\sigma J_*),\qquad
+ J_*=\int_{\Gamma^*}d\Theta(N_B,\cdot).
+\end{equation}
+This integral is independent of the choice of $N_B$,
+which may be made separately on each piece.
+
+For the nominal contour we use the Gelfand--Leray variation
+on the level arcs. The resulting formula is
+\begin{equation}\label{eq:extvar}
+ \mathcal I_{\rm ext}'(F)
+     =\int_{\Gamma(F)\setminus\{L=0\}}d\psi(N,\cdot).
+\end{equation}
+Indeed each arc can be varied smoothly in $F$ by the
+level chart and the transverse endpoint equations. In
+differentiating its integral one obtains the integral of
+$d\psi$ applied to the variation and the tangent, plus
+endpoint terms. The latter cancel pairwise on the closed
+contour. On a level arc the variation has $df$ equal to
+one, so differs from $N$ by a tangent vector. On a cut
+segment it is tangent to the line and contributes zero.
+
+To compare \eqref{eq:extmult} and \eqref{eq:extvar}
+we use the following three choices.
+\begin{itemize}
+\item On a regular arc take $N_B=N/B(N)$. Since $B=df-S$
+there and $|S|\le\epsilon\delta^{-62}$, we have
+$|N_B-N|\le 2\epsilon\delta^{-68}$ at the same point.
+\item On an end piece take $N_B=\partial_x/(f_x-R_x)$,
+of norm at most $4/\delta$.
+\item On a middle piece take
+$N_B=\partial_t/(f_t+\epsilon/t-R_t)$, of norm
+at most $2t/\epsilon\le2\epsilon$. The singular
+coefficient of $dt$ thus makes the middle contribution
+small.
+\end{itemize}
+In particular $|N_B|\le\delta^{-4}$ and by
+\eqref{eq:qsize} we have $|d\Theta|,|d\psi|\le\delta^{-8}$.
+Hence $|J_*|<\delta^{-13}$. On overlapping regular
+arcs parametrized by $s$, the two integrands differ by
+less than $\delta^{350}$. Indeed the points and their
+$s$ derivatives differ by less than $\delta^{380}$.
+The values of $N$ differ by at most $\delta^{-9}\delta^{380}$,
+and those of $d\Theta$ on the actual arc and $d\psi$
+on the nominal arc by at most
+$2\epsilon\delta^{-15}+2\delta^{-10}\delta^{380}$.
+The unmatched regular pieces have total length
+less than $100\delta^{370}$. Each end piece and its
+nominal counterpart have length less than $\delta^{50}$.
+On the middle pieces the actual integral has magnitude
+at most $16\epsilon\delta^{-8}$ in total, while the
+nominal contribution is zero. Thus
+\begin{equation}\label{eq:extlog}
+       |J_*-\mathcal I_{\rm ext}'(F)|<\delta^{35}.
+\end{equation}
+
+Finally, on the section put
+$b_\Sigma=\Theta(\partial_\ell)/(dE/d\ell)$ and denote
+its values at the initial and final marks by $b_i,b_f$.
+On the section interval above, $|dE/d\ell|\ge\delta^4/2$,
+$|d^2 E/d\ell^2|\le\delta^{-4}$ by \eqref{eq:qsize}
+and $t>\delta^4$. The quotient rule gives
+$\|b_\Sigma\|_{C^1}\le\delta^{-24}$, hence
+$|b_f-b_i|\le 2|\sigma|\delta^{-37}$ by the bound on
+the distance between marks. Now $w(0)=1-\sigma b_i$
+and $w(1)=(1-\sigma b_f)\mathcal P'(F)$. Thus
+\[
+ \mathcal P'(F)=e^{\sigma J_*}\frac{1-\sigma b_i}{1-\sigma b_f}>0,
+ \qquad
+ \mathcal D_{\rm ext}'(F)
+    =\frac{e^{\sigma J_*}-1}{\sigma}
+        +e^{\sigma J_*}\frac{b_f-b_i}{1-\sigma b_f}.
+\]
+Since $|\sigma|\le\delta^{999}$, the first term in
+$\mathcal D_{\rm ext}'$ differs from $J_*$ by at most
+$|\sigma|\delta^{-26}$ by Taylor's inequality. The second
+term is bounded by $8|\sigma|\delta^{-37}$. Together with
+\eqref{eq:extlog} this proves \eqref{eq:exteriorC1}.
+\end{proof}
+
+At a fixed point of the return the section marks coincide by
+the local injectivity of $E$, and the multiplier in the stated
+orientation is $e^{\sigma J_*}$. This is the Poincar\'e multiplier
+formula in differential form~\cite[Thm.~3.3]{movasati}.
+The derivation above retains the endpoint ratio for open paths.
+The multiplier for the
+opposite orientation is its reciprocal. A nonzero
+$\mathcal D_{\rm ext}'$ at a fixed point therefore
+establishes hyperbolicity in physical time.

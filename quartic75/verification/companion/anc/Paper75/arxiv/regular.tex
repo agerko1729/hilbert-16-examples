@@ -1,0 +1,81 @@
+\subsection{Verification of the six directions on full ovals}
+\label{sec:controlverify}
+Use the notation of Section~\ref{sec:controls}, writing $t=t_k$.
+
+Hold $h=Q^m(K+\lambda P)>0$ fixed and continue a regular central
+oval with counterclockwise orientation in $(U,W)$. Denote integration
+on it by $\oint_\lambda$. Its period for a differential $\eta$ is
+\[
+ \oint_\lambda\frac{\eta}{Q(K+\lambda P)}
+       =\frac1h\oint_\lambda Q^{m-1}\eta.
+\]
+In each row the unit column is the $\lambda$ derivative of this
+period at zero for $\eta=\rho\,dR$, divided by $2\pi$.
+Indeed at fixed polar angle the old value of $f$ changes by
+$-\lambda P/(mK)$ to first order. Differentiating the old form
+$\eta/(QK)=n_1\,d\theta+u_1\,df$ along the moving oval and including
+the denominator change gives the angular mean of
+\[
+ -(n_1+m^{-1}\partial_f n_1)P/K-m^{-1}u_1\partial_\theta(P/K).
+\]
+
+For $\eta=\omega$ the other row's part is invariant under $R\mapsto-R$,
+which reverses orientation. Its integral is zero. The same holds
+for $-G\,dK$. Integrating the remaining part by parts gives
+\[
+ \rho\oint_\lambda Q^{m-1}
+   \big[a(Q)\,dR-\tfrac12 Q a_2 R\,dQ\big]
+ =-\rho\oint_\lambda Q^{m-2}R E(Q)\,dQ.
+\]
+Let $\ell$ be the coefficient of $R^2$ in $1-K$ and put
+$\Delta=k-\ell$. Then
+\[
+ \Delta R^2=k-1-kQ+hQ^{-m}-\lambda P .
+\]
+Differentiate this identity both along the oval and with respect
+to $\lambda$ at zero. Subscripts $\lambda$ below refer to a smooth
+moving parametrization. Eliminating the common derivative in $Q$
+gives $R_\lambda\,dQ-Q_\lambda\,dR=-P\,dQ/(2\Delta R)$.
+The quotient extends across $R=0$ because on the centered oval
+\[
+ (kQ+mK)\,dQ=-2\Delta RQ\,dR .
+\]
+Differentiation of the last integral for $\omega$, followed by
+integration by parts of the $dQ_\lambda$ term, therefore gives
+the period derivative
+\[
+ \frac{\rho}{2\Delta h}\oint_0 Q^{m-2}\frac P R E(Q)\,dQ .
+\]
+The unit form $\rho\,dR$ gives the same expression with $E=m-1$.
+
+The correction for this row is
+$\rho(P A_P\,dR+R B_P\,dP)$.
+Integrate the $dP$ term by parts with weight $Q^{m-1}$ and use
+the centered identity for $dR$. In the preceding period integral
+this correction contributes in place of $E$ the numerator
+\[
+ (kQ+mK)(B_P-A_P)
+ -2(k-1-kQ+K)\big[(m-1)B_P+QB_P'\big].
+\]
+Writing $C=C_0+C_1Q$, we have $A_P-B_P=C$ and
+$(m-1)B_P+QB_P'=-mC/2$. Thus the numerator equals
+\[
+ -k(m+1)(Q-t)C=u_P[E(t)-E(Q)].
+\]
+The shift adds $u_P E(Q)$, leaving $(m-1)y$ as required.
+The two corrections sum with $\chi(U\,dW-W\,dU)+y_4 U\,dW$,
+which realizes the first four columns since
+$U\,dW-W\,dU=(1-Q)\,d\theta$. The function \texttt{check} in
+\texttt{regular.py} verifies these six identities over
+$\mathbb Q[Q,K]$ for given base data.
+
+The derivative in $\epsilon$ of the period at zero is linear
+in the changes of the conic and the form. On compact ordinary
+bands the extra $\epsilon\log L$ in the first integral and the
+explicit passage terms retain their previous first-order contribution.
+The base period vanishes identically, so a first-order change of
+the level label also contributes zero. Hold $\gamma\ne0$ fixed and
+take $\sigma=\epsilon\gamma$. In the limit as $\epsilon\to0$ the
+six columns enter the return displacement divided by $2\pi\sigma\epsilon$
+with multipliers $y_1,\ldots,y_6$. The second order term in
+$\sigma$ uses the unchanged base data in this limit.

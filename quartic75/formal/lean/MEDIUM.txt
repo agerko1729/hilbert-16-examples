@@ -1,0 +1,100 @@
+At least 22 distinct hyperbolic limit cycles of the fixed quartic
+
+Result
+------
+The Lean theorem in Quartic75/Medium/UNTwentyTwo.lean is
+
+  Mid75.twenty_two
+    (22 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+It has no arguments or extra axioms. Mid75.twenty_two_images gives
+an injective family of images in the polynomial plane. Each is the
+range of a nonconstant periodic solution with a transverse forward
+first return of positive derivative different from one. Each image
+has an open neighborhood meeting no other periodic orbit.
+
+This extends Cap75.fourteen by proving eight more cycles for exactly
+the same rational input. The added images come from four larger
+short chords on each side of the cut. Here, the scale 1/3000 used
+for the energy coordinate only changes the charts of the proof.
+The polynomial coefficients and epsilon in the ODE do not change.
+
+Lean now covers eleven of the twelve central short-chord windows
+on both sides. The proof uses separately defined initial sections
+and its own narrowed windows. It does not prove equality of
+images with those in the conditional 75-cycle implications.
+The count of 22 includes the first 14. It adds nothing to the
+paper's lower bound of 75. The 75-cycle theorems in Audit.lean
+still require additional hypotheses.
+
+Check the proof
+---------------
+Use the pinned Lean 4.30.0 toolchain and mathlib v4.30.0. In lean/
+run the following commands. The first obtains mathlib objects if
+they are not already cached.
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditMedium.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The audit checks the type and lists the axioms of the theorem.
+The expected list is propext, Classical.choice and Quot.sound.
+The optional Python check compares all 24 inputs with the rational
+data in FieldData.lean. It is external to the proof.
+
+How the eight additional cycles are proved
+------------------------------------------
+In Quartic75/Medium, MC identifies the short-chord calculation.
+The LN and UN files adapt the lower and upper charts to the larger
+coordinate scale. See FLOW.txt for the treatment of the first 14.
+
+1. In MCData and MCWall use the right abscissa b as a parameter.
+   The left abscissa A(b) is determined by equality of the two
+   wall heights. The nominal deficit in chart coordinates is
+
+       h(b) = 3000^2 (T - f_wall(b)).
+
+   It increases strictly on the interval of b used for the four
+   tests. MCIntegral gives the integral of a single density R(x,b)
+   from A(b) to b. The proof subtracts the same primitive on the
+   wall and the level arc. It uses the positive and negative
+   square root branches for the two rotated coordinates.
+
+2. Each MCSample file proposes two dyadic endpoints and integer
+   polynomials for the ellipse value, the two rotated coordinates
+   and a primitive of the density. The right endpoint is exact
+   by definition. The left one is an approximation. The common
+   denominator of the inputs to the polynomial checks is 2^1200.
+   The coefficients were proposed using python-flint. They need
+   no numerical justification from the program that proposed them.
+
+3. MCPoly, MCModel and MCResidual bound the error of each polynomial
+   operation on [-1,1]. Each MCVerify file checks the inequalities
+   by reduction in the Lean kernel. In particular they bound the
+   residuals of a linear differential equation, two square identities
+   and the density formula by 10^(-240). MCDensity bounds the
+   resulting absolute error of the chord integral by 10^(-200).
+   It includes the error from moving the left endpoint to A(b).
+
+4. MCSigns proves opposite signs of magnitude greater than 10^(-192)
+   at the two b values in each pair. The width in b is at most
+   10^(-124). The derivative of the integral is Lipschitz with
+   constant at most 10^50. MCTransfer and MCRelabel use the secant
+   slopes and the derivative of h to bound the slopes in the
+   coordinate of the return.
+
+5. LNCompare and UNCompare bound the normalized displacement
+   and its derivative against the contour test. LNPhysical and
+   UNPhysical construct transverse returns for Quartic75.field.
+   The sign of the second physical coordinate separates the two
+   sets of four. UNTwentyJoin proves that every new image lies
+   strictly below the first 14 in energy, so that all 22 images
+   are distinct.
+
+Provenance
+----------
+This extension was developed using OpenAI Codex. It uses the
+definitions and earlier work described in README.txt and FLOW.txt,
+including those credited to the FourCycles project. The paper
+provides the mathematical context and software references.

@@ -1,0 +1,188 @@
+\section{An explicit error bound on full central ovals}
+\label{sec:mixbound75}
+
+Assume that the centered data satisfy
+\[
+  1<p<q<13,\qquad 0<\nu<0.0014,\qquad
+  0.25<d<0.26,\qquad c^2+e^2=1 .
+\]
+Take the differential $\omega$ and the polynomials $T,b$
+of Section~\ref{sec:field}. Suppose $|G|\le10$ and the
+coefficients of $A_1,A_2$ and those
+of $T(x)$ have absolute value at most ten. No chord or reference
+conditions are needed. More generally, the proof allows any
+polynomial differential $\omega$ of degree at most four whose coefficients in $U,W$ have absolute
+value at most $10^4$ and whose periods $\oint\omega/(QK)$ vanish
+identically on the full central ovals. The displayed representative
+satisfies both conditions by expansion, half-turn symmetry and
+exactness of $dK/(QK)$ on each oval.
+
+Keep $T,b$ and the rotation fixed. Here $t$ varies in place of
+$\epsilon$. Let $0<\delta\le10^{-20}$. Write the perturbations as
+$K_t=K+tP$ and $\omega_t=\omega+t\eta$, where $P$ is a linear
+form and $\eta$ is any polynomial differential through
+degree four. Bound the absolute values of their monomial
+coefficients in $U,W$ by $\delta^{-1}$, and take
+$0<|\gamma|\le\delta^{-1}$. Use
+\[
+ g_t=\log Q+\nu\log K_t,\qquad F_t=g_t+t\log L,\qquad
+ \sigma=t\gamma .
+\]
+The tangency height $f_\tau$ always refers to $f=g_0$ for the
+centered data. Denote the right side of \eqref{mix} by $M(s)$,
+with the six linear terms understood as the total period
+derivative in the direction $(P,\eta)$.
+
+\begin{lemma}\label{lem:mixbound75}
+For $\delta\le s\le10^{-10}$ and $0<t<\delta^{20}$ the
+counterclockwise first return exists at the mark $F_t=f_\tau+s$
+near the centered oval. If $\Delta F_t$ is the final minus
+initial energy and $R(s)=\Delta F_t/(\sigma t)-M(s)$, then
+\[
+                   |R(s)|<\delta,\qquad |R'(s)|<\delta .
+\]
+One can instead keep the initial point on the centered level
+$f=f_\tau+s$ and measure the same energy difference. Either
+convention works on any fixed ray from a point of norm at most
+$0.1$, including the upward vertical from $(x_\tau,0)$ in the
+$(x,y)$ plane. Throughout the traversal the radial departure
+from the centered oval on each ray is at most $\delta^2$.
+\end{lemma}
+
+\begin{proof}
+At $(x,y)=(0,-d)$ we have $Q\ge0.9324$ and $K\ge0.1212$.
+Hence
+\[
+  0.929<0.9324(0.1212)^{0.0014}
+       \le \exp f_\tau \le 1-d^2<0.9375 .
+\]
+On all the centered levels in the lemma and at tangency,
+$Q\ge \exp f>0.929$ and $K>1-13(0.071)=0.077$.
+The norms of these points are below $0.267$, and
+$x_\tau^2<0.071-0.25^2<0.01$.
+The disk of radius $0.2$ about the origin is strictly inside
+each oval since there $\exp f\ge0.96(0.48)^{0.0014}>0.95$.
+At the contact point $a=(x_\tau,-d)$, we have $f_x(a)=0$
+and $0<f_y(a)<1$. Positivity follows from concavity and
+$f(0,0)>f_\tau$. The upper bound follows from
+\[
+  |\nabla f(a)|\le 2(0.267)
+       \big(1/0.929+0.0014\cdot13/0.077\big)<1 .
+\]
+The supporting tangent plane gives $s\le f_y(a)L$ everywhere
+on the centered oval. In particular $L\ge\delta$.
+
+Fix a real $s$ in the stated band. Write $(U,W)=o+r v(\theta)$,
+where $|o|\le0.1$ and $v=(\cos\theta,\sin\theta)$.
+The centered level has a unique radius $r_*(\theta)$ between
+$0.1$ and $0.4$. Since $\nabla^2 f\le-2I$ inside the central
+ellipse and $f(o)>f_\tau+s$, Taylor's inequality from $r_*$ to
+zero gives $f_r(r_*)<-r_*<-0.1$.
+
+We invert $F_t=f_\tau+s+E$ at each real angle for complex
+$|t|\le\delta^6$ and $|E|\le\delta^3$.
+On $|r-r_*|\le\delta^2$ the point has norm below $0.3$,
+and the real parts of $Q,K,K_t,L$ exceed $0.9,0.07,0.07,\delta/2$,
+respectively. Indeed $Q,K,L$ change by at most
+$\delta^2,8\delta^2,\delta^2$, respectively, and $|tP|\le\delta^5$.
+Use the principal logarithms. On this disk
+\[
+ |F_t-f|\le10^3\delta^5,\quad
+ |(F_t-f)_r|\le10^5\delta^5,\quad
+ |f_{rr}|\le10^5,\quad
+ |\nabla g_t|,\ |\nabla F_t|\le 2 .
+\]
+For the first two bounds use $|\log L|\le3/\delta$,
+$|\nabla L|=1$, $|\nabla P|\le2/\delta$ and
+\[
+  \nabla\log K_t-\nabla\log K
+       =t\big(\nabla P/K_t-P\nabla K/(K K_t)\big).
+\]
+The remaining bounds follow from $|\nabla Q|\le0.6$,
+$|\nabla K|\le7.8$ and $|Q_{rr}|\le2$, $|K_{rr}|\le26$.
+
+The map
+\[
+ r\longmapsto r-\frac{F_t-f_\tau-s-E}{f_r(r_*)}
+\]
+has derivative of modulus below $1/2$ and moves its center
+by at most $10(\delta^3+10^3\delta^5)<\delta^2/2$.
+Its fixed point $\rho(\theta,E,t)$ is periodic in angle and
+holomorphic in $(E,t)$. At the fixed point $|(F_t)_r|>0.05$,
+so implicit differentiation gives $|\rho_E|\le20$ and
+$|\rho_\theta|\le20$ using $|r|<0.5$.
+
+Put $\tau_t=T/(QK_t)$. In the coordinates $(\theta,E)$ write
+\[
+ \frac{\omega_t+t b\,dx}{QK_t}-\tau_t\,dg_t
+     =n_t\,d\theta+(u_t-\tau_t)\,dE .
+\]
+Both $n_t$ and $u_t$ have modulus below $10^{12}$ there.
+Indeed each polynomial coefficient function of $\omega_t$
+is bounded by $15(10^4+1)$, while $|T|,|b|\le60$.
+Division by $QK_t$ costs a factor below $16$, and the
+coordinate derivatives of $o+\rho v$ have norms below $21$.
+In these coordinates $\alpha/(QK_t)=(1-t\gamma u_t)dE-
+t\gamma n_t\,d\theta$. Thus \eqref{id} gives exactly
+\[
+       \frac{dE}{d\theta}=t\gamma\,N,\qquad
+       N=\frac{n_t}{1-t\gamma u_t},\qquad |N|\le 2\cdot10^{12}.
+\]
+In particular the angular component of the real field cannot
+vanish in this chart, since the coefficient of $dE$ in
+$\alpha/(QK_t)$ is $1-t\gamma u_t$.
+
+To include offset derivatives, start at angle $\theta_0$ with
+$E=\zeta$, $|\zeta|\le\delta^3/4$. For a fixed centered starting
+point use instead $E=\zeta+(F_t-f)$ evaluated at
+$r=\rho(\theta_0,\zeta,0)$. In either case $|E|<\delta^3/2$
+initially. The change of $E$ in any part of one turn is at most
+$4\pi\,10^{12}\delta^5<\delta^3/2$. Thus continuation gives
+the whole turn in the chart and holomorphic dependence on
+$(t,\zeta)$ by the local analytic ODE theorem. At real parameters
+the angle is strictly monotone in the chosen time direction
+and the return is the first one on the ray. The radius bound
+follows from the inversion disk.
+
+Integrate $N$ along this solution over the turn and call the
+result $A(t,\zeta)$. We have $|A|<10^{14}$ and
+$\Delta F_t=t\gamma A$. At $t=0$ the integral is the
+vanishing full period, so $A(0,\zeta)=0$ also for complex
+$\zeta$ by analytic continuation. For real $\zeta$,
+\[
+                   \partial_t A(0,\zeta)=M(s+\zeta).
+\]
+Indeed the derivative of $\int n_t(\theta,\zeta)\,d\theta$
+at constant energy is the sum of the cut contribution $B$
+and the derivative in $(P,\eta)$. When only $(K,\omega)$
+vary, the $dg_t$ term vanishes on the moving levels of $g_t$.
+The denominator and the change in energy along the solution
+contribute
+\[
+ \gamma\int_{\theta_0}^{\theta_0+2\pi}
+ \left[n_0 u_0+(\partial_E n_0)
+       \int_{\theta_0}^{\theta}n_0(\beta,\zeta)\,d\beta\right]d\theta
+     =\gamma H(s+\zeta).
+\]
+Here the outer integrand uses $E=\zeta$. This is the second
+return coefficient for the equation with $t=0$ and independent
+$\sigma$, namely $E'=\sigma n_0/(1-\sigma u_0)$.
+Changing the section conjugates that return by an energy map
+equal to the identity at $\sigma=0$. Its quadratic coefficient
+is unchanged since its linear coefficient vanishes identically.
+An initial energy derivative in $t$ multiplies
+$\int\partial_E n_0\,d\theta=0$.
+
+Cauchy's estimate in $t$ and summation of the geometric
+tail give, for $0<t<\delta^{20}$,
+\[
+  \left|\frac{A(t,\zeta)}{t}-\partial_t A(0,\zeta)\right|
+                   \le 2\cdot10^{14}\,t\,\delta^{-12}.
+\]
+For small real $\zeta$ the expression inside the absolute value is
+$R(s+\zeta)$ by local uniqueness of the radial inversion and the
+traversal starting at the prescribed mark. At $\zeta=0$ this bounds $|R(s)|$. Cauchy's estimate in
+$\zeta$ gives $|R'(s)|\le8\cdot10^{14}\,t\,\delta^{-15}$.
+Both bounds are below $\delta$. No lower bound on $|\gamma|$
+enters the estimates.
+\end{proof}

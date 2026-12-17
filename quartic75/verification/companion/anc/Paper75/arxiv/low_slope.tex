@@ -1,0 +1,166 @@
+\subsection{Eighteen brackets below the 0.72 probe}
+\label{sec:low_slopes75}
+
+To prove simplicity we narrow the sign brackets. Write
+$F=\log t=\nu\log|h|$, $P_i=I(h)/|h|$ on the indicated contour.
+There are two useful slope tests. At low heights we enclose
+$\partial_F P_i$. At middle heights we enclose $I'(h)$
+and use
+\[
+ \partial_F(I/h)=m\big(I'(h)-I/h\big).
+\]
+Indeed, if the actual normalized displacement differs from
+$I/h=iP_i$ by at most $\delta$ in value and in $F$ derivative,
+then at any zero of the displacement its absolute derivative
+exceeds $m\beta-(m+1)\delta$ whenever $|I'(h)|>\beta$.
+The direct test $|\partial_F P_i|>\beta$ gives
+$\beta-\delta$ throughout the bracket.
+
+In the first table the endpoints are in $t$. In the second
+they are $t=v\pm10^{-11}$. In both tables $s_R$ is the sign
+of $P_i$ at the right endpoint, and $-s_R$ its sign at the left.
+\[
+\begin{array}{l|rr|c}
+\text{Low contour}&t_{\rm left}&t_{\rm right}&s_R\\ \hline
+\text{Upper central}&1.544\cdot10^{-22}&1.546\cdot10^{-22}&+\\
+                    &.0022&.0029&-\\
+\text{Upper annular}&1.469\cdot10^{-22}&1.472\cdot10^{-22}&-\\
+                    &5\cdot10^{-6}&10^{-5}&+\\
+                    &.0022&.0029&-
+\end{array}
+\]
+\[
+\begin{array}{l|r|c}
+\text{Middle contour}&v&s_R\\ \hline
+\text{Lower central}&.040099780596&-\\
+                    &.113918311721&+\\
+                    &.642262595813&-\\
+\text{Lower major}&.114283626142&+\\
+                  &.634596314226&-
+\end{array}
+\]
+The routine \texttt{low\_slope.check} verifies strict inclusion
+in the original brackets and, in the first table, $|P_i|>1$
+at the ends and $s_R\partial_F P_i>1000$ throughout.
+In the second table it verifies $|P_i|>10^{-14}$ at the ends
+and $s_R i I'(h)>10^{-5}$ throughout. The opposite side of each
+central or annular circuit has the opposite test and slope.
+This gives $2\cdot5+2\cdot3+2=18$ brackets.
+
+\paragraph{Low heights.}
+Write $\mathcal A(k)$ for the angular integral in $\Phi'(k)$
+and $\mathcal E_j(k)$ for the endpoint expression there
+at $x_{j,k}$. Thus
+$\Phi'(k)=\mathcal A(k)+\mathcal E_m(k)-\mathcal E_p(k)$.
+Differentiating the cut primitive gives
+$h\,dF_{\rm cut}(x_{j,h})/dh=\mathcal E_j(h)$. Hence the derivative
+of the part common to the two upper tests is
+\begin{align*}
+ &\partial_F\big(\Phi(h)/h+F_{\rm cut}(x_{p,h})-F_{\rm cut}(x_{m,h})\big)\\
+ &\qquad=m\big(\mathcal A(h)-\Phi(h)/h\big)\\
+ &\qquad=m\big(-i\mathcal R(t)+\mathcal E_p(k)-\mathcal E_m(k)
+                 +\mathcal A(h)-\mathcal A(k)\big)
+\end{align*}
+for some $k$ between $0$ and $h$, by the mean value theorem.
+The contact boxes from \texttt{close} cover all such $k$.
+
+We use $|\mathcal A(h)-\mathcal A(k)|<10^{-35}$.
+In the ellipse coordinates, throughout $|K|\le10^{-60}$
+both $Q$ and $Q+m(1-Y)K$ exceed $.02$. The magnitudes of
+$U,W$ and their partial derivatives in $K$ at fixed angle
+are at most two. The coefficient sums of the quadratics
+$E_j$ in absolute value are below $10^4$, and $|G|<6$.
+These bounds in the displayed formula for $D$ give
+$|D|,|\partial_K D|<10^7$. By the quotient rule the
+angular integrand and its $K$ derivative are bounded by
+$10^{18}$. On the common angle interval of length at most
+$2\pi$, the two values of $K$ differ by at most $2\cdot10^{-60}$.
+At each end the angular shift costs at most
+$8\cdot10^{-60}$ in length since
+$|d\theta/dx|=\sqrt{pq}\,d/(1-K)<4$ near the contacts.
+
+The additional term $B_{\rm out}$ for the upper annular
+test is $-\int_{\rm outer}\mu$ plus the end minus start
+value of the cut primitive $C_{\rm cut}$.
+With $\omega=B\,dU+C\,dW$, put $S=\partial_U C-\partial_W B$.
+The moving endpoints contribute $-[T/(QK)]_a^b$
+to $\partial_F B_{\rm out}$ since $\psi-\mu=-T\,df/(QK)$.
+Here $a,b$ are the right and left contacts of the outer arc.
+In ordinary polar coordinates the Jacobian in $(Q,\theta)$
+is $-1/2$, and $\partial_F Q=QK/(K+\nu JQ)$
+at fixed angle. Differentiating the arc integral using $d\mu$
+and $t/Q=|K|^\nu$ now gives
+\[
+ t\partial_F B_{\rm out}=
+ \int_{\theta_a}^{\theta_b}
+ \frac{t\big(S+2(pUC-qWB)/K\big)+2|K|^\nu(UC-WB)}
+      {2(K+\nu JQ)}\,d\theta
+ -\left[|K|^\nu T/K\right]_a^b .
+\]
+The routine \texttt{ring\_slope} takes interval hulls of the
+two contact enclosures at the ends of the bracket, valid by
+monotonicity on each cut branch. It encloses this integral
+over the whole bracket on 4096 angular subintervals, using
+the same substitution for $Q$ as in \texttt{low}.
+
+\paragraph{Disk contours.}
+For an arc from $a$ to $b$ the cut primitive gives
+\[
+ I(h)=\int_{\rm arc} Q^{m-1}\omega
+       -\nu[Q^{m-1}T]_a^b-h[F_{\rm cut}]_a^b .
+\]
+Vary the arc smoothly in $h$, keeping its endpoints on the
+cut. This is possible since the level is regular and the
+contacts are transverse. The variation vector $V_h$ satisfies
+$d(Q^m K)(V_h)=1$. At each contact the coefficient of $dx/dh$
+in the derivative of $I$ vanishes since
+\[
+ Q^{m-1}P-\nu(Q^{m-1}T)'=Q^{m-2}N=h F_{\rm cut}' .
+\]
+Thus, by differentiation of the line integral,
+\[
+ I'(h)=\int_{\rm arc} d(Q^{m-1}\omega)(V_h,\cdot)-[F_{\rm cut}]_a^b .
+\]
+Since $d(Q^mK)\wedge dQ=-4\Delta UW Q^m\,dU\wedge dW$,
+the formula for $d(Q^{m-1}\omega)$ above gives, off the axes,
+\[
+ d(Q^{m-1}\omega)(V_h,\cdot)
+   =\frac{D}{2\Delta UW Q^2}\,dQ
+   =\left(\frac{E_2(Q)/U+E_1(Q)/W}{2\Delta}+(m-1)G\right)
+      \frac{dQ}{Q^2}
+\]
+on vectors tangent to the level. Integrating the $G$ term yields
+\begin{equation}\label{eq:diskprime75}
+ I'(h)=\left[G/Q-H_w\right]_a^b+
+   \int_{\rm arc}
+   \frac{E_2(z)/U+E_1(z)/W}{2\Delta z^2}\,dz,\qquad z=Q .
+\end{equation}
+The bracket is absent on a full oval. The variation formula
+is smooth through the axes. In $z$ the simple zeros of
+$U^2$ or $W^2$ give integrable inverse square roots.
+
+Define $J_U(u,v)$ as the integral of
+$E_2(z)/(2\Delta z^2|U|)$ from $u$ to $v$, and $J_W$
+likewise with $E_1,|W|$. Write $\ell,r$ for the extreme
+values of $Q$ and $Y=Q(x_{m,h})$, $Z=Q(x)$ for the two
+contacts. The code checks $\ell<Z<Y<r$ and the signs
+of $U,W$ at the contacts. For $i=1$ the arc goes from
+$x_{m,h}$ to $x$. By the central primitive above, the
+integral in \eqref{eq:diskprime75} is
+\[
+ -2J_U(Y,r)-J_U(Z,Y)+J_W(\ell,Y)
+             +\operatorname{sign}(W(x))J_W(\ell,Z).
+\]
+For $i=-1$ the arc goes from $x$ to $x_{m,h}$.
+Both contacts have $U,W<0$. The lower major formula gives
+\[
+ J_U(\ell,Y)+J_U(\ell,Z)+2J_U(Y,r)-J_W(Z,Y).
+\]
+The smaller turn solves $p(z-L_0)z^m=|h|$ for $i=1$
+or $q(A-z)z^m=|h|$ for $i=-1$ on the increasing branch.
+For this turn and the contacts away from $K=0$ the routine
+takes hulls of the root boxes at the ends of the bracket.
+It checks $|r-A|<10^{-61}$ by opposite signs at the ends
+of that box uniformly in $t$. On $[Z,Y]$ it uses an affine
+substitution. The integrals reaching a turn use the
+regularization \eqref{eq:rad75} below.

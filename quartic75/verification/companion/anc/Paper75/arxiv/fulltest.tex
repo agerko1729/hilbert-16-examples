@@ -1,0 +1,112 @@
+\section{Sixteen simple zeros on full central ovals}
+\label{sec:fulltest}
+For $s=u^2$ and $u>0$, the normalized test is
+\[
+ \frac{M(u^2)}{2\pi}=\sum_{j\ge0}D_j u^{2j}
+ +\sum_{\substack{k\ge3\\ k\ {\rm odd}}}
+       (-1)^{(k-1)/2}\frac{k}{4}c_k u^{k-2}.
+\]
+Here $D_j$ is the dot product of row $j$ of the eight
+analytic columns with $(y_1,\ldots,y_6,\gamma,1)$.
+The expression holds near zero by \eqref{frac} and on
+the whole positive interval used here by analytic
+continuation. For the analytic part use the average
+of the two conjugate shifted-contour prescriptions.
+This is holomorphic for complex $|s|\le 5\cdot10^{-6}$.
+A zero-mean periodic primitive has supremum norm at
+most $4\pi$ times the supremum norm of its integrand
+on a horizontal period. The integrand bounds in
+Section~\ref{sec:ordinary75}, and $|y_j|,|\gamma|<5$,
+therefore give the bound $10^{32}$ on this analytic part.
+
+
+\subsection{Comparison with a polynomial}
+Retain the terms $0\le j\le11$ and $3\le k\le25$,
+and call their sum $P(u)$. Set
+\[
+ u=a_*(1+z),\qquad
+ S=69925.17016450179702994941171469148800\,a_*^{16}/32768 .
+\]
+Here $10^{-345}<S<3\cdot10^{-345}$. Denote by $T_{16}(z)$
+the Chebyshev polynomial of the first kind obtained by
+iterating $z\mapsto2z^2-1$ four times.
+For the given inputs the routine \texttt{full\_slope.verify} proves
+\[
+  \sum_{j=0}^{23}(1+j)\left|
+   [z^j]\left(-\frac{P(a_*(1+z))}{S}-T_{16}(z)\right)
+                          \right|<10^{-6}.
+\]
+Each coefficient difference is also checked to be smaller
+than $10^{-9}$ in absolute value, and the weights sum to $300$.
+The sum bounds both the absolute difference and the
+absolute difference of the derivatives on $[-1,1]$.
+
+The convergent series in $u$ defines the holomorphic continuation
+of the expression for $u>0$ through $u=0$. On the complex
+disk $|z|\le2$, put $w=3a_*$, so $|u|\le w$.
+The sum of the two omitted absolute tails is at most
+\[
+      2\cdot10^{32}(200000 w^2)^{12}
+                  +100(w/.003)^{27}/w^2 < 10^{-6} S.
+\]
+For the even powers sum the geometric series from Cauchy's
+estimate for the analytic part. For the odd powers use
+$|c_k|\le (.003)^{-k}$ from Section~\ref{sec:fixedchords75},
+including the factor $k/4$ in the sum. On $|z|\le.999$,
+Cauchy's estimate on a disk of radius one gives the same
+bound on the derivative in $z$.
+
+Write $\Delta(F)$ for the change of $f_\epsilon^*$ in the
+first return starting at energy $F$ and put
+\[
+ g(z)=-\frac{\Delta(f_\tau+a_*^2(1+z)^2)}
+                  {2\pi\sigma\epsilon S},\qquad |z|\le.999 .
+\]
+On this interval $10^{-50}<s=u^2<10^{-10}$ and $|ds/dz|<1$.
+Lemma~\ref{lem:mixbound75} with $\delta=10^{-50\,000}$ shows
+that the error of replacing $g$ by $-M(s)/(2\pi S)$ is
+less than $10^{-6}$ in value and derivative. Combining the
+three errors gives
+\begin{equation}\label{eq:close16}
+       |g-T_{16}|<.005,\qquad |g'-T_{16}'|<.005 .
+\end{equation}
+
+\subsection{Rational windows}
+Take intervals of radius $.001$ about the sixteen points
+\[
+ \frac{\pm1}{10^5}
+     \{9802,29028,47140,63439,77301,88192,95694,99518\}.
+\]
+They are disjoint in $(-.999,.999)$. Evaluation by four
+iterations gives $|T_{16}|<.001$ at each midpoint and opposite
+signs of magnitude $>.015$ at its endpoints. The iteration maps
+$[-1,1]$ into itself and has Lipschitz constant $4$ per step,
+so $|T_{16}|<.257$ throughout each interval. The identity
+\[
+ (1-z^2)T_{16}'(z)^2=256(1-T_{16}(z)^2)
+\]
+now gives $|T_{16}'|>15$ there. Thus $g$ retains opposite
+endpoint signs and $|g'|>14$ throughout each window.
+The energy coordinate is strictly increasing with nonzero
+derivative in $z$, so the sixteen zeros are simple in $F$.
+
+\subsection{How the two tests were tuned}
+The following describes the search for the data. Its success
+can be checked from the data alone. The truncated series
+for the chord is $v^3$ times a polynomial in $v^2$.
+We targeted the five coefficients $c_{17},\ldots,c_{25}$
+at odd indices by a scalar multiple of the coefficients
+of $\prod_{i=1}^4(w-i\,10^{-6})$ in ascending order.
+This favors four zeros at intermediate values of $v$.
+For $c_3,\ldots,c_{15}$ we used the odd coefficients of
+$-S T_{16}(u/a_*-1)$ and the factors $(-1)^{(k-1)/2}k/4$
+above. The degree-fifteen term ties $a_*$ to $c_{17}$.
+We iterated the following adjustments. These targets and the near-cancellation of the reference
+$\mathcal B_+$ guided the choice of $\omega,T$ and the
+geometry. We matched the even coefficients through degree
+twelve by solving a linear system for the seven entries of
+\texttt{Y}, and varied $m$ to match degree fourteen.
+The size of $D_8$ sets the scale of the degree-sixteen term.
+This explains why the short chords and the full ovals
+can oscillate together at scale $a_*$. The estimates use
+the rounded rational parameters throughout.

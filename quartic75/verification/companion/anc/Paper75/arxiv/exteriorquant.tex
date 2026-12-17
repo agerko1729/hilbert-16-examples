@@ -1,0 +1,498 @@
+\section{Control of the exterior return and its derivative}
+\label{sec:exteriorquant}
+The limiting contour may have a segment on the cut. For fixed
+$\epsilon$ the corresponding trajectory stays on one side but
+can pass exponentially close to the cut. We first follow the
+trajectory in three coordinate systems and bound the error in the
+return displacement. We then use a scalar variational equation
+to control its derivative even in the narrowest part of the
+passage. The powers of the tolerance $\delta$ below are chosen
+for these uniform bounds.
+
+Use orthogonal coordinates $x=cU+eW$, $y=-eU+cW$. Put
+\[
+ Q=1-U^2-W^2,\quad K=1-pU^2-qW^2,\quad
+ L=y+d,\quad f=\log Q+\nu\log|K|,\quad \nu=1/m .
+\]
+Use the following bounds on the geometry.
+\begin{gather*}
+ 1.01<p<1.1,\quad 10<q<15,\quad 700<m<800,\quad
+ c,e>0,\quad c^2+e^2=1,\quad .2<d<.3,\\
+ c/\sqrt q-d>.001,\qquad K(0,-d)>0
+        \quad\text{in }(x,y)\text{ coordinates}.
+\end{gather*}
+Write $x_-<0<x_+$ for the two roots of $K$ on the line.
+Require $W(x_-,-d)<-.01$ and $W(x_+,-d)>.01$.
+Let $f_-,f_\tau,f_+$ be the maxima of $f$ on the three
+intervals of the line in $Q>0$, from left to right.
+Let $x_\tau$ denote the middle maximizer. Put
+\[
+ r_j=\sqrt{1-\frac{m}{m+1}(1-1/j)},\qquad
+ M_j=\log(1-r_j^2)+\nu\log(jr_j^2-1),\qquad j=p,q .
+\]
+In $K<0$ the saddle and peak levels are $M_p$ and $M_q$.
+Require $M_p<\min(f_-,f_+)$.
+
+Let $0<\delta\le10^{-100}$ and $|h|\ge\delta$. Write
+$F=\nu\log |h|$. We use the following contours of the
+superlevel region $f\ge F$, in $Q>0$ and
+$\operatorname{sign}K=\operatorname{sign}h$, on the
+specified side of the line.
+\begin{itemize}
+\item For $h>0$ take either side, with $F\le f_\tau-\delta$.
+\item For $h<0$ and $F\le M_p-\delta$ take either side
+of the annulus, with two segments on the line.
+\item For $h<0$ and $M_p+\delta\le F\le M_q-\delta$
+take the lower major component if $F\le f_- -\delta$,
+or the upper full oval if $F\ge f_++\delta$.
+\end{itemize}
+The last two alternatives concern the disks of negative and
+positive $W$, respectively. A wall maximum on the other disk
+may equal the test level.
+
+Write $K^*=K+\epsilon K_1$ and
+$\omega^*=\omega+\epsilon\omega_1$. As in the field
+construction, take $K_1,T,b$ and the coefficients of both
+one-forms $\omega,\omega_1$ to be polynomials of degree
+at most five. Bound their polynomial coefficients and
+$\gamma$ in absolute value by $\delta^{-1}$, using both
+orthonormal coordinate systems for the two-variable inputs.
+Use these data in $\alpha$ and \eqref{id}.
+
+\begin{proposition}\label{prop:exteriorquant}
+Suppose $0<\epsilon\le\delta^{1000}$ and
+$\sigma=\epsilon\gamma\ne0$. For positive levels use
+the section $x=x_\tau$, $|L|>\delta^6$ on the specified
+side. For negative levels use $U=0$, $W>r_q$ on the
+upper side and $W<-r_q$ on the lower.
+In each indicated range the section mark
+$f_\epsilon^*=F$ near the unperturbed mark $f=F$
+has a transverse first return around the selected contour
+in the counterclockwise direction, using reversed time
+if needed. Let $\mathcal P(F)$ be the value of
+$f_\epsilon^*$ at this return. Write $\Gamma(F)$ for
+the oriented unperturbed contour, including the segments on
+the cut. Put
+\[
+ \mathcal D_{\rm ext}(F)=\frac{\mathcal P(F)-F}{\sigma},\qquad
+ \mathcal I_{\rm ext}(F)=\int_{\Gamma(F)}\psi=\frac{I(h)}{h}.
+\]
+Then $\mathcal P$ is locally analytic, $\mathcal P'>0$ and
+\begin{equation}\label{eq:exteriorC1}
+  |\mathcal D_{\rm ext}(F)-\mathcal I_{\rm ext}(F)|<\delta,\qquad
+  |\mathcal D_{\rm ext}'(F)-\mathcal I_{\rm ext}'(F)|<\delta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exteriorquant}]
+Throughout the proof $t=|L|$ is the distance to the cut.
+The variable called $t$ in the numerical brackets is $e^F$.
+In a range with two disks we follow only the specified disk.
+
+\subsection*{Geometry and size estimates}
+On a positive contour the uncut superlevel region is a
+strictly convex disk by the negative definite Hessian of $f$.
+On a negative contour write $J=p\cos^2\theta+q\sin^2\theta$
+in principal polar coordinates. The radial maximum of
+$\log Q+\nu\log(J(1-Q)-1)$ occurs at radius $r_J$ and
+increases strictly with $J$. This gives the annulus below
+$M_p$ and two disks above it. The three line restrictions
+of $f$ are strictly concave by factoring the two quadratics
+into real linear factors. The outer intervals lie in $W<0$
+and $W>0$ respectively. Below $M_p$ each of them joins the
+two boundary ovals. Indeed this holds as $F\to-\infty$
+and persists up to $M_p$ by transversality. The centers
+of the two disks lie on opposite sides, by $c/\sqrt q>d$.
+These facts give the circuits and marks of the proposition.
+
+On every full level curve used here and on every indicated
+wall segment, $Q\le1$, $|K|\le15$, and $Q^m|K|\ge\delta$.
+Thus $Q,|K|\ge\delta/15$. In their $\delta^4$ neighborhoods
+both are at least $\delta/30$. There, with Euclidean norms,
+\begin{equation}\label{eq:qsize}
+ \begin{split}
+ |\nabla f|&\le\delta^{-2},\qquad \|D^2 f\|\le\delta^{-3},\\
+ \|\psi\|_{C^1}&\le\delta^{-7},\qquad
+ \|\psi\|_{C^2}\le\delta^{-10},\\
+ \|\Theta-\psi\|_{C^1}&+\|f^*-f\|_{C^2}\le\epsilon\delta^{-15}.
+ \end{split}
+\end{equation}
+Here is one verification. On the complex polydisk of
+radius $\delta^2$ about each such real point,
+$|Q|,|K|,|K^*|\ge\delta/31$ by the linear and quadratic
+increments. The first two derivatives and values of
+$Q,K$ are bounded by 200, and those of the input
+polynomials by $10^6\delta^{-1}$, by summing monomials
+at coordinate moduli at most two. With $J_0=QK$ and
+$J_1=QK^*-\sigma T$ we have $|J_i|\ge\delta^2/2000$
+and $|J_1-J_0|\le10^9\epsilon\delta^{-2}$.
+The quotient rule applied to $df=dQ/Q+\nu\,dK/K$
+gives the first line of \eqref{eq:qsize}, with
+$|df|\le10^5\delta^{-1}$. Also
+\[
+ f^*-f=\nu\log(1+\epsilon K_1/K),\qquad
+ J_1(\Theta-\psi)=\epsilon(\omega_1+b\,dx)
+                  -T\,d(f^*-f)-(J_1-J_0)\psi .
+\]
+The logarithm is analytic near 1. These identities give
+$|f^*-f|\le10^9\epsilon\delta^{-2}$,
+$|d(f^*-f)|\le10^{14}\epsilon\delta^{-3}$,
+$|\psi|\le10^{16}\delta^{-4}$ and
+$|\Theta-\psi|\le10^{30}\epsilon\delta^{-8}$.
+For derivatives of order $i=1,2$ at the real point,
+Cauchy's inequalities cost at most a further
+factor $100\delta^{-2i}$. This proves \eqref{eq:qsize}.
+
+In the real neighborhoods of \eqref{eq:qsize} with $t>0$,
+put $E=f_\epsilon^*$ and $B=dE-\sigma\Theta$.
+Direct substitution gives $\alpha=J_1 B$, where $J_1$
+has the sign of $K$ by the bounds on $J_0$ and $J_1-J_0$.
+At regular points a curve follows the field precisely when
+$B$ vanishes on its tangent vectors, or equivalently
+\begin{equation}\label{eq:qflow}
+   df+\epsilon\,d\log t=R,\qquad
+   R=\sigma\Theta-d(f^*-f),\qquad
+   |R|\le\epsilon\delta^{-16}.
+\end{equation}
+This estimate requires no lower bound on $|\gamma|$.
+In $(x,t)$ coordinates we write $R=R_x\,dx+R_t\,dt$
+and $df=f_x\,dx+f_t\,dt$.
+
+Every full level curve used has $|\nabla f|>\delta^2$.
+For $K>0$ the radial derivative has magnitude at least
+$2r$, and $r<.01$ gives $f>-.01>f_\tau$.
+For $K<0$ suppose $|\nabla f|\le\delta^2$.
+One coordinate has modulus $>1/6$ since $r>1/\sqrt q$.
+Let $j$ be the coefficient of its square in $1-K$.
+Let $i$ and $z$ denote the other coefficient and coordinate. From
+$f_U=-2U(K+\nu pQ)/(QK)$ and the corresponding $f_W$,
+\[
+ |K+\nu jQ|\le3\delta^2 Q|K|,\qquad
+ |z|\,|K+\nu iQ|\le\delta^2 Q|K|/2 .
+\]
+The first inequality gives $|K|<2\nu jQ$, whence
+$Q=(J-1-|K|)/J>10^{-4}$ by $J>1.01$ and $J\le15$.
+It also gives $|K|>\nu jQ/2>10^{-8}$. Subtraction
+in the factors of the two inequalities gives
+$|z|\le10^4\delta^2$. Now
+$K+\nu jQ=1-j+j(1+\nu)Q+(j-i)z^2$ gives
+$|Q-(1-r_j^2)|<10^3\delta^2$.
+The point is within $10^6\delta^2$ of the axis critical
+point of radius $r_j$ with the same coordinate sign.
+On the joining segment $|\nabla f|<10^{12}$ by the
+last lower bounds on $Q,|K|$. Thus $|F-M_j|<\delta$,
+contrary to the level restrictions.
+
+The total length of the full curves at a given height
+is at most 32. Indeed
+\[
+ (q-p)U^2=q-1-qQ+h Q^{-m},\qquad
+ (q-p)W^2=1-p+pQ-h Q^{-m}.
+\]
+Each right side has at most one stationary point on
+$Q>0$. For $h>0$ both are strictly monotone. For $h<0$
+the first is strictly concave and the second strictly convex.
+Thus their common nonnegative set has at most two intervals
+and, in each quadrant, the curve is a graph in $Q$ on each.
+On each interval the total variations of the two
+coordinates are at most two apiece. The same length
+bound applies when using only parts of the ovals.
+
+\subsection*{Where the contour meets the line}
+Set $\eta=\delta^{60}$. On every wall interval used for
+a passage write $f_w(x)=f(x,-d)$ and let $a<\beta$ be the
+two points of height $F$. The maximum exceeds $F$ by
+at least $\delta$. Concavity and the bound of two on the
+length of the interval imply
+\[
+             f_w'(a)\ge\delta/2,\qquad
+             f_w'(\beta)\le-\delta/2 .
+\]
+More generally, wherever $|f_w-F|\le\delta/2$ the
+derivative on either branch has magnitude at least
+$\delta/4$ by the chord to the maximizer. The separation
+of the endpoints is at least $2\delta^3$ by
+\eqref{eq:qsize} on the segment. Endpoints on different
+outer intervals are separated by at least $.02$ by
+the bounds on $W$.
+
+In the strip $0\le t\le 3\eta$, every point of a
+marked level curve on its chosen side is within
+$20\eta\delta^{-3}$ of a wall endpoint in $x$. Indeed,
+projection to the wall preserves the signs of $Q,K$
+and changes $f$ by at most $3\eta\delta^{-2}$.
+For either negative disk the projection cannot be on
+the other wall interval, by the sign of $W$ and its
+clearance there. On the upper full oval the projection
+is impossible, by $F\ge f_++\delta$.
+Otherwise use the last derivative bound on $f_w$.
+In the rectangles $|x-a|\le\delta^{10}$, $0\le t\le3\eta$,
+and similarly about $\beta$, $f_x$ keeps its endpoint sign
+and $|f_x|\ge\delta/3$ by \eqref{eq:qsize}.
+The incident and terminal level arcs are unique graphs
+over $t$ there. They extend all the way from zero to
+$3\eta$ since $|dx/dt|\le3\delta^{-3}$.
+
+The positive section marks have $t\ge\delta^3$.
+Indeed the line segment from the wall to the mark has
+$f\ge F$ by convexity and the same gradient upper
+bound as in \eqref{eq:qsize}. It spans a height
+difference of at least $\delta$. At each mark
+$|f_y|\ge\delta/2$ by concavity along the same vertical.
+This argument gives $|f_y|\ge\delta/4$ and
+$t\ge\delta^3/2$ for the level points on either side
+with $|x-x_\tau|\le\delta^{80}$, since the wall height
+there exceeds $F+\delta/2$. There is only one such graph
+on each side. At the negative axis marks $t>.001$.
+In the strip $|U|\le\delta^{80}$ on negative levels
+we have $|f_U|\le\delta^{78}$ and $|f_W|>\delta^2/2$.
+Every level point in this strip extends to $U=0$
+along a graph, with $|dW/dU|<1$. Its continuation
+follows by the uniform derivative bound and compactness
+of the uncut level. On the axis the inner and outer
+marks are on opposite sides of $|W|=r_q$, each at
+distance $\ge\delta^3$ from it. This follows by using
+the gradient upper bound along the radial segment to
+the center, where the superlevel inequality holds and
+the height increases by at least $\delta$.
+Thus only the outer graph of the chosen sign of $W$
+is used by the section.
+
+\subsection*{Regular arcs}
+On a full oval of height $F$ let $z(s)$ run at unit speed
+in the desired orientation. Use the short flow of
+$N=\nabla f/|\nabla f|^2$ to set
+\[
+              \Xi(s,u)=\operatorname{flow}^{N}_u(z(s)),
+                 \qquad f(\Xi(s,u))=F+u .
+\]
+For $|u|\le\delta^{300}$ this chart is one-to-one modulo
+the length of the oval. Indeed the height determines $u$,
+and flowing for time $-u$ recovers the unique point of
+the original oval. On the $\delta^8$ neighborhood
+of the oval, \eqref{eq:qsize} and the gradient lower
+bound give $|N|\le\delta^{-3}$ and
+$\|DN\|\le\delta^{-9}$. The flow stays in the neighborhood,
+and its variational equation over this short time gives
+\[
+ |\Xi-z|\le\delta^{-3}|u|,\qquad
+ |\Xi_s-z'|\le 2\delta^{-9}|u|,\qquad |\Xi_u|\le\delta^{-3}.
+\]
+For the middle inequality use
+$\exp(\delta^{-9}|u|)-1\le2\delta^{-9}|u|$.
+We use no estimate exponential in the length of a level arc.
+
+Extend the regular portions $t\ge\eta$ of the nominal
+arcs at their endpoints to $t=\eta/2$. At their points
+in the chart $t\ge\eta/3$. Equation~\eqref{eq:qflow}
+gives a graph over $s$ by
+\[
+       \frac{du}{ds}=\frac{S(\Xi_s)}{1-S(\Xi_u)},\qquad
+                 S=R-\epsilon\,dt/t .
+\]
+Here $|S|\le\epsilon\delta^{-62}$, hence the denominator
+is positive and $|du/ds|\le\epsilon\delta^{-64}$.
+As long as $|u|\le\delta^{400}$, the graph and its
+$s$ derivative differ from $z,z'$ by less than
+$\delta^{380}$. The actual traversal crosses $t=\eta$
+once in each relevant endpoint patch. Indeed the
+nominal $t$ derivative there has constant sign and
+magnitude $|f_x|/|\nabla f|\ge\delta^4$. The crossings
+differ in arclength parameter by less than $\delta^{370}$.
+The part outside the patches at nominal $t>2\eta$
+cannot meet $t=\eta$.
+
+The same estimates apply to crossings of the marking
+sections. In the strips about the marks just considered,
+the nominal derivative of $x$ or $U$ along the
+respective graphs has modulus $>\delta^5$.
+The actual graphs therefore cross exactly once there
+and only the indicated branch crosses the chosen section.
+The bounds on $t$ and on the distances from $|W|=r_q$
+also exclude contact with the boundary of the section.
+Outside the strips the coordinate change $<\delta^{380}$
+cannot produce another crossing. On the upper full oval
+one uses the chart for one turn, extending slightly past
+the section if necessary. On a cut contour one starts and
+ends in this chart at the section and uses the strip
+calculations below to join consecutive arcs.
+
+At the nominal mark the derivative of $f$ along the section
+has modulus $>\delta^3$. On the section interval of radius
+$\delta^{10}$ about it the modulus stays $>\delta^4$ and
+$t>\delta^4$. By \eqref{eq:qsize} the correction
+$f_\epsilon^*-f$ and its derivative there are bounded by
+$\epsilon\delta^{-16}$. Thus the required mark exists
+uniquely in this interval, with $|u|\le\epsilon\delta^{-16}$
+and distance from the nominal mark $\le 2\epsilon\delta^{-20}$.
+Its projection by the $N$ flow of time $-u$ is on the same
+level graph in the strip, by the graph and displacement bounds.
+By implicit inversion of $E$ along the section the initial
+mark is locally analytic in $F$. Different energy labels
+give different marks since $E$ is single-valued there.
+
+\subsection*{Two short end pieces and the middle passage}
+Above the cut the boundary orientation runs to the right on
+a cut segment. On a level arc the oriented unit tangent is
+$(f_y,-f_x)/|\nabla f|$, so $t$ decreases on approach to
+the left endpoint and increases on departure at the right.
+We describe this increasing traversal in $x$ on the middle
+piece. For a decreasing traversal replace $x$ by $-x$
+and relabel the endpoints. Use coordinates $(x,t)$
+into the chosen half-plane. On the two end pieces
+$\epsilon^2\le t\le\eta$, equation~\eqref{eq:qflow}
+gives
+\[
+       \frac{dx}{dt}=-\frac{f_t-R_t+\epsilon/t}{f_x-R_x}.
+\]
+The denominator has constant sign in each endpoint
+rectangle and modulus $\ge\delta/4$. The absolute slope
+is at most $\delta^{-4}(1+\epsilon/t)$.
+Thus either end piece has length at most
+\[
+         2\delta^{-4}(\eta+2\epsilon|\log\epsilon|)
+             <\delta^{50}.
+\]
+Beginning at $t=\eta$ from the regular chart or at
+the terminal $t=\epsilon^2$ near $\beta$ as below, the
+piece stays in its rectangle by this length bound.
+Across any part of such a piece the change in $f$
+has modulus at most $\epsilon\delta^{-16}
++2\epsilon|\log\epsilon|$ by \eqref{eq:qflow}.
+At the incident $t=\epsilon^2$, if $|f-F|\le
+\delta^{400}$, then $|x-a|<\delta^{390}$ by projection
+to the line and the bound on $|f_w'|$.
+
+Follow the field with $x$ increasing as long as
+$0<t\le\epsilon^2$ and $a-\delta^{100}<x<\beta+\delta^{100}$.
+This is a neighborhood covered by \eqref{eq:qsize}.
+Now
+\[
+  \epsilon\,\frac{d\log t}{dx}=
+        -\frac{f_x-R_x}{1+t(f_t-R_t)/\epsilon},
+       \qquad |dt/dx|<\epsilon\delta^{-3}.
+\]
+The denominator is positive, the graph initially
+decreases, and $\log t$ has bounded slope at fixed
+$\epsilon$. Thus the graph cannot reach $t=0$ in a
+bounded interval. Its length before exit is at most
+four. With $(x_i,\epsilon^2)$ the incident point,
+integration of \eqref{eq:qflow} gives
+\[
+ \epsilon\log(t/\epsilon^2)
+       = f(x_i,\epsilon^2)-f(x,t)+\int R,\qquad
+                \left|\int R\right|\le4\epsilon\delta^{-16}.
+\]
+At $x=\beta+\delta^{100}$ the wall height is at most
+$F-\delta^{101}/2$ by concavity. The right side would
+then be strictly positive, since $|f(x,t)-f_w(x)|
+\le\epsilon^2\delta^{-2}$, which contradicts the
+left side. A first exit at $t=\epsilon^2$ therefore
+exists. At that point the change in $f$ since entrance
+has modulus at most $4\epsilon\delta^{-16}$.
+The wall height differs from $F$ by at most
+$2\delta^{400}$. This places the exit within
+$\delta^{390}$ of $a$ or $\beta$ by the wall derivative
+bound. It cannot be near $a$, where $dt/dx<0$.
+Near $\beta$ the graph has $dt/dx>0$, and it continues
+on the terminal graph over $t$ up to $\eta$.
+
+There the point is in the regular chart. In fact
+at this fixed $t$ its $x$ distance to the nominal
+graph is at most $3\delta^{-1}|f-F|$ by the rectangle
+bound on $f_x$. Project by the $N$ flow for time
+$-(f-F)$. By the chart estimates the point lands on
+the unique extended nominal graph at height $F$
+in this rectangle. The arc continues with the desired
+orientation by transversality at the crossing. None
+of the three pieces in $t\le\eta$ can meet a section:
+the positive section has $t>\delta^6$ and the indicated
+negative axis section has $t>.001$.
+
+To justify the bound $|f-F|\le\delta^{400}$ used above,
+sum the accumulated bounds outside the interiors of
+the middle pieces. They apply up to the first attempted
+failure of the bound, counting a middle piece by its
+net change at exit. The total regular arc parameter
+length is less than 100, allowing the extensions
+at the sections and end pieces. There are at most
+four end pieces and two middle passages.
+Including the initial offset, the sum is at most
+\[
+     100\epsilon\delta^{-64}+13\epsilon\delta^{-16}
+            +8\epsilon|\log\epsilon|<\delta^{400},
+\]
+using $\epsilon|\log\epsilon|\le\sqrt\epsilon$.
+There is consequently no failure. The nonvanishing
+denominators in the three graph equations show that $B$
+is nowhere zero on the traversal. For fixed $\epsilon$
+this is a compact path of finite length with $t>0$.
+Since $\alpha=J_1 B$, the speed of
+$Z^2(-\alpha_y,\alpha_x)$ in the auxiliary plane has
+a positive minimum on the path. Its length divided by
+that minimum bounds the travel time in \eqref{field75}.
+
+At the initial regular arc the superlevel region lies
+on the side pointed to by $\nabla f$. The positive
+boundary orientation keeps that side on the left.
+Since $B=df-S$ there with $|S|<|\nabla f|$, the
+quarter-turn $(-\alpha_y,\alpha_x)$ gives this orientation
+for $K<0$ and its reverse for $K>0$. The overlapping
+charts continue the same regular trajectory. Thus each
+family uses one time direction on all its intervals.
+The crossing estimates prove that the traversal ends at
+the first return in that direction.
+
+\subsection*{Comparison of the integrals}
+Write $\Gamma^*$ for the traversal from initial to final
+mark, in the chosen orientation. Its length is less
+than 300 by the graph estimates. On the regular
+arcs compare integrals of $\psi$ using the same $s$
+where the parameter intervals overlap. The integrand
+difference there is at most $4\delta^{-7}\delta^{380}$
+by \eqref{eq:qsize} and the position and derivative
+bounds. The crossings at each endpoint or section
+differ in $s$ by at most $\delta^{370}$ by their
+derivative lower bounds. The unmatched intervals cost
+at most $2\delta^{-7}\delta^{370}$ each.
+Each short end piece and its nominal counterpart
+down to the wall have length less than $\delta^{50}$.
+Each middle graph differs from its wall segment by
+at most $\epsilon^2$ in $t$ and $\epsilon\delta^{-3}$
+in slope, with endpoint errors less than $\delta^{390}$
+in $x$. Hence
+\[
+ \left|\int_{\Gamma^*}\psi-\int_\Gamma\psi\right|<\delta^{40}.
+\]
+Replacing $\psi$ on $\Gamma^*$ by $\Theta$ costs at
+most $300\epsilon\delta^{-15}$. The identity
+$\Delta f_\epsilon^*=\sigma\int_{\Gamma^*}\Theta$
+proves the first estimate in \eqref{eq:exteriorC1} with error
+$<\delta^{39}$. In particular $|\mathcal D_{\rm ext}|<\delta^{-9}$
+by the length and size bounds. Both actual marks lie in the
+section interval of radius $\delta^{10}$ used above. Since
+$|d f_\epsilon^*/d\ell|\ge\delta^4/2$ there, with $\ell$
+arclength along the section, their distance is less than
+$2|\sigma|\delta^{-13}$.
+
+\input{exterior_slope}
+
+\paragraph{Separation from full central ovals.}
+Every exterior positive cycle obtained this way reaches
+$|L|=\epsilon^2$. For a full central orbit on the other
+side of the tangency, use the same $\delta$ in
+Lemma~\ref{lem:mixbound75}. There $L\ge\delta$
+on the centered oval and the radial departure is at
+most $\delta^2$. Thus the entire full orbit stays
+in $L\ge\delta-\delta^2>\epsilon^2$. This distinguishes the two
+families even if one of their marking sections also
+intersects the other family. Within the exterior families,
+the signs of $K$ and $L$ are preserved throughout each
+traversal. For given signs the marks lie on one common
+section, which each closed traversal meets just once.
+In particular, annular and major contours on the same
+side share an outer marking ray. Their marks have energies
+$E=F$ on opposite sides of $M_p$. On the tested intervals
+the annular labels are also below $\log(.05)$ and the major
+labels above it. Thus the marks are distinct and the
+corresponding closed images cannot coincide.

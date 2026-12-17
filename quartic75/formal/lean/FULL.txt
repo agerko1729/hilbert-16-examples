@@ -1,0 +1,159 @@
+At least 75 hyperbolic limit cycles of the fixed rational quartic
+
+Result
+------
+Full75.seventy_five in Quartic75/Full/FOSeventyFive.lean proves
+
+  (75 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+There are no hypotheses. Full75.seventy_five_images gives an
+injective family of orbit images in the polynomial plane.
+Full75.seventy_five_disjoint gives 75 pairwise disjoint images.
+Each is isolated among periodic orbits and has a transverse
+first return with positive derivative different from one.
+Full75.seventy_five_cycles gives the lower bound for the set
+of all limit cycles.
+
+Quartic75/FieldModel.lean defines the rational polynomials
+polyX and polyZ and evaluates them over the reals to define
+Quartic75.field. In Quartic75/FieldDegree.lean the theorem
+Quartic75.degrees gives total degree four for both components.
+Quartic75.field_projective in Quartic75/FieldProjective.lean
+relates the polynomial field to the auxiliary chart.
+
+  Family                                    Count   Proof guide
+  Cut central ovals                            44   LOW.txt
+  Exterior peak regions                         9   EXTERIOR.txt, PEAK.txt
+  Exterior half-annuli                          6   ANNULUS.txt
+  Uncut central ovals                          16   GAUGE.txt and this guide
+
+The result is a lower bound. Earlier audits record successive
+lower bounds for the same field. References in earlier guides
+to a conditional count of 75 describe the status at those
+stages. The implications in the original Audit.lean keep
+their hypotheses. The new proof constructs its own return
+sections and does not identify individual orbit images with
+the witnesses of those implications.
+
+Rechecking
+----------
+Use Lean 4.30.0, the pinned mathlib v4.30.0 and Python 3.10
+or newer. In lean/ run
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditFull.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+AuditFull.lean checks the explicit lower bound, disjointness
+and degree conclusions and prints the axioms of the six
+named results above. The only axioms are propext,
+Classical.choice and Quot.sound. The Python check compares
+every digit of the 24 rational inputs in Lean with the
+accompanying file.
+
+The large integer proofs can take considerable time and
+several gigabytes of memory per process. Lake's default
+parallelism and stack settings depend on the installation.
+For a recheck with a fixed process limit and a 64 MiB Lean
+thread stack, run in lean/
+
+  lake exe cache get
+  lake env python -I -B tools/check_full.py --jobs 1
+
+This script checks the field inputs and builds the project
+from source in a fresh temporary directory. It runs the
+final audit and removes the temporary objects. The Lean
+installation and external package objects from Lake's
+environment are trusted. With sufficient memory, --jobs 2
+permits two simultaneous Lean processes. The script was
+tested on small projects. The release verification used
+a separate staging process with checked dependency hashes.
+
+Once its imports have been built by Lake, a single sample
+module can also be rechecked with the following command.
+
+  lake env lean -s65536 -M4800 -j1 -DwarningAsError=true Quartic75/Full/FOVer0.lean
+
+The sixteen full ovals
+----------------------
+The nominal level is Chart.T + h. Here h is the offset s in
+the article, and Chart.T is the contact level f_τ. In GAUGE.txt,
+s is a rational angular parameter. A modified energy E removes
+the leading term of the displacement. FOReturnEq expresses the
+normalized change in E over one turn as an integral along the
+actual scalar flow. FOPeriod identifies the nominal integral
+with period h. Both the value and its derivative in h have
+explicit error bounds. GAUGE.txt derives these identities and
+describes the orientation and the pairing of opposite rays.
+
+Put h = 4a²w, where a = Cap75.a. On 10^−7 ≤ w ≤ 1,
+FOReal proves that the period and its derivative in w differ
+from the following expression and its derivative by at most
+10^−350, provided the polynomial data satisfy the stated
+residual and boundary conditions.
+
+  P(w) + π√w V(w)
+
+Here P is a sum of endpoint differences of six local
+primitives. The second term restores the integral of a
+rational kernel subtracted near the cut. FOKernel computes
+this integral exactly. Both P and V have denominator 2^2240.
+FOComplete supplies the polynomial data and their proofs.
+
+FOChebValues and FOApprox compare the resulting curve with
+the degree-16 Chebyshev polynomial after setting w = ((z+1)/2)²
+and rescaling. FORegular proves that the normalized actual
+displacement differs from that polynomial by at most 1/200
+in both value and derivative on |z| ≤ 0.999. The sixteen
+windows from Quartic75/Cheb.lean then give simple fixed points.
+
+The angular parametrization runs backwards in physical time.
+FOPhysicalOrbit constructs the corresponding forward orbit
+segments. FOImages gives distinct orbit images with
+Chart.energy > Chart.T and Chart.ellipse > 0 everywhere.
+FOPrevious and FORegion separate them from the preceding 59
+images. FOSeventyFive combines the two groups.
+
+Checking the polynomial data
+----------------------------
+1. The rational angular parameter runs from −1 to 1. The
+   six panels have boundaries −128, −70, −39, −14, 14, 56,
+   128 divided by 128. FOTab0 through FOTab5 give bivariate
+   polynomials for the radial factor, the odd gauge and a
+   primitive on each panel. FOTabLabel gives the polynomial
+   parameters for the subtractions. FOReadRow expands the
+   literals into signed integers in units of 2^−2240.
+
+2. The arithmetic uses Kronecker substitution. Evaluating a
+   polynomial with integer coefficients at B = 2^4800 encodes
+   it in a single integer. FOPack verifies a bit mask that
+   rounds the signed coefficients after multiplication.
+   FOPackTrim justifies discarding trailing zero coefficients.
+   FOPackedModel and FOPackedMul propagate bounds on coefficient
+   size and the accumulated rounding error.
+
+3. FOPackedLit proposes the encodings from the given tables.
+   FOCache0 through FOCache5 use kernel reductions to check
+   the encodings against the original coefficients and their
+   local derivatives. FOVer0 through FOVer5 check the residuals
+   in the radius, gauge and density equations at the integer
+   levels 0 through 17. A coefficient bound controls a whole
+   angular interval at each sample. The checks also include
+   the joins, the conditions at the endpoints and one anchor
+   for the radius.
+
+4. Only the polynomial residuals need to be sampled outside
+   the range of physical levels. FOInterp uses divided
+   differences and a weighted coefficient bound to extend
+   the estimates to |w| ≤ 1. For each residual f, the bound
+   on |f| + |f′| is 10^−560. This argument permits degrees
+   greater than 17. FOReal then controls the true integral
+   and its derivative on the stated physical range.
+
+The numerical proposals need no separate correctness assumption.
+The theorem uses the kernel-checked inequalities for the data
+in this distribution. This extension was developed using
+OpenAI Codex. The article, README.txt and the earlier guides
+describe the mathematical and software sources, including the
+FourCycles project.

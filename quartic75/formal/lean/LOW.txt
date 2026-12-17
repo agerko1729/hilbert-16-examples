@@ -1,0 +1,82 @@
+At least 44 hyperbolic limit cycles of the fixed rational quartic
+
+Scope
+-----
+LowChord.forty_four in Quartic75/Low/LOFortyFour.lean has no
+hypotheses. It states
+
+  (44 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+LowChord.forty_four_images supplies an injective family of orbit
+images in the polynomial plane. Each belongs to a nonconstant
+periodic solution, is isolated among periodic orbits and has a
+transverse first return of positive derivative different from one.
+
+The proof covers all 22 pairs in the cut central family. It uses
+the same rational coefficients as the article and constructs its
+own intervals and return sections. It does not identify individual
+orbits with the witnesses of the conditional statements in Audit.lean.
+The paper's other 31 cycles comprise 15 exterior cycles and 16
+on uncut central ovals. Their count remains conditional in Lean.
+
+Checking the project
+--------------------
+Use Lean 4.30.0 and the pinned mathlib v4.30.0. In lean/ run
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditLow.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The kernel reductions in this extension can take substantial
+time and memory. See REFERENCE.txt for the arithmetic on the
+ellipse. AuditLow.lean checks the lower bound and prints the
+axioms of both main results and of the reference estimate.
+The field check compares all 24 inputs with the article's file.
+
+The last four central chords
+----------------------------
+DEEP.txt and the earlier guides cover the first 18 chords.
+Here t is the central level parameter of the paper, F = log t,
+and the deficit used to label the returns is Chart.T - F.
+LOInputs defines the following intervals in t, in order of
+increasing deficit.
+
+       0.11             to 0.11413
+       0.036            to 0.044
+       0.0022           to 0.0029
+       1.544 × 10^(-22) to 1.546 × 10^(-22)
+
+1. LOEnd controls the two intersections of a level with the cut.
+   LOPotential and LOTest express the contour test and its
+   derivative in terms of integrals in the rotated coordinates
+   U and W. Subtraction of the ellipse contribution leaves
+   a separate reference term, two endpoint shifts, the wall
+   integral and two integrals of the subtracted densities.
+
+2. The reference term is A^(m-1) times EllipseRef.reference
+   divided by exp(m F). Its sign matters even though the
+   normalized reference has magnitude only about 10^(-16000).
+   RCTotal proves bounds on that number by a polynomial
+   recurrence and an ODE error estimate. LORH transfers these
+   bounds to the four level intervals. It splits m into 735
+   and a small positive remainder before comparing powers.
+
+3. LOShift bounds the changes due to the moving endpoints.
+   The wall estimates remove the two poles at the ellipse.
+   LOMassBand and LOWBounds bound the integrated densities
+   in U and W and the combinations needed for the derivative.
+   An elementary primitive and arctangent estimates control
+   the contribution of W away from the small levels.
+
+4. LOValue and LOSlope combine the bounds. LOCover proves
+   opposite signs with magnitude greater than one at the
+   endpoints and a derivative of magnitude greater than one
+   on each interval in F. Reversing the interval when passing
+   to the deficit keeps the order of all 22 windows. The two
+   return families and their separation are proved in the
+   earlier extensions. LOFortyFour completes the count.
+
+This extension was developed using OpenAI Codex. The article,
+README.txt and the earlier guides give the mathematical and
+software sources, including the FourCycles project.

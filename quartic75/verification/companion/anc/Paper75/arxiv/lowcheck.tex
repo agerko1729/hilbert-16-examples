@@ -1,0 +1,308 @@
+\section{Signs on fixed exterior contours}
+\label{sec:fixedlow}
+
+Orient each circuit counterclockwise. Write $Y_j=Q(x_j,-d)$
+for $j=p,m$. Put $i=\operatorname{sign}h$,
+$t=|h|^{1/m}$ and
+\[
+ \rho=\mathcal B_+/A^{m-1},\qquad
+ \mathcal R(t)=\frac{\rho}{A}\left(\frac At\right)^m
+     =\frac{\mathcal B_+}{|h|}.
+\]
+We use the separately verified bound
+$-1.01<10^{16000}\rho<-.99$ for the same rational data.
+The sign tables use $I/|h|$. Multiplication by $i$ gives
+$I/h$, the integral compared with the normalized return.
+The routine \texttt{lowcheck.check(g)} uses the contour
+evaluators of \texttt{contours.py} with these data.
+It checks the branch inequalities, the order of the probes
+and their strict sign margins. In particular,
+\[
+ .5L_0<t_s<.055<t_{\mathrm{cut},p}<Y_p<.18,\qquad
+ .91<Y_m<A .
+\]
+Here $t_s$ denotes the saddle height in the $t$ variable,
+and $t_{\mathrm{cut},p}$ the maximum on the positive-$x$
+exterior interval of the cut. The smallest $|h|$ in this
+section exceeds $10^{-20608}$ since $m<736$. The checks
+in \texttt{lowcheck.py} give a gap in $f=\log t$ of more
+than $10^{-8}$ from each critical level bounding the
+indicated family. They use the extreme probes of each list.
+
+\paragraph{The cut.}
+Write $\omega=P(x)\,dx$ there and set
+\[
+ N=(P-\nu T')Q-(1-\nu)TQ',\qquad F_{\rm cut}'=N/(Q^2 K).
+\]
+On the cut $\psi=dC_{\rm cut}$, where
+$C_{\rm cut}=F_{\rm cut}+\nu T/(QK)$.
+The script computes $F_{\rm cut}$ (called \texttt{F})
+by partial fractions, using logarithms of absolute root
+distances and simple poles at the roots of $Q$.
+Near $x_j$ the wall contact $x=x_{j,h}=x_j+w$ satisfies
+\[
+ \frac{w}{h/Y_j^m}
+   =\frac{1}{(Q(x)/Y_j)^m(K'(x_j)+K_2 w)},\qquad K_2=[x^2]K .
+\]
+For $|w|\le10^{-60}$ the routine \texttt{close} checks
+that the right side has magnitude below two and that
+$(t/Y_j)^m<10^{-65}$. Thus the fixed-point map for $w$
+takes the interval into itself. This proves existence for each
+intermediate height between $0$ and $h$. The checker separates
+each enlarged contact box from the two neighboring maxima
+on the cut and checks $K'<0$ in the right box and $K'>0$
+in the left. Hence for each nonzero height the sign of
+$K$ selects one side of $x_j$, and strict concavity on
+the cut gives a unique simple root in the box. At zero
+height $K'(x_j)\ne0$ gives simplicity directly.
+The equation for $w$ gives $\log|w|$ even at the
+smallest nonzero height. The routine brackets all other
+contacts by strict endpoint signs.
+
+\paragraph{The two low circuits.}
+In \texttt{low(t)} one interval encloses $\Phi'(k)$ for
+$-t^m\le k\le t^m$. By the mean value theorem it encloses
+$(\Phi(h)-\Phi(0))/h$ for both $h=t^m$ and $h=-t^m$, where
+\[
+ \Phi(k)=\int_{\text{inner arc}}Q^{m-1}\omega
+             -\nu[Q^{m-1}T]_{\mathrm{start}}^{\mathrm{end}} .
+\]
+The arc in this definition runs from the right to the left
+contact above the cut, and $\Phi(0)=\mathcal B_+$.
+The actual inner arc is reversed on the annular circuit.
+Consequently both upper tests $I/|h|$ need the term
+$\Phi(0)/h=i\mathcal R(t)$. Add $\mathcal R(t)$ to the first
+(central) output of \texttt{low(t)} and subtract it from the
+second (annular) output.
+
+For the derivative put $\Delta=q-p$ and
+\[
+ E_j(z)=(m-1)A_j(z)+zA'_j(z)+\tfrac12 A_{j,2}z^2,\qquad
+ D=U E_1(Q)+W E_2(Q)+2(m-1)G\Delta UW .
+\]
+In ellipse coordinates
+$(\sqrt{p}\,U,\sqrt{q}\,W)=\sqrt{1-K}(\cos\theta,\sin\theta)$
+write $Y=L_0+(A-L_0)\sin^2\theta$, $Q=Y+(1-Y)K$.
+The equation $K=k/Q^m$ has its inner solution in
+$|K|\le10^{-60}$ by the checked bound
+$(t/(L_0-10^{-60}))^m<10^{-66}$. Both $Q$ and $Q+m(1-Y)K$
+exceed $.02$ throughout this box since $L_0>.025$ and $m<736$.
+Thus the root is simple and smooth in $k$ even through zero.
+The derivative is
+\[
+ \Phi'(k)=\int_{\rm arc}
+ \frac{D\,d\theta}{\sqrt{pq}\,Q(Q+m(1-Y)K)}
+ +\left[\frac{N(x)}{Q(x)(Q(x)K'(x)+mK(x)Q'(x))}
+    \right]_{\mathrm{start}}^{\mathrm{end}} .
+\]
+Indeed $d(Q^{m-1}\omega)=-2Q^{m-2}D\,dU\wedge dW$,
+the Jacobian in $(K,\theta)$ is $-1/(2\sqrt{pq})$
+and $dk/dK=Q^{m-1}(Q+m(1-Y)K)$ at fixed angle.
+At each endpoint the contribution is
+$(Q^{m-1}P-\nu(Q^{m-1}T)')\,dx/dk$, with the sign
+of the end minus the start.
+To the enclosure of $\Phi(h)/h$ both tests add
+$F_{\rm cut}(x_{p,h})-F_{\rm cut}(x_{m,h})$.
+
+The annular test also adds the integral of $\omega/(Q|K|)$
+over the outer arc from right to left and the end minus
+start value of $C_{\rm cut}$ there. To see how the cut
+contributes, denote the outer contacts by $b_R,b_L$ and
+the inner ones by $a_R,a_L$. Including the terms already
+in the inner test, the contribution of the two cut segments
+to $I/|h|$ is
+\[
+ C_{\rm cut}(a_R)-C_{\rm cut}(b_R)
+   +C_{\rm cut}(b_L)-C_{\rm cut}(a_L).
+\]
+Each difference uses just one of the two exterior cut intervals,
+so the independent constants of integration cancel.
+
+In ordinary polar coordinates put $J=p+\Delta\sin^2\theta$.
+On the outer arc
+\[
+ Q=t\big(J(1-Q)-1\big)^{-\nu},\qquad
+ Q'=-\frac{\nu Q(1-Q)J'}{J(1-Q)-1-\nu JQ}
+\]
+with angular derivatives. For $0<t\le L_0/2$ and
+$.99t\le Q\le1.01t$ we have
+$.012<.495p L_0\le J(1-Q)-1<13$.
+Hence $.99<(J(1-Q)-1)^{-\nu}<1.01$.
+Thus the first map has a fixed point in this interval.
+The code checks the inclusion with outward rounding and
+refines the enclosure by substitution. Positivity of the
+last denominator identifies the outer branch.
+Each angular integral uses interval ranges on 2048 pieces.
+
+At $t=10^{-28}$ both uncorrected outputs have magnitude
+below $10^{30}$, whereas $10^{4500}<-\mathcal R(t)<10^{4600}$.
+For $t\ge10^{-16}$ the magnitude of $\mathcal R(t)$ is below
+$10^{-4200}$ by monotonicity and the check at $10^{-16}$.
+At that probe the corrected upper annular value is between
+$-8\cdot10^{15}$ and $-4\cdot10^{15}$. The signs of
+$I/|h|$ are
+\[
+\begin{array}{c|rrrr}
+t&10^{-28}&10^{-16}&.05L_0&.5L_0\\ \hline
+\text{Upper central}&-&+&+&-\\
+\text{Upper annular}&+&-&+&-
+\end{array}
+\]
+In each entry $|I/h|>8000$. The lower signs are opposite
+because the cut terms cancel and the uncut centered periods
+vanish. For the latter, the terms of $\omega$ other than
+$-G\,dK$ change sign under a half-turn, and $dK/(QK)$
+is exact along the level.
+
+\paragraph{Direct integrals on the disks.}
+For an ordinary arc of height $h$ from $a$ to $b$
+closed by one segment on the cut, integration by parts gives
+\[
+ I=\left[Q^m B_w-h H_w\right]_a^b
+     +\int_{\rm arc} Q^{m-2}(UE_2(Q)-WE_1(Q))\,dQ ,
+\]
+where $B_w=(WA_1-UA_2-\nu T)/Q$ and $H_w=mG/Q+F_{\rm cut}$.
+Indeed $-GQ^{m-1}dK=d(-mGh/Q)$ on the level, and the
+integral of $\psi$ along the cut goes from $b$ to $a$.
+
+Define $\mathcal U_h(z),\mathcal W_h(z)$ by integrating
+the following from $0$ to $z$, with $v_+=\max(v,0)$.
+\begin{align*}
+ \mathcal U_h'(z)&=z^{m-2}E_2(z)\sqrt{(q(A-z)+h/z^m)_+/\Delta},\\
+ \mathcal W_h'(z)&=z^{m-2}E_1(z)\sqrt{(p(z-L_0)-h/z^m)_+/\Delta}.
+\end{align*}
+The integrands are $O(z^{m/2-2})$ at zero, so $m>2$
+ensures convergence. On a level curve the radicals equal $|U|,|W|$.
+Write $r$ for the largest $Q$ on the oval. For $h>0$
+the arc integrand has continuous primitive
+\[
+ \operatorname{sign}(U)\big(\mathcal U_h(Q)-\mathcal U_h(r)\big)
+ -\operatorname{sign}(W)\mathcal W_h(Q).
+\]
+Indeed the respective factors vanish when $U$ or $W$
+changes sign. On the negative lower disk $W<0$.
+Its full period multiplied by $h$ is $2\mathcal U_h(r)$,
+since $Q$ increases on the $U>0$ half and
+$\mathcal U_h$ vanishes at the smallest admissible $Q$.
+The arc omitted by the cut is on $U<0$. In fact for $U\ge0$
+we have $-y=eU+c|W|\ge\min(e/\sqrt p,c/\sqrt q)
+\sqrt{pU^2+qW^2}>d$. Thus the $dQ$ integral in the formula
+for $I$ on the lower major contour is
+\[
+ 2\mathcal U_h(r)+
+       [-\mathcal U_h(Q)+\mathcal W_h(Q)]_a^b .
+\]
+For $|h|=qA^{m+1}\exp(j)/m$ the function \texttt{late(j,i)}
+evaluates these formulas divided by $|h|$.
+It brackets the radical thresholds and integrates the indicated
+differences directly. All quadratures on the disks use Acb
+with analytic branch tests on the powers and
+radicals~\cite{integration}. The integration tolerances are
+accuracy targets. The returned enclosures must be finite,
+contain zero in their imaginary parts and yield the stated
+strict inequalities.
+
+\paragraph{Subtracting the reference.}
+The middle probes have a contact extremely close to $x_m$.
+Set $\sigma_p=1$, $\sigma_m=-1$ and
+\[
+ S_j(x,h)=Q^m B_w(x)+\sigma_j\big(\mathcal U_h(Q)-\mathcal W_h(Q)\big)
+                      +(1-\sigma_j)\mathcal U_h(r),
+ \qquad Q=Q(x).
+\]
+Define $\mathcal B_-$ by integrating $Q^{m-1}\omega$ on
+the lower arc of $K=0$ from $x_m$ to $x_p$ and subtracting
+$\nu[Q^{m-1}T]_{x_m}^{x_p}$. Integrate by parts on this arc
+directly, where $dK=0$. The endpoint and $dQ$ terms give
+\[
+ S_p(x_p,0)-S_m(x_m,0)=\mathcal B_-=-\mathcal B_+ .
+\]
+Indeed the two endpoint corrections cancel and the weighted
+integral on the full ellipse vanishes by the half-turn.
+This calculation avoids evaluating $F_{\rm cut}$ at its poles.
+For a close contact compute
+$D_j=(S_j(x_{j,h},h)-S_j(x_j,0))/|h|$.
+The common term in \texttt{middle(t,i)} is
+$-iD_m+H_w(x_{m,h})$. For $i=1$ and
+$(t/Y_p)^m<10^{-65}$ add
+$D_p-H_w(x_{p,h})$. Otherwise the other contact $x$
+satisfies $iU(x)>0$. It ends the arc for $i=1$
+and starts it for $i=-1$. Add
+\[
+ \frac{i(Q^m B_w(x)-S_p(x_p,0))+\mathcal U_h(Q)
+         -\operatorname{sign}(iW(x))\mathcal W_h(Q)}{|h|}
+       -H_w(x),\qquad Q=Q(x).
+\]
+This subtracts $i(S_p(x_p,0)-S_m(x_m,0))/|h|$ from the
+actual test. Thus the lower value $I/|h|$ is the output
+of \texttt{middle(t,i)} minus $i\mathcal R(t)$.
+
+In $D_j$ first vary the height at fixed $x_j$, then vary
+$x$ at fixed $h$ using the mean value theorem and
+\texttt{close}. For the height variation below $Y_j$,
+rationalize the difference of the perturbed and unperturbed
+radicals above the larger threshold, or above $.98t$
+for the radical increased by the perturbation. Below
+that point use direct integrals. For $i=-1$ the $W$ radical
+stays positive even below $L_0$, since the maximum of
+$p(L_0-z)z^m$ there is $t_s^m<|h|$. For $0<z<a=.005$ each
+normalized integrand is bounded by $10^5(z/t)^{m/2}/z^2$,
+using $\Delta>1$, $q<13$ and $|E_j|\le10^4$ on $[0,1]$.
+For each direct integral the error from omitting this part is at most
+$10^5(a/.04)^{m/2}/[a(m/2-1)]<10^{-140}$,
+also covering the additional probes in
+Section~\ref{sec:low_slopes75}.
+
+At the left contact, the $\mathcal U$ terms in $S_m(x_m,k)$
+have the form
+\[
+ -\mathcal U_k(Y_m)+2\mathcal U_k(r(k))
+ =\mathcal U_k(Y_m)+2\big(\mathcal U_k(r(k))-\mathcal U_k(Y_m)\big).
+\]
+Thus the script adds the normalized change up to $Y_j$ with
+a plus sign for both $D_j$. For $D_m$ it also adds twice the
+change of the integral from $Y_m$ to $r(k)$ divided by $|h|$.
+Differentiate this integral in $k$. The endpoint
+integrand vanishes and the derivative has an integrable
+inverse square root. For each intermediate $k$,
+we have $|k|/Y_m^m\le(.72/Y_m)^m<10^{-65}$. Since
+$Y_m<A-10^{-61}$, the radicand numerator $q(A-z)+k/z^m$
+has opposite signs at $A-10^{-61}$ and $A+10^{-61}$
+and is strictly decreasing above $Y_m$. Hence
+$|r(k)-A|<10^{-61}$. For $Y_m\le z<r(k)$ the mean value
+theorem gives
+\[
+ q(A-z)+k/z^m=(r(k)-z)(q+mk/\zeta^{m+1}),\qquad z<\zeta<r(k).
+\]
+The last factor differs from $q$ by at most
+$m\,10^{-65}/Y_m<10^{-61}$. Substitute
+$z=r-(r-Y_m)v^2$ in the derivative integral. Replacing
+that factor by $q$ and using the mean value theorem
+in $k$ encloses this doubled, normalized change, up to error
+$10^{-50}$, by
+\[
+  2i\sqrt{\frac{r-Y_m}{q\Delta}}
+       \int_0^1\frac{E_2(z)}{z^2}\,dv,\qquad |r-A|\le10^{-61}.
+\]
+Since $q>12$, the inverse square root changes by less than
+$10^{-61}$, with remaining multiplier bounded by
+$2\cdot10^4/Y_m^2$. The routine checks these estimates.
+
+\paragraph{Sign counts.}
+For both signs of $h$ the lower middle signs at
+$t=.055,.18,.72$ are $-,+,-$, with $|I/h|>10^{-4}$.
+The lower central signs
+at $j=-32,-22,-9,-3,3$ alternate starting positive.
+The lower major signs at $j=-32,-22,-9,-4,-2,-1.292$
+also alternate starting positive. At the last two values
+the upper major contour is a full oval with signs $-,+$,
+obtained by reversing the signs of the full lower period
+under the half-turn. Every late test satisfies
+$|I/h|>10^{-16}$.
+
+Omitting $10^{-16}$ from the central list gives ten
+changes on each clipped central family through $j=3$.
+There are three changes on each annular family, eight
+on the lower major family and one on the upper major
+family, for a total of $35$ changes before the probes
+near the central tangency.

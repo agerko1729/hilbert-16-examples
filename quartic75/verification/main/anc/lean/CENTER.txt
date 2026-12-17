@@ -1,0 +1,82 @@
+At least 24 hyperbolic limit cycles of the fixed rational quartic
+
+What Lean proves
+----------------
+The theorem Center75.twenty_four in Quartic75/Center/WCTwentyFour.lean
+has no hypotheses. Its statement is
+
+  (24 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic75.field).encard
+
+The companion theorem twenty_four_images supplies an injective family
+of periodic orbit images. Each image is isolated among periodic orbits
+and has a transverse forward first return with positive derivative
+different from one. The polynomial field and all 24 rational inputs
+are unchanged.
+
+The count includes the 22 images already covered by the Medium
+extension. There are now two per short chord, one on each side of
+the cut, for all twelve short-chord windows. This is a separate
+construction for the same field. The proofs use their own narrowed
+intervals and do not identify individual images with the witnesses
+of the conditional 75-cycle theorems. The count of 24 is included
+in the scope of the paper's lower bound. The two bounds cannot be
+added.
+
+How to check
+------------
+In lean/, use Lean 4.30.0 and the pinned mathlib v4.30.0.
+
+  lake exe cache get
+  lake build Quartic75
+  lake env lean -DwarningAsError=true AuditCenter.lean
+  python -I -B tools/field_data.py ../coefficients.json
+
+The first command is optional if mathlib is already built. The audit
+checks the type of the count and prints the axioms for both theorems.
+Only propext, Classical.choice and Quot.sound are used. The last
+command compares the field inputs with the article's coefficient file.
+
+Where to look
+-------------
+1. FLOW.txt and MEDIUM.txt cover the first eleven pairs. CCData
+   introduces the unscaled deficit in physical energy and a common
+   angular coordinate for larger cut ovals. CCCompare controls the
+   displacement over a turn and its derivative. CCPhysical constructs
+   transverse first returns. CCNominalCount proves a general count
+   of 22 + 2n given n further separated windows with adequate signs
+   and slopes.
+
+2. WCData defines the test I(b) using the right wall abscissa b.
+   WCNominal identifies the test with the limiting displacement at
+   the corresponding energy. The two abscissas in WCPoints are near
+   0.091155. This is a different coordinate from the short-chord
+   parameter v in the paper.
+
+3. Each test uses four wall panels and eight arc panels. The wall
+   coordinate is x and the arc coordinate is the conic value Q.
+   WCDensity accounts for both the polynomial residuals on the
+   panels and the error in the left abscissa of the chord.
+   The total error in I(b) is at most 10^(-110).
+
+4. WCPanel files supply polynomials and prove the required integer
+   inequalities by reduction in the Lean kernel. For the longer
+   products WCPackedBase uses Kronecker substitution with signed
+   coefficients. A bound on the sum of absolute coefficients
+   guarantees exact recovery from the integer product. Lean proves
+   that this implementation agrees with ordinary multiplication.
+   No trust in the program that suggested the polynomials is needed.
+
+5. WCSigns proves opposite signs of magnitude greater than 10^(-100)
+   at two abscissas separated by at most 10^(-79). WCRelabel uses the
+   secant slope and a bound on the variation of the derivative to
+   obtain a slope of magnitude greater than 10^(-22) in the energy
+   coordinate. This gives the additional window in WCTwentyFour.
+
+Scope and provenance
+--------------------
+Audit.lean gives the earlier conditional theorems for 75 cycles.
+Their remaining hypotheses are not discharged by this extension.
+The full argument for 75 is the paper's computer-assisted proof.
+This extension was developed with OpenAI Codex. See README.txt,
+FLOW.txt and the paper for prior work, including FourCycles, and
+the software references.

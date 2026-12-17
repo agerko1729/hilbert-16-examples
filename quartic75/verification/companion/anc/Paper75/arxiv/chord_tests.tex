@@ -1,0 +1,53 @@
+\subsection{The short-chord signs}
+Let $a_*$ be the rational \texttt{ordinary\_scale} from
+the input, with $2.7\cdot10^{-22}<a_*<2.8\cdot10^{-22}$.
+Write $v$ for the positive square root of the level drop
+$f_\tau-f$. The list in decreasing order starts with
+\[
+            .0021,\quad .0018,\quad .0015,\quad .00125,\quad .0005
+\]
+and continues with $a_*$ times each of
+\[
+                  4,\quad 1.9,\quad 1,\quad .6,\quad .3,\quad .1,\quad .02 .
+\]
+All these levels follow the central probe $j=3$ and have
+$v^2>10^{-50}$. Direct integration in \texttt{chords.py}
+shows that the upper signs start positive and alternate
+with magnitude above $10^{-420}$. The upper sign at $j=3$
+is negative. This adds twelve brackets on each side.
+For the last seven probes, \texttt{check.py} also checks
+these signs from the series for $C(-v^2)$ through degree
+25 with error $2(v/R)^{27}$.
+
+\subsection{Computing the coefficients of the short chord}
+For clarity we give the series algorithm in
+\texttt{periods.jets}. Set $w^2=1-\exp(-v^2)$ with $w$
+of the same sign as $v$. The exponentiated wall equation
+is $w^2=1-(Q(x)/Q_c)(K(x)/K_c)^\nu$. Its constant
+and linear terms at $\xi$ vanish exactly. Revert the
+signed square root by ordinary Taylor arithmetic at $\xi$,
+obtaining $x=\xi+J_*(w)$ with $J_*(0)=0$. The opposite
+endpoint is obtained at $-w$. Integrate the wall
+differential formally from $\xi$ to $\xi+J_*(w)$.
+The part of the arc from $U_c$ to $U_c+cJ_*(w)$ is
+parametrized by $U=U_c+rcJ_*(w)$, $0\le r\le1$.
+At that $U$ solve
+\[
+ K=1+(q-p)U^2-q+qQ,\quad
+ Q=Q_c(1-w^2)(K_c/K)^\nu,\quad W=-\sqrt{1-Q-U^2}.
+\]
+Formal Newton iteration from $Q_c(1-w^2)$ doubles the
+order of agreement from at least one at each step.
+The code sets the known zero coefficients of the residual
+to zero before division. Five steps suffice.
+Using $Q_U$ above, integrate $\omega/(QK)$ on this part.
+The coefficient of $w^j$ of the integrand including
+$dU=cJ_*(w)\,dr$ has degree at most $j-1$ in $r$, by
+analytic expansion in $rJ_*(w)$ and $w^2$.
+Thirteen Gauss--Legendre nodes are therefore exact
+through degree 25. Subtract the arc from the wall,
+double the odd part, and substitute the series for $w$.
+The linear term vanishes since the two paths agree
+to first order at contact and the wall derivative of
+$f$ there is zero. This gives $c_3,c_5,\ldots,c_{25}$
+with interval enclosures.

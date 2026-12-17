@@ -1,0 +1,11 @@
+.lake/
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+quartic75/paper/main.log
+quartic75/paper/main.pdf

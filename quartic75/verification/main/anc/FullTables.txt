@@ -1,0 +1,37 @@
+Restoring the seven full-oval tables
+===================================
+
+Place make_full.py next to coefficients.json in the proof archive.
+From that directory, run
+
+    python -I -B make_full.py
+
+before building the Lean project. Regeneration uses python-flint
+and the Python standard library. It needs no other source files,
+precomputed data, network connection or Lean installation.
+The output files are FOTab0.lean through FOTab5.lean and
+FOTabLabel.lean under lean/Quartic75/Full/. Options --coefficients
+and --dir specify alternate input and destination paths.
+
+The script combines the rational correction from regular.py with
+the full-oval computation from projective.py, the interpolation
+from candidate.py and the formatting from write_tables.py. It
+uses six panels, 16 levels, a series cap of 1504 terms, 830
+decimal digits and a final dyadic denominator of 2^2240. The
+input checksum is taken after JSON parsing and canonical
+serialization. Table checksums are SHA-256 of exact UTF-8
+bytes with LF endings and Quartic75.Full imports. Expected
+hashes are in make_full.py. All seven must match before any
+file is created. Existing matching files are left untouched.
+Any mismatch stops the run. To check the installed table
+hashes using only the standard library, run
+
+    python -I -B make_full.py --check
+
+In an isolated Windows x64 test with CPython 3.14.3,
+python-flint 0.9.0 and FLINT 3.6.0, reconstruction took
+about 252 seconds. All 46,598,718 bytes matched the seven original
+sources after adapting their imports to the archive. Other
+platforms and library versions have not been tested. The hashes
+check that the proposed tables are reproduced. Their mathematical
+validation is part of the Lean proof.

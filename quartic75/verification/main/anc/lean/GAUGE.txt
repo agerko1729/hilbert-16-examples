@@ -1,0 +1,111 @@
+The return on full central ovals
+================================
+
+Two identities connect the physical field to the numerical test.
+The statements are in namespace Full75, in Quartic75/Full.
+
+  disp_eq      Scalar.disp D F h =
+                 (E 0 (Scalar.ret D h) - E 0 h)/(sigma*eps)
+
+  nominal_eq   Scalar.nominal F h = period h
+
+The first holds for 2·10⁻⁵¹ < h < 5·10⁻⁹, the launch interval.
+The second holds throughout the strip 10⁻⁵¹ < h < 10⁻⁸.
+In FOFormCtrl.lean, value_error and slope_error bound the absolute
+difference between disp and nominal, and between their derivatives
+in h, by 1/G^40 on the launch interval. Here G = 10^20000. The two
+identities are in FOReturnEq.lean and FOPeriod.lean. This guide
+describes the reduction. The sign and slope tests on the sixteen
+windows use additional polynomial certificates.
+
+Coordinates and orientation
+---------------------------
+The label h = log Q + (log K)/m − Chart.T uses the centered conics.
+The angular coordinate t increases counterclockwise from the ray
+one quarter turn before the tangent ray. Physical time decreases
+along this parametrization. Both Q and K are positive on the chart.
+The wall coordinate L = y+d satisfies L ≥ h.
+
+Write δ = Aux.shift(U,W)/K and μ = ω/(QK). In FOForm.lean the index
+false denotes the t coefficient of a differential and true denotes
+the h coefficient. A separate Boolean switch selects the actual
+parameter ε = Data.eps or the nominal value zero. Put σ = εγ.
+With κ the parameter selected by the switch, the definitions are
+
+  move  = d(log L) + dδ/[m(1+κδ)]
+  extra = [(ω₁ + b dx + T d(log L))/(QK) − δμ]/(1+κδ)
+  drive = γ(μ + κ extra) − move
+  D     = drive_t / (1 − κ drive_h).
+
+The subscripts denote coefficients in the two coordinates. The
+polynomial form ω₁ is Aux.correction. In FOAlphaBase.lean,
+alpha_coeff gives α = QK(1+εδ)(dh − ε drive) for the actual field.
+FOAlpha.lean proves the transverse coefficient is strictly positive
+and the tangent with dh/dt = ε D(true) lies in the kernel of α.
+
+Removal of the first-order term
+-------------------------------
+Let g₀ = Data.g, and put v = −g₀ m/Q. On the centered chart
+
+  −g₀ dK/(QK) = dv + v dh.
+
+The remaining part n = μ − dv − v dh changes sign after a half
+turn. If f changes sign in this way, define
+
+  prim(f)(t,h) = −½ ∫ from t to t+π of f(s,h) ds.
+
+This primitive changes sign after a half turn and has t derivative
+f. Its h derivative is prim(∂h f). FOPrim.lean proves these rules
+and joint C¹ regularity. FOExterior.lean verifies that the explicit
+rational expression ang.cur equals ∂t n_h − ∂h n_t. Thus, writing
+
+  odd   = prim(ang.cur)
+  gauge = odd + v
+  I     = prim(n_t) + v,
+
+the identity μ = dI + gauge dh follows by integrating ∂t n_h
+over a half turn. FOPotential.lean proves both coefficient
+identities and the periodicity of the corrected energy
+
+  E = h + log(1+εδ)/m + ε log L − σ I.
+
+FOGauge.lean proves ∂h E > 0 and, along the actual scalar flow,
+
+  dE/dt = σε F(true),
+  F     = extra_t + (gauge + κ extra_h) D.
+
+The scalar flow stays in the strip throughout the turn. Integrating
+this differential identity gives disp_eq. The monotonicity of E
+on the starting ray makes fixed points of the return exactly the
+zeros of the integrated displacement.
+
+Paired integral on a rational chart
+-----------------------------------
+At κ = 0, add F at t and t+π. FOPair.lean gives the sum as a
+paired density plus the t derivative of
+
+  γ v² − 2 odd δ/m.
+
+This function has period π, so the derivative integrates to zero
+on the half turn. FOProjectiveBase.lean transports the density
+by t = π/2 + 2 arctan(s), −1 ≤ s ≤ 1. The corresponding ray in
+the rotated plane has components
+
+  U₀(1−s²) − 2W₀s,   W₀(1−s²) + 2U₀s,
+
+where (U₀,W₀) is the contact point. The positive factor rat.lam
+scales this ray to the oval. Write A(s,h) = odd(t,h).
+Its s derivative is rat.cur and A(1,h) = −A(−1,h).
+All differential coefficients below are in the rational chart.
+Define Te = Data.t0/(QK) − v and To = (T(x)−Data.t0)/(QK).
+The resulting density is
+
+  2 [ω₁,s/(QK) + (γ A − δ)n_s + δ(∂s A)/m]
+  + (Te + To − A)(∂s y)/(d+y)
+  − (Te − To + A)(∂s y)/(d−y).
+
+Its integral from −1 to 1 is period h. Both denominators are at
+least h. Subtracting a constant depending on h from Te leaves
+the integral unchanged. Indeed ∂s log(d²−y²) integrates to zero
+because the endpoint ordinates are opposite. The precise statements
+are logTerm_eq in FOProjective.lean and nominal_eq in FOPeriod.lean.

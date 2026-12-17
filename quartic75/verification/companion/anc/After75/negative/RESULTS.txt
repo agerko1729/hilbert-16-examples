@@ -1,0 +1,387 @@
+Additional contour tests for the fixed 75-cycle quartic
+=======================================================
+
+The calculations here found no additional cycle. Several formerly
+unexamined ranges admit uniform sign proofs for the limiting integrals.
+The only unresolved K-negative regular contour range at this order
+is part of the lower major disk family, where eight simple zeros
+are already known. The numerical search there found no further pair.
+
+These are results for the exact rational data in Paper75/arxiv/anc.
+The notation and contour and derivative formulas below follow
+contour_setup.tex, lowcheck.tex, low_slope.tex and late_slope.tex
+in Paper75/arxiv. The small parameters of the field are unchanged.
+Use the counterclockwise orientation and I=h integral(psi). The
+signs below are for I, equivalently I/|h|. In K<0 they are opposite
+to the signs of I/h. Write H=|h|, t=H^(1/m), and
+j=log(m H/(q A^(m+1))). Use L0=1-1/p, A=1-1/q, D=q-p.
+
+Uniform results for regular limiting contours
+----------------------------------------------
+
+  Contour                              Result
+  Both annular halves                  Exactly three zeros per side
+  W>0 minor, below the cut             I>0 throughout
+  W<0 minor, above the cut             I>0 throughout
+  W>0 major, divided                   I<0 throughout
+  W>0 full oval                        Exactly one zero, already counted
+  W<0 full oval                        I<0 throughout
+  W<0 major, divided                   I<0 from the saddle through t=.112
+                                       I<0 starting at the upper full zero
+  Both central halves, t<=.026         Exactly two zeros per side
+
+The saddle limits of the two lobes on each side are nonzero, with
+opposite signs. Their sum is positive below the cut and negative
+above. This rules out cancellation of either individual period or
+their sum at the saddle for these data.
+
+These results constrain the search for additional sign brackets.
+They are not an upper bound for the number of limit cycles of the
+perturbed polynomial field. They do not analyze a singular return
+at the saddle, tangency, or zero height. In particular, a fixed
+sign with no quantitative lower bound near an endpoint does not
+transfer to the perturbed flow there. The regular contours between
+probes in the remaining ranges are also unresolved.
+
+Reproduction
+------------
+
+From this directory, in the Python environment used for Paper75,
+run the following commands.
+
+  python -I -B peaks.py
+  python -I -B saddle.py
+  python -I -B low.py --reuse-reference
+  [An optional exploratory scan is omitted in this distribution.]
+
+The first three are the uniform checks. The second recomputes the
+19,000-digit reference. Omit --reuse-reference in the third to
+recompute that same reference. Each script checks the digest of the
+input used in Paper75. The scripts read the original functions and
+do not modify the field or the paper. They require python-flint.
+No generated native code is used.
+
+1. The full period has one zero
+-------------------------------
+
+Put z=Q, B(z)=q(A-z)z^m, zc=mA/(m+1), M=B(zc). Write E=E2
+as defined in lowcheck.tex. The full lower test F(H) at h=-H,
+including the auxiliary full contour before the cut disappears, is
+
+  F(H)=(2/sqrt(D)) integral z^(m/2-2) E(z) sqrt(B(z)-H) dz
+
+between the two roots of B(z)=H. Push the measure in front of the
+square root forward under v=B(z). Apart from a positive factor
+common to both branches, its density is the sum of
+
+  E(z) sqrt(A-z) / (z |z-zc|)
+
+at the two preimages of v. Indeed the common factor is
+1/((m+1)sqrt(qv)), up to the prefactor 2/sqrt(D).
+
+The checks give E(0)>0, E(zc)<0, E(A)<0 and E[2]>0.
+Move from v=M towards v=0. On each branch s=|z-zc| increases.
+The factor E(z)/s equals E(zc)/s +/- E'(zc) + E[2]s and
+increases strictly. On the upper branch this factor remains
+negative, while sqrt(A-z)/z decreases, so the product increases.
+On the lower branch the product increases once E(z)>=0. Until
+then the sum is negative. The lower contribution tends to positive
+infinity at zero. Thus as v increases, the density changes from
+positive to negative exactly once, at a value v0.
+
+Integration against sqrt(v-H) on H<v<M also allows at most one
+zero. If 0<H1<H2<v0, the ratio of the new kernel to the old one
+is zero on [H1,H2] and increasing above H2. Subtract the old
+integral times the ratio at v0 from the new integral. Both parts
+of the difference are strictly negative. For H2>=v0 the integral
+is itself negative. Hence once F becomes nonpositive, it stays
+strictly negative at all larger heights below M.
+
+The checks give F/H>2e-7 at j=-2 and F/H<-2e-10 at j=-1.292.
+The upper cut has already disappeared at j=-2. The lower cut
+persists until j=-1.290713154... . The half-turn gives the
+upper full period -F, whose zero near j=-1.295229555 is already
+counted. In particular F is always negative on uncut lower ovals.
+
+2. Positive sign of the W>0 minor
+----------------------------------
+
+Let N be the coefficient of dU wedge dW in Q^2 K^2 d(psi).
+In differential notation this numerator is
+
+  QK d(omega) - (K dQ + Q dK) wedge omega
+  - dT wedge (K dQ + Q dK/m) + (1/m-1) T dQ wedge dK.
+
+The function density in peaks.py expands this polynomial. The
+minor is contained in .7<U<1, 0<W<.12 by the cut inequality.
+Interval subdivision of that rectangle proves N<0 wherever
+K<=0, y+d<=0 and Q>=.04. Also |N|<10^4 on the rectangle.
+As h<0, negative N contributes positively to I by Stokes.
+
+Write k=-K. On any peak superlevel set, Q>.02 by the saddle
+bound. For t>=.05 the set has Q>.04 since k<13. For t<.05,
+bound all possible positive N using variables W,k. Their area
+Jacobian is 1/(2pU)<1. At Q<.04 one has k>=H/.04^m.
+The integral of the positive part of N/(Q^2 K^2) is at most
+
+  10^4 .04^m / (.02^2 H).
+
+For a negative contribution take .08<=W<=.081 and
+H/.09^m<=k<=2H/.09^m. The code checks k<.00001, Q>.09,
+y+d<0, N<-.5 and 2pU<3 throughout this patch. Thus it belongs
+to the superlevel minor and contributes at least .09^m/(12000 H)
+in negative magnitude, larger than the preceding bound. This
+proves I>0 on the minor. On the upper divided major the period
+is -F minus this positive period, hence strictly negative.
+
+3. Positive sign of the W<0 minor
+----------------------------------
+
+Use the derivative formula in low_slope.tex. Let x_o<x_i<x_m
+be the outer and inner contacts on the left cut interval, with
+z_o=Q(x_o)<z_i=Q(x_i). The arc goes from i to o, with U,W<0.
+For z_o<=z<=z_i put x=-sqrt(V-z), k_w(z)=-K(x), k=H/z^m.
+Here V=1-d^2 and subscripts w denote wall values. One has
+k<=k_w by the wall maximum property. Furthermore
+
+  D U^2 = q(A-z)-k,     D W^2 = p(z-L0)+k.
+
+The branch with U,W<0 gives the arc of the minor. Increasing
+|U| and decreasing |W| from the wall at fixed z puts it above
+the cut. The W radical is positive above the saddle. In
+particular |U|>=|U_w|>.014. Define
+
+  Gamma(x)=-(m-1)G/Q(x)-F_cut(x),
+  J_U(a,b)=integral_a^b E2(z)/(2D z^2 |U|) dz,
+  J_W(a,b)=integral_a^b E1(z)/(2D z^2 |W|) dz.
+
+Then the derivative with respect to signed h is
+
+  I'(h)=Gamma(x_o)-Gamma(x_i)+J_U(z_o,z_i)+J_W(z_o,z_i).
+
+For j>=-35 we prove I'(h)>0 up to tangency, where I tends
+to zero. This proves I>0 because h increases as j decreases.
+The two large terms from the wall and J_W nearly cancel.
+The following two integrations by parts retain this cancellation
+in a pointwise lower bound independent of H.
+
+The code checks x_o>-.25. Throughout [-.25,x_m] set
+
+  r=k/(p(z-L0)),    R=k_w/(p(z-L0)),    d0=m/z+1/(z-L0),
+  M0=E1(z)/(2 z^2 sqrt(D p(z-L0))),
+  M1=(M0/d0)',       M2=(M1/d0)'.
+
+Here the primes are ordinary z derivatives. Let
+Phi_0(r)=(1+r)^(-1/2)-1 and let Phi_n(r) be the primitive of
+Phi_(n-1)(r)/r vanishing at zero. The kernel in J_W is
+M0(1+Phi_0(r)). Since r'=-d0 r and r=R at the contacts,
+one can replace this kernel under the integral by
+
+  E1(z)/(2D z^2 |W_w|)
+  - b(z) (M0 Phi_0(R) + M1 Phi_1(R))/d0
+  + M2 (Phi_2(r)-Phi_2(R)),
+
+where b(z)=(log(z^m k_w))'=d0+R'/R. To verify this,
+integrate M0 Phi_0(r) by parts using
+d(Phi_1(r))/dz=-d0 Phi_0(r). Iterate
+on the M1 term and replace r by R in both endpoint terms.
+Rewrite those endpoint terms as integrals of z derivatives.
+The last term is nonnegative since Phi_2 decreases, r<=R
+and M2>0, as checked on the entire interval.
+
+Replace the J_U kernel by the minimum of its values at k=0
+and k=k_w. This bounds it from below even if E2 changes sign.
+Write the wall contribution as the integral of
+
+  -(m-1)G/z^2 + F_cut'(x)/Q'(x) - a b(z),
+
+where a is the residue of F_cut' at x_m. The extra term
+integrates to zero by equality of the contact heights.
+With N_cut=z^2 K F_cut'(x), multiplication by z^2 reduces
+the last display to
+
+  -(m-1)G - a m z + (N_cut - a z^2 K'(x))/(K(x) Q'(x)).
+
+The numerator of the quotient is divisible by x-x_m, by the
+definition of a. Division before evaluation removes the pole.
+Also b(z)R extends through the endpoint. The script evaluates
+Phi_0(R)/R algebraically and Phi_1(R)/R by 60 binomial
+terms. Since |R|<1/2 and all coefficients are bounded by one,
+the absolute tail is at most 2^(-59).
+
+Convert both candidate lower integrands to x with dz=-2x dx.
+The enclosure for each uses the centered linear Taylor expansion
+and the interval quadratic remainder. The polynomial tail bound
+is a free constant parameter throughout this expansion. For
+each evaluation point some constant in that bound gives the
+true value there, so no derivative estimate of the tail is needed.
+The lesser lower bound applies pointwise. It is positive on
+all 512 boxes left of x=tm, the negative wall maximizer.
+On the 128 boxes to its right, every nonempty prefix sum of
+these lower bounds times widths is positive. Linear interpolation
+of the sums proves positivity up to any inner contact. The
+final lower sum exceeds 1.45e-8.
+
+For j<=-35 the derivative is bounded below by -10^6.
+Indeed Q>.02, |K|>=H>10^(-1200), |U|>.014, E1>0 and
+|E2|<30. Each Q-pole distance on the wall is at least .01
+and each K-pole distance is at least 10^(-1200)/26 by
+factorization. Thus the absolute logarithms in F_cut are
+below 3000. The code bounds |Gamma| by
+
+  1 + 2*100 + 4*20*3000 + 800*50.
+
+This and the J_U kernel bound suffice. At j=-35, with
+H=H35, the difference of the full and lower major tests
+gives I/H35>10^8. Integration of the derivative bound over
+an interval shorter than H35 keeps I positive down to the
+saddle. As a consequence the lower major period F minus
+this minor is negative from the unique zero of F onwards.
+
+4. The saddle approach
+----------------------
+
+Here t_s=0.0247241646602... is the saddle value of t.
+The two lower annular arcs go from left outer to right outer
+and from right inner to left inner. Denote the contacts by
+lo, ro, ri, li. The edge term of their signed h derivative is
+
+  Gamma(li)-Gamma(ri)+Gamma(ro)-Gamma(lo).
+
+For L0/2<=t<t_s, write l and r for the two zeros of
+R_U(z)=q(A-z)-H/z^m. The two zeros a<b of
+R_W(z)=p(z-L0)+H/z^m are below L0. The outer arc is on
+l<=z<=a and the inner arc on b<=z<=r. The contacts have
+U,W both positive on the right and both negative on the left.
+The angular description of the contours in contour_setup.tex
+shows the lower arcs each cross the negative W semiaxis once
+and the positive U semiaxis once. Splitting at these crossings
+and summing the signed dQ integrals gives the terms
+
+  J_U(l,Q(lo)) + J_U(l,Q(ro)) + J_U(Q(li),r) + J_U(Q(ri),r)
+  - J_W(Q(lo),a) - J_W(Q(ro),a) - J_W(b,Q(li)) - J_W(b,Q(ri)).
+
+For example the outer arc passes U=0 at z=l and W=0 at z=a.
+The W contributions from the two traversals between l and
+Q(lo) cancel. The remaining W terms are negative because
+the first approach to a has W<0. In this decomposition J_U
+and J_W can be evaluated separately using their own radicals.
+One may extend either integral over any range on which its
+own radical is real.
+
+By strict concavity of the wall height on each exterior
+interval, its contacts move monotonically. The script
+saddle.py bounds the edge term from above by 35410 in 16
+intervals of t. For the inner contacts it uses the analytic
+logarithm of their tiny distances from x_m and x_p, computed
+by close in the source contour routine.
+
+The two outer W terms can be discarded for an upper bound.
+Each inner J_W exceeds the integral from L0 to .115 with
+R_W replaced by p(z-L0)+.00004, since (t_s/L0)^m<.00004.
+This integral exceeds 25000. For each outer J_U, use
+R_U(.03)>10 and concavity from z=l to .03. On that piece
+R_U(z)>=10(z-l)/(.03-l). For each inner J_U,
+R_U'(z)<-q/2 above .115, so R_U(z)>=(q/2)(r-z).
+Integrating the resulting inverse-square-root upper bounds
+with z>.012 on the outer pieces, z>.115 on the inner ones
+and |E2|<30 gives I'(h)<-13374. At L0/2 the lower I/H
+exceeds 8000. Since h=-H, integration gives I/H>8000
+through the saddle approach. The upper test is its negative.
+
+On the lower major at t_s<t<=.112, use the derivative
+formula of Section 3 for the upper minor, subtracted from
+the derivative of the full period. The result has two edge
+terms, a negative J_W term and four J_U terms, counted with
+multiplicity. Each absolute J_U is less than 25000. Indeed
+R_U(.18)>8, and the chords from this point to the two radial
+turns bound the concave R_U below. The common bound on
+|Gamma| in Section 3 then gives I'(h)<10^6. At t=.112,
+I/H<-10^8 by the exact reference and the subtracted formula
+of lowcheck.tex. Integration as h increases towards the
+saddle keeps I/H<-9.9e7. In the saddle limit the lobes meet
+at a single point. The I integrals are continuous there by
+the undifferentiated radical formulas with continuous square
+roots, so the annular and lobe bounds also determine the signs
+of the limiting periods and their sums.
+
+On the lower central contour from L0/2 to .026, both inner
+contacts are still near the original ellipse. The derivative
+formula in low_slope.tex gives two positive W terms and
+negative signed U terms. Each W term exceeds the integral
+from .0265 to .115 using the radical p(z-L0), since the
+actual squared radical numerator p(z-L0)-H/z^m is smaller
+and already positive at .0265. The U terms have total
+absolute magnitude at most twice the single upper bound
+30/(sqrt(D) .115^2 sqrt(q)), by the derivative bound
+R_U'(z)<-q for the central R_U=q(A-z)+H/z^m. With the
+wall terms included, I'(h)>3786. Since I/H>8000 at L0/2,
+the sign stays positive.
+
+5. Complete low annular and central counts
+-------------------------------------------
+
+Let P_i=I_i/H on the upper side, i=sign(h), and R be the
+reference divided by H, as in lowcheck.tex. It is negative
+and proportional to t^(-m). The derivative formulas of
+low_slope.tex give, for all 0<t<=L0/2,
+
+  dP_+/d(log t) = C_+(t) - m R(t)
+  dP_-/d(log t) = C_-(t) + m R(t) + B(t)/t.
+
+Both C functions lie between -14000 and -13000. Their
+enclosure uses the endpoint terms near the ellipse and the
+angular-variation bound in that source. B is t times the
+slope of the extra outer arc and its cut terms. In low.py
+the 4096-piece angular enclosure uses .99t<=Q<=1.01t
+throughout, as proved in lowcheck.tex. This includes the
+outer wall contacts, whose abscissas are +/-sqrt(V-Q).
+
+For i=+, the slope is strictly positive up to a=1.546e-22
+and strictly negative starting at b=2e-22 by monotonicity
+of -m R(t). Between the two, P_+(t) is at least
+P_+(a)-14000 log(b/a)>10^5. The values at t=1e-28 and
+t=L0/2 are both negative. This gives exactly two zeros.
+
+For i=-, define
+
+  a=1.472e-22, b=1.5e-22, c=2e-5, d=.0001.
+
+The code gives .4<B(t)<.8 through d. On (0,a],
+m t R(t)+.8<=m a R(a)+.8<0, so the test decreases.
+Between a and b its upper bound is
+P_-(a)+.8(1/a-1/b)<-10^20. On [b,c] the slope
+multiplied by t exceeds m b R(b)-14000 c+.4>0.
+Between c and d the lower bound on the test is
+P_-(c)-14001 log(d/c)>8000. On [d,L0/2] seven
+intervals give B(t)<13000t, so the test decreases.
+With the initial positive and final negative probes
+this gives exactly three zeros. Negating the tests
+gives the corresponding lower counts. Section 4 extends
+the exact annular count to the entire regular family.
+
+6. Search within the remaining ranges
+--------------------------------------
+
+The scan log is scan80.txt. The scan uses ball quadrature at
+individual levels and rounded displays for locations. Only
+the signs at the actual sample points are checked. A coarse
+run can miss the narrow changes, so the parameter 80 matters.
+The routine uses a longer bisection than the paper needed
+for some wall contacts in the intervening central range.
+
+  Quantity                         Evaluations   Changes
+  Lower major I'(h), t>=.112             1522          7
+  Lower central I'(h), .026 to j=3       1523          8
+  Upper central I/h, j=3 to v=.00045      402          5
+
+Counts include the shared endpoints of consecutive grids.
+Here v=sqrt(f_tau-f) is the short-chord parameter. The
+last lower major probe is 10^(-15) below the tangency in j.
+The observed major derivative changes lie between the eight
+known major zeros. The observed central changes likewise fit
+the published brackets. For the central chord, the changes
+are the known ones near v=.09123, .001997, .001734, .001414
+and .001000. The seven still shorter chords and the uncut
+central family were outside this scan. Nothing in the sample
+count excludes narrowly spaced pairs of zeros between probes.

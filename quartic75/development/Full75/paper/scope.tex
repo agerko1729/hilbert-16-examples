@@ -1,0 +1,24 @@
+\paragraph{Lean proof of the lower bound.}
+The Lean~4 project uses mathlib~\cite{lean,mathlib} and adapts
+flow arguments from~\cite{fourlean}. It proves that both components
+of~\eqref{field75} have degree four. The theorem
+\texttt{Full75.seventy\_five} proves the lower bound of 75
+with no hypotheses. It counts distinct orbit images in the
+polynomial plane. Each is isolated and has a forward first
+return to a transverse section with positive derivative different
+from one.
+
+The formal proof constructs its own return sections and checks
+inequalities by integer arithmetic. On the 16 uncut ovals it
+uses a different calculation of the leading nonzero displacement.
+It subtracts two terms with known integrals and approximates a
+primitive of the remaining integrand on six angular intervals.
+Bounds on the residuals control errors in the period and its
+derivative with respect to the level. The cap identity and the
+identification of individual orbits across the two proofs are
+outside the scope of the formalization.
+
+See \texttt{anc/lean/FULL.txt} for the theorem statements, data
+and build instructions. The Lean kernel checks the estimates on
+the proposed coefficients. The proof does not depend on the
+correctness of the numerical programs that generate them.
