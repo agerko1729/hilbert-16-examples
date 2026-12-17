@@ -1,6 +1,48 @@
 Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
-Axiom report for 353 local modules and 57 imports from quartic75.
+Axiom report for 528 local modules and 57 imports from quartic75.
 
+Quartic77.Concrete.at_least_77 : 77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.limit_cycles_77 : 77 ≤ (Quartic75.Dynamics.cycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.limit_cycles_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.disjoint_cycles_77 :
+  ∃ Γ,
+    Function.Injective Γ ∧
+      (∀ (i : Fin 77), Γ i ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system) ∧
+        ∀ (i j : Fin 77), i ≠ j → Disjoint (Γ i) (Γ j)
+'Quartic77.Concrete.disjoint_cycles_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.quartic_example_77 : Quartic77.HasQuarticWithCycles 77
+'Quartic77.quartic_example_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.clipped_42 : 42 ≤ Quartic77.Concrete.clipped.encard
+'Quartic77.Concrete.clipped_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Exterior.fifteen :
+  15 ≤
+    {Γ |
+        Γ ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system ∧
+          ∀ p ∈ Γ, Quartic77.Fixed.Chart.ellipse p < 0}.encard
+'Quartic77.Exterior.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.twenty : 20 ≤ Full77.central.encard
+'Full77.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Quartic77.evaluatePair : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → ℝ × ℝ → ℝ × ℝ :=
+fun p q z => (MvPolynomial.eval₂ (Rat.castHom ℝ) ![z.1, z.2] p, MvPolynomial.eval₂ (Rat.castHom ℝ) ![z.1, z.2] q)
+def Quartic77.PeriodicSolution : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → (ℝ → ℝ × ℝ) → Prop :=
+fun p q z =>
+  (∀ (t : ℝ), HasDerivAt z (Quartic77.evaluatePair p q (z t)) t) ∧
+    (∃ s t, z s ≠ z t) ∧ ∃ T, 0 < T ∧ ∀ (t : ℝ), z (t + T) = z t
+def Quartic77.HasQuarticWithCycles : ℕ → Prop :=
+fun n =>
+  ∃ p q,
+    p.totalDegree = 4 ∧
+      q.totalDegree = 4 ∧
+        ∃ z,
+          (∀ (i : Fin n), Quartic77.PeriodicSolution p q (z i)) ∧
+            (∀ (i j : Fin n), i ≠ j → Disjoint (Set.range (z i)) (Set.range (z j))) ∧
+              ∀ (i : Fin n),
+                ∃ U,
+                  IsOpen U ∧
+                    Set.range (z i) ⊆ U ∧
+                      ∀ (u : ℝ → ℝ × ℝ),
+                        Quartic77.PeriodicSolution p q u → (Set.range u ∩ U).Nonempty → Set.range u = Set.range (z i)
 Quartic77.Concrete.degrees :
   MvPolynomial.totalDegree (Quartic77.polyX Quartic77.Concrete.raw) = 4 ∧
     MvPolynomial.totalDegree (Quartic77.polyZ Quartic77.Concrete.raw) = 4
@@ -99,37 +141,3 @@ Quartic77.Concrete.at_least_34 : 34 ≤ (Quartic75.Dynamics.hyperbolicCycles Qua
 'Quartic77.Concrete.at_least_34' depends on axioms: [propext, Classical.choice, Quot.sound]
 Full77.period_checked : Full77.Rescale.Evidence
 'Full77.period_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
-Full77.twenty : 20 ≤ Full77.central.encard
-'Full77.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quartic77.Concrete.at_least_54 : 54 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
-'Quartic77.Concrete.at_least_54' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quartic77.Concrete.limit_cycles_54 : 54 ≤ (Quartic75.Dynamics.cycles Quartic77.Concrete.system).encard
-'Quartic77.Concrete.limit_cycles_54' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quartic77.Concrete.disjoint_cycles_54 :
-  ∃ Γ,
-    Function.Injective Γ ∧
-      (∀ (i : Fin 54), Γ i ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system) ∧
-        ∀ (i j : Fin 54), i ≠ j → Disjoint (Γ i) (Γ j)
-'Quartic77.Concrete.disjoint_cycles_54' depends on axioms: [propext, Classical.choice, Quot.sound]
-Quartic77.quartic_example_54 : Quartic77.HasQuarticWithCycles 54
-'Quartic77.quartic_example_54' depends on axioms: [propext, Classical.choice, Quot.sound]
-def Quartic77.evaluatePair : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → ℝ × ℝ → ℝ × ℝ :=
-fun p q z => (MvPolynomial.eval₂ (Rat.castHom ℝ) ![z.1, z.2] p, MvPolynomial.eval₂ (Rat.castHom ℝ) ![z.1, z.2] q)
-def Quartic77.PeriodicSolution : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → (ℝ → ℝ × ℝ) → Prop :=
-fun p q z =>
-  (∀ (t : ℝ), HasDerivAt z (Quartic77.evaluatePair p q (z t)) t) ∧
-    (∃ s t, z s ≠ z t) ∧ ∃ T, 0 < T ∧ ∀ (t : ℝ), z (t + T) = z t
-def Quartic77.HasQuarticWithCycles : ℕ → Prop :=
-fun n =>
-  ∃ p q,
-    p.totalDegree = 4 ∧
-      q.totalDegree = 4 ∧
-        ∃ z,
-          (∀ (i : Fin n), Quartic77.PeriodicSolution p q (z i)) ∧
-            (∀ (i j : Fin n), i ≠ j → Disjoint (Set.range (z i)) (Set.range (z j))) ∧
-              ∀ (i : Fin n),
-                ∃ U,
-                  IsOpen U ∧
-                    Set.range (z i) ⊆ U ∧
-                      ∀ (u : ℝ → ℝ × ℝ),
-                        Quartic77.PeriodicSolution p q u → (Set.range u ∩ U).Nonempty → Set.range u = Set.range (z i)

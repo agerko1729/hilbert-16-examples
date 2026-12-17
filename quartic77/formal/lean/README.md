@@ -2,15 +2,26 @@
 
 [ODE statement](Quartic77/Statement.lean) · [Proof of the count](Quartic77/Conclusion.lean) · [Field](Quartic77/Concrete.lean) · [Theorem types and axioms](../../checks/lean.txt)
 
-**Unconditional lower bound of 54.** `Concrete.at_least_54` counts distinct hyperbolic cycles of one rational quartic. `Concrete.disjoint_cycles_54` gives 54 pairwise disjoint images. `quartic_example_54` states the result in terms of the ordinary differential equation, with an isolating open neighborhood for each image.
+**Lean proves a lower bound of 77.** The integer-exponent quartic of Section 11 has at least 77 distinct hyperbolic limit cycles. The main theorem has no hypotheses.
+
+```lean
+theorem Quartic77.Concrete.at_least_77 :
+    (77 : ℕ∞) ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+```
+
+- `Quartic77.Concrete.disjoint_cycles_77` gives 77 pairwise disjoint images in the polynomial plane.
+- `Quartic77.Concrete.limit_cycles_77` gives the same lower bound for the set of all limit cycles, including any nonhyperbolic ones.
+- `Quartic77.quartic_example_77` gives two rational polynomials of degree four and 77 nonconstant periodic solutions with disjoint, isolated images. [Statement.lean](Quartic77/Statement.lean) formulates this conclusion using Mathlib alone.
+
+[Assembly.lean](Quartic77/Assembly.lean) separates the regions for the same field. The numerical hypotheses of earlier lemmas are discharged inside Lean.
 
 | Proof | Region | Cycles |
 | --- | --- | ---: |
-| [SignedTen](Quartic77/Model/SignedTen.lean) and [FirstFour](Quartic77/Macro/FirstFour.lean) | Divided central | 28 |
-| [AnnularSix](Quartic77/Exterior/AnnularSix.lean) | Between the conics | 6 |
+| [FortyTwo](Quartic77/Macro/FortyTwo.lean) | Divided central | 2 × (10 + 4 + 7) |
+| [Fifteen](Quartic77/Exterior/Fifteen.lean) | Between the conics | 2 × 3 + 8 + 1 |
 | [FOTwenty](Quartic77/Full/FOTwenty.lean) | Whole central | 20 |
 
-**The theorem for 77 remains conditional.** [Concrete.lower_of_remaining](Quartic77/ThirtyFour.lean) uses signed intervals for seven more pairs, nine peak cycles and an estimate on the whole-oval period. [Full77.period_checked](Quartic77/Full/FOTwenty.lean) now supplies the latter. [Assembly](Quartic77/Assembly.lean) proves the regions are disjoint. There is no global exclusion theorem.
+**We do not have an exact count for this field.** The injection of 77 labels into orbit images has no surjectivity claim. There is no upper bound on `(cycles system).encard` in this proof.
 
 ## Reproduce
 
@@ -30,7 +41,11 @@ lake env python replay.py --jobs 2 --out transcript.txt
 
 This needs Python 3.10 or later. It rebuilds every local dependency, including the imports from `quartic75`, in a temporary directory and allows only `propext`, `Classical.choice` and `Quot.sound` in the theorem audit. Allow several hours. The large arithmetic checks use `decide +kernel`. Lean checks the supplied integer data directly. No Python or Arb result is assumed.
 
-## Whole central ovals
+## Integer data
+
+See the [divided central proof guide](Quartic77/Macro/README.md). The optional scripts for [chords](../../verification/chord.py), [intermediate central heights](../../verification/central/), [three peak cycles](../../verification/early/) and [six more peak cycles](../../verification/late/) regenerate the proposals and compare them with the tables in the source. Run `python -I -B verification/chord.py --check` from the quartic77 directory. The other three directories give their own commands.
+
+### Whole central ovals
 
 [FOVer0](Quartic77/Full/FOVer0.lean) through [FOVer5](Quartic77/Full/FOVer5.lean) certify three polynomial residuals at 24 sample heights on each angular panel. [FOReal](Quartic77/Full/FOReal.lean) gives uniform estimates of the period and its derivative. [FOObtain](Quartic77/Full/FOObtain.lean) transfers the bounds to the twenty model windows.
 
@@ -38,11 +53,10 @@ The following optional checks need python-flint 0.9.0. Run them from the [quarti
 
 ```sh
 python -I -B verification/full_panels.py
-python -I -B verification/generate_full.py --out candidate.json.gz
-python -I -B verification/full_panels.py candidate.json.gz
+python -I -B verification/generate_full.py --check
 ```
 
-The first command checks the tables by ordinary integer polynomial multiplication and compares the resulting period polynomials. The others regenerate the proposed data and compare every coefficient with the Lean literals.
+The first command checks the tables by ordinary integer polynomial multiplication and compares the resulting period polynomials. The second regenerates the proposed data and compares every coefficient with the Lean literals. Use `--out candidate.json.gz` in place of `--check` to save a copy to a new file.
 
 ## Scope
 

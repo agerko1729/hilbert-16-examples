@@ -1,11 +1,12 @@
 """Regenerate the proposed angular polynomial data for the whole ovals.
 
-This numerical computation is untrusted. Its midpoints are only inputs
-to the exact verifier. Use --out FILE and keep the default settings
-to reproduce the data of the Lean project.
+Compare every coefficient with the Lean project using --check.
+Use --out FILE to save a separate copy. The numerical midpoints
+are only proposals for the kernel checks.
 """
-import sys
+import argparse, shutil, sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 here=Path(__file__).resolve().parent
 root=here.parents[1]
 sys.path[:0]=[str(root/'quartic77/verification'),str(root/'quartic75/development/Full75'),str(root/'quartic75/verification/main/anc')]
@@ -13,7 +14,8 @@ from params import parameters
 from raw77 import raw
 import candidate
 import projective
-from flint import ctx,arb as R
+from flint import arb as R
+
 class NewLevel(projective.Level):
     def __init__(self,z):
         geom,xi,om,y=parameters()
@@ -33,7 +35,28 @@ class NewLevel(projective.Level):
         self.F=a.log()+b.log()/self.m+(self.a*(1+self.Z))**2
         self.cheb=R(1)
         for i in range(20):self.cheb*=(self.Z+1)/2-R(i+1)/21
-if __name__=='__main__':
-    candidate.Level=NewLevel
-    sys.argv[1:1]=["--degree","1728","--nodes","22"]
-    candidate.main()
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Assertions are required")
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check",action="store_true")
+    mode.add_argument("--out",type=Path)
+    args=parser.parse_args()
+    if args.out and args.out.exists():
+        parser.error("Choose a new output file")
+    with TemporaryDirectory() as folder:
+        path=Path(folder)/"candidate.json.gz"
+        candidate.Level=NewLevel
+        sys.argv[1:]=["--out",str(path),"--degree","1728","--nodes","22"]
+        candidate.main()
+        if args.check:
+            import full_panels
+            sys.argv[1:]=[str(path)]
+            full_panels.main()
+        else:
+            with path.open("rb") as src,args.out.open("xb") as dst:
+                shutil.copyfileobj(src,dst)
+
+if __name__=='__main__':main()

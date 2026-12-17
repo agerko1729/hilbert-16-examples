@@ -30,7 +30,8 @@ Both fields use the formula of Section~1. The first uses
 (Section~\ref{sec:recipe}, Appendix~\ref{sec:input}).
 The second uses the integer exponent $m=2789$ and rational
 arithmetic alone (Section~\ref{sec:integer}, Appendix~\ref{sec:intinputs}).
-We use the second field for the proofs in Lean.
+For the second field Lean proves the lower bound of 77,
+including isolation, disjointness and hyperbolicity of the orbits.
 
 \medskip
 \noindent\textbf{Stability and multiplicity.}
@@ -92,6 +93,7 @@ lists the verification steps and their scope.
 \input{integer}
 \input{formal}
 \input{whole}
+\input{regions}
 \clearpage
 \section{Verification and provenance}
 \label{sec:verify}
@@ -145,12 +147,12 @@ the integer inputs in Lean and Python.
 The Lean project defines the second field. It proves its two
 degrees, its projective formula, the contact equations, the
 moment identity and the exact reference calibration.
-The theorem \texttt{Concrete.at\_least\_54} counts fourteen
-central pairs, three annular pairs and twenty whole ovals
-without hypotheses. Seven further pairs and nine peak cycles
-still require integral estimates in Lean.
-The analytic and interval argument covers all 77. See
-\texttt{formal/lean/Audit.lean} for the checked statements and axioms.
+The theorem \texttt{Concrete.at\_least\_77} counts at least
+$42+15+20=77$ hyperbolic cycles without hypotheses.
+The proof also gives 77 pairwise disjoint images in the same
+polynomial plane. See \texttt{formal/lean/Audit.lean} for the
+checked statements and their axioms, and Section~\ref{sec:lean}
+for the scope of the proof.
 The work, including this manuscript and the code, was produced
 with OpenAI Codex and has not been externally peer reviewed.
 

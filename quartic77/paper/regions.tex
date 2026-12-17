@@ -1,0 +1,72 @@
+\clearpage
+\subsection{The 21 pairs of divided central ovals}
+Let $J(F)=B(f_\tau-F)$ be the nominal test in the log-energy
+coordinate. The 21 intervals of $F$ each yield two cycles.
+
+\paragraph{Ten pairs at contact.}
+The small chord has a bivariate polynomial primitive to high
+accuracy. The variables in the proposed primitive are
+$10^8(x-\xi)$ and $10^{15}(y+d)$. Substitution in the
+differential equation for the primitive bounds its residual,
+using two different weights for the two length scales.
+The restriction to $y=-d$ is a univariate polynomial. We bound
+the errors from the residual and the moving endpoints, in both
+the integral and its derivative. This gives nine crossings
+with $f_\tau-F=\lambda^2 z^2$ and one with
+$f_\tau-F=\lambda z^2$, for positive $z$ in the windows
+of Section~\ref{sec:integer}.
+
+\paragraph{Four pairs at low energy.}
+The primitive along the cut splits into an affine function of
+$F$ and terms at the two endpoints. Compare the two coordinate
+integrals with their limits on the ellipse. The remaining
+integral in $W$ can be bounded using an elementary primitive.
+The crossings lie in
+\[
+   (-30,-10),\quad(-10,-5),\quad
+   (\log .014,\log .018),\quad(\log .044,\log .0485).
+\]
+
+\paragraph{Seven pairs in between.}
+Parametrize by $Q=Q_{U=0}(1-s^2)$ with $s$ signed across
+the turn. Finite geometric sums remove the apparent singularities.
+For each interval of radius $10^{-27}$ about $b$ there is a
+sign $\eta=\pm1$. Integer polynomial enclosures yield
+\[
+ |J(b)|\le10^{-35},\qquad
+ \eta\big(J(F)+J'(F)/2789\big)\ge10^{-10}
+\]
+throughout the interval. The derivative of
+$\eta e^{2789(F-b)}J(F)$ is at least $(2789/2)10^{-10}$.
+Hence the endpoints have opposite signs. The same inequalities
+control $|J'|$ wherever $|J|$ is small.
+
+\subsection{The 15 cycles outside the ellipse}
+For the annular contours multiply the period by $t=e^F$.
+Split off the reference term, an affine approximation in $F$,
+and the outer arc. The bounds on these terms and their
+derivatives yield three cycles on each side of the cut.
+
+For six peak cycles let $\kappa$ denote $|K|$ at the turn
+with larger $Q$. Multiply the period by $\kappa$ and use
+$\log\kappa$ as the height coordinate. A cubic change of
+variable between the turns removes the square roots at the ends.
+Bounds on integer polynomial residuals enclose each integral.
+Opposite endpoint signs and a curvature bound control the slope.
+
+For the other three peak cycles, near $t=.049,.47,.79$, we
+subtract the ellipse contributions and make a quadratic
+substitution at the lower turn. We check the resulting regular
+integrals at both ends of each interval. Its width in $F$ is
+at most $10^{-38}$ and the endpoint values have opposite signs
+and modulus greater than $10^{-42}$. The secant slope therefore
+exceeds $2\cdot10^{-4}$ in modulus. Since the derivative varies
+by at most $10^{-4}$ across the interval, it stays away from zero.
+
+\paragraph{Combining the three bounds.}
+Apply \texttt{Concrete.add\_regions} to
+\texttt{Concrete.clipped\_42}, \texttt{Exterior.fifteen}
+and \texttt{Full77.twenty}. This gives the joint lower bound.
+The theorem \texttt{quartic\_example\_77} then exhibits two
+rational degree-four polynomials and 77 nonconstant periodic
+solutions with pairwise disjoint, isolated images.

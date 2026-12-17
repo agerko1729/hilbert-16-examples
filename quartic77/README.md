@@ -2,9 +2,11 @@
 
 [Paper](quartic77.pdf) · [TeX source](paper/quartic77.tex) · [Lean statements](formal/lean/Audit.lean) · [Verification logs](checks)
 
-The computer-assisted argument gives **at least 77 distinct hyperbolic limit cycles of one quartic**. It works for each of two explicitly prescribed rational fields. It gives no upper bound. Of the 77 exhibited cycles, 39 attract and 38 repel.
+**Lean proves that one explicit rational quartic has at least 77 distinct hyperbolic limit cycles.** The [theorems](formal/lean/Quartic77/Conclusion.lean) have no hypotheses. They give 77 pairwise disjoint orbit images and count each image once. Both polynomials have total degree four. See the [statement in terms of the ODE](formal/lean/Quartic77/Statement.lean), [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt).
 
-**Lean currently proves at least 54 for the integer-exponent field.** The [unconditional theorem](formal/lean/Quartic77/Conclusion.lean) counts 28 divided central cycles, 6 annular cycles and 20 whole central cycles. Seven further pairs and nine peak cycles remain conditional in Lean. See the [statement in terms of periodic solutions](formal/lean/Quartic77/Statement.lean), [Lean guide](formal/lean/README.md) and [theorem types and axioms](checks/lean.txt). This work was produced with OpenAI Codex and has not been externally peer reviewed.
+The paper gives a separate analytic and interval argument for each of two quartics. The integer-exponent field in Section 11 is the one proved in Lean. Of the 77 cycles exhibited in each catalog, 39 attract and 38 repel. This stability split and the construction of multiple cycles are outside the Lean proof.
+
+**Is the total exactly 77?** No upper bound is proved for either field. The local arguments find isolated orbits in separated regions. They do not cover all possible periodic orbits. This work was produced with OpenAI Codex and has not been externally peer reviewed.
 
 ## Two explicit examples
 

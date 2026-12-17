@@ -25,13 +25,13 @@ following properties throughout each image. The inequalities
 refer to the energy and ellipse functions pulled back from
 the auxiliary chart.
 \begin{center}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Region & Ellipse function & Energy\\
+Region & $K$ & $E=f^*+\epsilon\log|L|$ & Cycles exhibited\\
 \midrule
-Divided central & positive & below $f_\tau$\\
-Whole central   & positive & above $f_\tau$\\
-Exterior        & negative & unrestricted\\
+Divided central & positive & below $f_\tau$ & 42\\
+Whole central   & positive & above $f_\tau$ & 20\\
+Exterior        & negative & unrestricted & 15\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -49,7 +49,7 @@ $h$ denotes the deficit.
 Write $P_j(h)$ for the return on side $j$ in the chosen traversal
 and $D_j=(P_j-\mathrm{id})/\sigma$. With these section and
 orientation conventions the same nominal test $B(h)$ works on
-both sides. With $N=10^{50000}$ Lean proves
+both sides. For $2\cdot10^{-37}<h<32$ and $N=10^{50000}$ Lean proves
 \[
   |D_j-B|\le1/N,\qquad |D_j'-B'|\le1/N .
 \]
