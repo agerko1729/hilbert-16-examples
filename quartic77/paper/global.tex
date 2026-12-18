@@ -1,0 +1,363 @@
+\clearpage
+\newcommand{\upperfile}[1]{\codefile{formal/lean/Quartic77/Upper/#1}{\nolinkurl{#1}}}
+\newcommand{\upperid}[2]{\codefile{formal/lean/Quartic77/Upper/#1}{\texttt{#2}}}
+\section{Global constraints on the periodic orbits}
+\label{sec:exclusion}
+
+Could an orbit cross $Z=0$, approach a conic or follow the cut near
+tangency and escape the return sections? As in~\cite{q75}, we begin
+with an arbitrary nonconstant periodic solution in the polynomial plane.
+We assume neither isolation nor hyperbolicity. From here through
+Section~\ref{sec:detect} we use only the field of Section~\ref{sec:integer}.
+We give the geometric arguments and outline the quantitative estimates
+proved in Lean. Unless indicated otherwise, source paths in these
+three sections are relative to \path{formal/lean/Quartic77/Upper}.
+
+\paragraph{Proposition.}
+Any periodic orbit lies in one of $Z>0$ and $Z<0$. Under
+$(x,y)=(X/Z,1/Z-d)$ it satisfies $x^2+y^2<3$. For a single traversal of
+its image in these coordinates,
+\[
+ \oint (|\dd x|+|\dd y|) \le 48 .
+\]
+The part of this integral taken inside any axis-parallel square of side
+$2r$ is at most $96r$. In either plane, if all intersections of a
+straight segment with the orbit are transverse and in the same
+direction, there is at most one such intersection.
+
+\paragraph{Confinement.}
+Put $R=X^2+(1-dZ)^2$ and $H=QK^*-\sigma T$. For each $s\in\{-1,1\}$ consider the closed set
+\[
+ sX\ge0,\qquad (1+sX)(R-2Z^2)\ge Z^2 .
+\]
+If it meets the orbit, $sX$ attains a maximum on the intersection. The
+first component $v_X$ of the field satisfies $v_X<-R^2/2$
+when $R\ge 2Z^2$ (\upperfile{Outward.lean}). Hence in the time direction
+$-s$ the derivative of $sX$ is $-v_X>0$.
+
+At equality in the second constraint, $Z\ne0$. Write $D=x^2+y^2$.
+Here $2\le D\le3$ and $(1+sX)(D-2)=1$. Section~\ref{sec:field} gives
+$(\dot x,\dot y)=Z^2(-\alpha_y,\alpha_x)$. On the boundary we have
+\[
+ s(x\alpha_y-y\alpha_x)\ge -0.08 .
+\]
+Indeed the contribution from $\epsilon H\,\dd y/L$ is nonnegative since
+$sx/L\ge0$ and $H>0$ here. In the remainder the term $K^*\dd Q$
+vanishes on $(-y,x)$. This leaves a small $\nu Q\,\dd K^*$ term and the
+perturbation. Using $(1+sX)^2 Z^2\le 10 Z^4$, the derivative of
+$(1+sX)(D-2)$ in direction $-s$, multiplied by $1+sX$, is
+\[
+ -v_X+2(1+sX)^2 Z^2s(x\alpha_y-y\alpha_x)
+ > (2-1.6)Z^4 .
+\]
+Thus even at the boundary the orbit stays in the set as $sX$ increases,
+contradicting maximality. Excluding both sets removes $Z=0$ and gives
+$D<2+1/(1+|X|)$ (\upperfile{Barrier.lean}).
+
+\clearpage
+\paragraph{Why a section can be met only once.}
+Over its least period $P$ the orbit traces a simple regular closed
+curve, by uniqueness of solutions. Here is the argument of
+\upperfile{Transverse.lean}, valid in either plane. Choose coordinates
+$z=(x,y)$ making the segment vertical. Let $J_{r,a}$ be a smoothed step at $a$,
+increasing from zero to one on $[a-r,a+r]$. Its derivative is a normalized
+tent of radius $r$. For a square of radius $r$ centered at $(a,b)$ whose
+interior misses the curve, set
+\[
+ I(a,b)=\int_0^P J_{r,a}'(x(t))x'(t)J_{r,b}(y(t))\,\dd t .
+\]
+Shrinking the square, even with a change of center, gives the same value.
+Indeed for a nested square with steps $\widetilde J_x,\widetilde J_y$,
+the difference of the integrands is the derivative along the curve of
+$(J_{r,a}-\widetilde J_x) J_{r,b}$. This holds pointwise because at
+least one coordinate misses the interior of the larger interval.
+Thus $I$ is locally constant off the curve.
+
+Suppose there are intersections $p=(a,b)$ and $q=(a,c)$ with $b<c$.
+At every intersection with this segment $x'$ has the same strict sign $s$.
+A continuous transverse field along the curve is
+\[
+ N(t)=\big(-y'(t)\|z(t)-p\|_\infty\|z(t)-q\|_\infty,\ x'(t)\big).
+\]
+It is vertical at both crossings, and $\det(z',N)>0$ everywhere.
+For sufficiently small $\delta>0$, $z-\delta sN$ misses the curve.
+Locally this follows from strict increase of $\det(z(t),N(u))$ in $t$
+near $u$. Simplicity and compactness keep the rest of the curve away
+and make the choice of $\delta$ uniform. The displaced curve connects
+$(a,B)$ to $(a,C)$ off the original curve, so $I(a,B)=I(a,C)$.
+Here $B<b<C<c$.
+By compactness, the crossing sign still holds in a sufficiently thin
+strip around the original segment. Choosing $\delta$ and then $r$ small
+enough gives
+\[
+ s\big(I(a,B)-I(a,C)\big)>0 .
+\]
+The difference integrand with sign $s$ is nonnegative and strictly positive
+at $p$. This contradiction proves the assertion.
+
+\paragraph{Length.}
+Back in the auxiliary axes, multiply the velocity by $L/Z^2$.
+On any coordinate line its normal component is now a polynomial
+of degree at most five. Between two transverse intersections
+it must have a root, by the segment assertion. An identically zero
+polynomial gives no transverse intersections. Thus there are at most
+six. Partition one period into short intervals. On those where
+$x'$ never vanishes, the variation is the width of the image interval.
+The interiors of these intervals have overlap multiplicity at most six.
+On the others $|x'|$ is uniformly small as the mesh tends to zero.
+This gives variation at most $6\cdot4$ for each coordinate. Applying
+the same argument to $2r\arctan((x-a)/r)$ gives at most $48r$.
+Its derivative with respect to $x$ is at least one on $|x-a|\le r$.
+Adding the coordinate bounds proves the local estimate (\upperfile{Length.lean}).
+
+\clearpage
+\subsection*{Exclusion of both conics}
+Put $\ell=|L|$, $w=\ell^{m\epsilon}$ and $z=\max(Q,0)$.
+We need a uniform distance from the poles before using $\dd E=\sigma\Theta$.
+The Lean bounds on the orbit are
+\begin{equation}\label{eq:clearance77}
+   w z^m |K| > 10^{-36001},\qquad Q>10^{-13},\qquad
+   |K|>10^{-36002},\qquad |K^*|,\,|H|>10^{-36003}.
+\end{equation}
+Thus $K$ has fixed sign and $\oint\Theta=0$. For the global comparison
+we use $E_0=f+\epsilon\log\ell$ with $K$ in place of $K^*$.
+\begin{equation}\label{eq:osc77}
+  E-E_0=\nu\log|K^*/K|,\qquad -29.75<E_0<0,\qquad
+             \operatorname{osc} E_0\le 10^{50000}\epsilon .
+\end{equation}
+
+\paragraph{Vanishing integral.}
+To prove~\eqref{eq:clearance77} we need an identity that still holds
+on the conics. Put $\Omega=\omega^*+\epsilon b\,\dd x$ and
+\[
+ J=w z^{m-1}H,\qquad
+ \mathcal R=w z^{m-2}\big[Q(\Omega-\nu\,\dd T)-(1-\nu)T\,\dd Q\big].
+\]
+Along a solution $\dd J=m\sigma\mathcal R$, since $\alpha=0$
+and both sides vanish for $Q\le0$. Thus $\oint\mathcal R=0$. On the disk
+$w\le3$, both coefficients of the bracket are bounded by $10^4$
+in magnitude, and $|J-wz^m K|\le3300\epsilon$. By the length estimate
+$\operatorname{osc}J\le5\cdot10^9\epsilon$.
+Consequently, if the first asserted bound fails anywhere then
+$w z^m|K|\le g=10^{-36000}$ everywhere. We show that this forces
+one arc close to the ellipse whose integral the rest of the orbit
+cannot cancel.
+
+\paragraph{Forcing one passage.}
+Set $k=10^{-9}$ and $u=10^{-30300}$. Wherever $Q\ge10^{-3}$ and
+$|K|\ge k$, we have $\ell<\epsilon^2$, since otherwise $w\ge1/2$.
+Omitting the positive factor $Z^2$ in the velocity, we obtain
+$|x'|>10^8$ and $|y'|\le1000$ there, with $x'$ of sign $-LK$.
+Every orbit reaches $Q\ge10^{-3}$, by the strict negativity of
+$v_X$ when $Z^2\le (501/500)R$. If $K<-k$ everywhere, take a
+maximum of $Q$. Here $|x|\ge.01$, so $xx'+yy'=0$ is impossible.
+If $K>k$ everywhere, $Q\ge.01$ and $x'$ cannot vanish.
+The band $|K|\le k$ must be reached.
+
+In the band $|K|\le k$ we have $Q\ge.01$. If $\ell\ge u$, this
+gives $|K|\le u$. If $\ell\le u$, factoring $K(x,-d)$ places $x$
+within $|K|+50u$ of one of the two roots $x_-,x_+$.
+Here $y'$ has opposite strict signs near the two roots. At $|K|=k$,
+moving in the direction of increasing $\ell$ decreases $|K|$.
+Thus no band maximum of $\ell$ can satisfy $\ell\le u$.
+
+On $\ell\ge u$ in the band, $xy'-yx'<0$. An entire orbit there
+would have $y\ne0$, since otherwise its minimum $y$ would lie
+between $-d$ and zero, where $y'\ne0$. But then $x/y$ could
+have no extremum. Thus $\min(\ell-u,k-|K|)$ takes both signs.
+Its zeros all have $\ell=u$ and lie within $51u$ horizontally of
+a root. There are at least two zeros per period and, by the segment
+assertion, at most one near each root. This gives a single passage
+with $\ell\ge u,\ |K|\le u$ joining opposite ends (\upperfile{Passage.lean}).
+
+\clearpage
+\paragraph{The rest of the orbit.}
+Start the period outside the passage. Put $C=wz^{m-2}$.
+Splitting at $z=10^{-14}$ gives
+$C|K|\le ku$, using $w z^m|K|\le g$ above that threshold.
+At every point outside the regular passage, some $j\in\{-,+\}$
+satisfies
+\[
+   C|x-x_j|\le200u,\qquad C|y+d|\le200u .
+\]
+Indeed at $|K|\ge k$ we have $C\le u$. Otherwise $\ell\le u$
+and the cut factorization applies. For a coordinate $t$ and center
+$a$ write $P_a(t)=\operatorname{arsinh}((t-a)/u)$. Then
+\[
+   P_a'(t)=\frac{1}{\sqrt{u^2+(t-a)^2}}\ge \frac{1}{u+|t-a|}.
+\]
+Since $C\le3$, the contribution of $\mathcal R$ outside the passage
+is bounded by $3\cdot10^6 u$ times the sum of the variations of
+$P_{x_-}(x), P_{x_+}(x), P_{-d}(y)$. Each is at most
+$5\cdot10^6$ by the six-crossing bound and $|P_a|\le400000$.
+The two intervals before and after the passage each contribute
+less than $10^{14}u$. By the vanishing integral the passage
+contributes at most $2\cdot10^{14}u$ in magnitude.
+
+\paragraph{Why the single passage cannot cancel.}
+Use $A=1-1/q,\ L_0=1-1/p$ from Section~\ref{sec:integer} and
+$z_U(t)=A-(q-p)t^2/q,\ z_W(t)=L_0+(q-p)t^2/p$. Put
+\[
+  v_U(t)=t^{m-1}\big[A_{2,0}+(A_{2,1}+A_{2,2}A)t\big],
+  \qquad
+  v_W(t)=t^{m-1}\big[A_{1,0}+(A_{1,1}+A_{1,2}L_0)t\big].
+\]
+Extend the reference primitive from the ellipse by
+\[
+ \begin{aligned}
+ \mathcal P(x,y)={}&\int_0^W v_W(z_W(t))\,\dd t
+       -\int_0^U v_U(z_U(t))\,\dd t-\nu Q^{m-1}T\\
+       &-K Q^{m-1}\left[G+
+          \tfrac12 Q(A_{1,2}W/p-A_{2,2}U/q)\right].
+ \end{aligned}
+\]
+Since $Q=z_U(U)+K/q=z_W(W)+K/p$, the last term makes $\dd\mathcal P$
+agree with $\mathcal R$ at $\epsilon=0$ on the ellipse even in
+the normal direction. On the passage each coefficient
+of $\mathcal R-\dd\mathcal P$ has magnitude at most $10^8 u$.
+Moving either endpoint to the exact cut root changes $\mathcal P$
+by at most $10^{10}u$. Hence the difference between root values
+has magnitude at most $10^{15}u$. But the moment identity and
+exact calibration give
+\[
+  \mathcal P(x_+,-d)-\mathcal P(x_-,-d)
+       =-\rho A^{2788}= A^{2788}10^{-30000}\ge10^{-30140}.
+\]
+Since $10^{15}u=10^{-30285}$, this is impossible.
+\upperfile{Clearance.lean} and \upperfile{Safe.lean} give~\eqref{eq:clearance77}.
+Now $mE_0=\log(wQ^m|K|)$, so the lower bound and the oscillation
+estimate for $J$ control the drift of $E_0$. See \upperfile{Height.lean}
+also for the strict upper bound in~\eqref{eq:osc77}.
+
+
+\clearpage
+\subsection{Excluding the central tangency}
+\label{sec:touch}
+
+Let $h=f-f_\tau$ measure height above the cut maximum
+$f_\tau=f(\xi,-d)$, and set $\eta=10^{-4000}$. We claim that
+every periodic orbit with $K>0$ satisfies
+\begin{equation}\label{eq:touch77}
+                 |E_0-f_\tau|>3\eta .
+\end{equation}
+Below the cut such an orbit near contact would be too small to close.
+Above the cut we compare with a whole oval, using a sign where
+$\log L$ is unbounded.
+
+\paragraph{Small closed curves.}
+Suppose the orbit lies in a rectangle, strictly between its vertical
+sides. A $C^1$ form $A\,\dd x+B\,\dd y$ of strictly signed curl
+cannot have zero integral around it, by Green's theorem. Here is
+the direct proof in \upperfile{NullRule.lean} when the vertical velocity
+has the sign of a continuous $v(x,y)$ strictly decreasing in $x$.
+Use its zero $z(y)$ on each horizontal slice, taking the right end
+if $v>0$ throughout and the left if $v<0$. This choice is continuous.
+Subtract the differential of
+$\int_{x_0}^x A(s,y)\,\dd s$, with $x_0$ fixed. Then subtract from
+the remaining vertical coefficient its value at $x=z(y)$. This too
+subtracts an exact differential. The new coefficient vanishes at
+$z(y)$ and is strictly monotone in $x$. Its product with the vertical
+velocity has constant sign and is nonzero wherever the latter is
+nonzero. A regular closed curve cannot have identically zero
+vertical velocity, so the integral has strict sign.
+
+If \eqref{eq:touch77} fails at one point, then
+$|E_0-f_\tau|\le4\eta$ everywhere by~\eqref{eq:osc77}.
+Since $\nabla^2 f\le-2\,\mathrm{Id}$ and $0<f_y(\xi,-d)<1$,
+\[
+              h+(x-\xi)^2+L^2\le\max(L,0).
+\]
+Thus $|h|\le5\eta$. For $|L|\ge\epsilon^2$ the logarithmic
+correction has modulus $<\eta$, and otherwise $-4\eta\le h\le\epsilon^2$.
+For $L<0$ this puts the orbit in $|x-\xi|,|L|<10^{-380}$.
+Here $\partial_x\alpha_x$ and the curl of $\Theta$ are negative
+(\upperfile{TauForm.lean}), contradicting $\oint\Theta=0$.
+
+\paragraph{Above the cut.}
+Use the polar angle of Section~\ref{sec:whole-lean} and $h$ on the
+uncut ovals. For $n$ the angular coefficient of the half-turn odd
+part of $\mu$, take $I=-\tfrac12\int_\theta^{\theta+\pi} n(t,h)\,\dd t-Gm/Q$.
+Then $I$ is periodic and $\dd I=\mu-g\,\dd h$ defines $g$.
+These functions are smooth across $h=0$. Define
+\[
+ S=(y_5 U+y_6 W)/K,\quad a=S-\gamma\tau,\quad
+ r=1+\epsilon a,\quad \kappa=g-\tau,\quad B=1-\sigma\kappa,
+\]
+\[
+ v=\mu-\dd S/(\gamma m)-\tau\,\dd h,\qquad
+ P=\frac{(\omega^*-\omega)/\epsilon+b\,\dd x}{QK},
+ \qquad C=P-av .
+\]
+The orbit equation divided by $QK$ reads
+\[
+          r(\dd h+\epsilon\,\dd\log L)=\sigma(v+\epsilon P).
+\]
+Both $r$ and $B$ are within $10^{-1000}$ of one. Multiply by $L$
+and bring all terms to the left. For $L\le10^{-2400}$ we have
+$y_h\ge10^{-5}$ and $|y_\theta|\le10^{-1050}$ near contact.
+For larger $L$, $Lr$ dominates the $\dd h$ coefficient.
+In both cases this coefficient is positive, $\dot\theta\ne0$
+and $|s|\le10^{-1000}$ for $s=\dd h/\dd\theta$ (\upperfile{TouchSpeed.lean}).
+
+\clearpage
+\paragraph{Comparison with a regular oval.}
+Put $Z_1=\log L+S/m-\gamma I$. Substitution of $\dd I$ gives
+$B\,\dd h+\epsilon\,\dd Z_1=\sigma\epsilon C/r$ along the orbit.
+The derivative of
+$h+\epsilon Z_1/B$ with respect to $\theta$ along the orbit,
+divided by $\sigma\epsilon$, is
+\[
+ R=\frac{C_\theta+C_hs}{rB}
+                 +Z_1\,\frac{\partial_\theta\kappa+s\partial_h\kappa}{B^2}.
+\]
+Here $C_\theta,C_h$ are coefficients of the one-form $C$.
+Compare with $R_0=C_\theta+Z_1\partial_\theta\kappa$ at
+$k=10^{-3900}>h$. On this whole oval $R_0$ differs from the
+nominal density $D_0$ in~\eqref{eq:density77} by
+$\partial_\theta(\kappa Z_1+S^2/(2\gamma m))$.
+The two have equal means by periodicity. The independent integral
+bound in Section~\ref{sec:above77} gives $\overline R_0>10^{-331}$ at $k$.
+
+For $L>10^{-2400}$, the change in $\log L$ at the same angle between
+$h$ and $k$ has magnitude at most $10^{-1100}$. For smaller $L$ the
+supporting plane puts $(x,y)$ in the contact rectangle, and
+$L(\theta,h)\le L(\theta,k)$. Here $\partial_\theta\kappa\le-10^{-324}$
+and $|\partial_h\kappa|\le10^{152}$. Thus the coefficient of
+$\log L$ in $R$ is negative. Replacing $\log L(\theta,h)$ by
+$\log L(\theta,k)$ gives a lower bound, with only smooth factors
+left to compare. In both cases \upperid{TouchDelta.lean}{Full77.Touch.comparison} gives
+\[
+                  R(\theta,h)\ge R_0(\theta,k)-10^{-400}.
+\]
+Add to $h+\epsilon Z_1/B$ the product of $\sigma\epsilon$ and a periodic primitive
+of $\overline R_0-R_0(\cdot,k)$. Its angular derivative is now
+strictly positive. Yet its initial and final values agree, as the
+angle returns modulo $2\pi$. Since $\dot\theta\ne0$, this contradicts
+Rolle's theorem in time. See \upperid{TouchExclusion.lean}{Full77.Touch.avoid}.
+
+\subsection{Partition for the global proof}
+By~\eqref{eq:clearance77} and~\eqref{eq:touch77}, any one point
+of an auxiliary orbit places it in a row of this table.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+& Condition & Upper bound & Section\\
+\midrule
+Divided central & $K>0,\ E_0<f_\tau-2\eta$ & 42 & \ref{sec:uppercentral}\\
+Whole central & $K>0,\ E_0\ge f_\tau+2\eta$ & 20 & \ref{sec:uppercentral}\\
+Exterior & $K<0$ & 15 & \ref{sec:detect}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sign of $K$ holds on the entire orbit. In the central cases
+the spare margin of $\eta$ allows for the change from $E_0$ to
+the different section coordinates.
+
+Two tasks remain. We must show that every orbit passes through
+a fixed point of a specified return, and that these returns have
+no further fixed points, even between the lower-bound brackets.
+The lemma \upperid{Cover.lean}{Quartic77.Upper.cover} takes as inputs the whole-oval
+inclusion and the exterior inequalities proved below. Coverage alone
+suffices to sum the upper bounds. The 77 distinct
+hyperbolic images of Section~\ref{sec:lean} then exhaust the plane's
+nonconstant periodic orbits.

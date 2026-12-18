@@ -1,0 +1,355 @@
+\clearpage
+\section{Exhausting the periodic orbits inside the ellipse}
+\label{sec:uppercentral}
+
+Below contact we first find a return through an arbitrary orbit
+point, then count fixed points. Above contact we have to narrow
+the height range before using a return. This section outlines
+both Lean proofs. Guides to the data and the estimates omitted
+here are \upperfile{Chord/README.md} and \upperfile{Full/Guide.md}.
+
+\subsection{Below the contact height}
+Choose an orbit point with $K>0$ and $E_0<f_\tau-2\eta$,
+$\eta=10^{-4000}$. Its deficit $h_*=f_\tau+\epsilon\log\epsilon-E$
+lies between $1.1\eta$ and 30 by~\eqref{eq:osc77} and
+\upperfile{Chord/Access.lean}. On side $j=\operatorname{sgn}L$, use
+\[
+ |L|+\epsilon\log(|L|/\epsilon)=Y^3+\epsilon Y,\quad
+ x-\xi=r\sin\theta,\quad Y=a_j+r\cos\theta,\quad
+ (a_+,a_-)=(.63,0).
+\]
+The first equation stretches the region near the cut.
+Extend the return of Section~\ref{sec:central-lean} to launch
+deficits $2\cdot10^{-4037}<h<32$, with radius threshold $10^{-4042}$.
+In this chart the angle and deficit determine the radius uniquely.
+
+At the chosen point's angle the deficit along the traversal depends
+continuously on $h$ and differs from it by at most $\eta/10$.
+Launches at $\eta$ and 31 bracket $h_*$, so an intermediate launch
+passes through the point. Uniqueness of solutions puts both ends
+of that traversal on our orbit. At $\theta=0,2\pi$ they lie on the
+same transverse segment of $x=\xi$. The crossing result of
+Section~\ref{sec:exclusion} forces them to coincide.
+
+Put $F=f_\tau-h$, $D_j(F)=(P_j(h)-h)/\sigma$ and
+$J(F)=B(h)$ as in Section~\ref{sec:central-lean}.
+On $\eta\le h\le2\cdot10^{-37}$ we have
+$J(f_\tau-h)\ge h^2 10^{-310}\ge10^{-8310}$, exceeding the
+$10^{-50000}$ error of the enlarged return. Thus the fixed
+point is in the original interval $2\cdot10^{-37}<h<32$,
+where both constructions give the same section point
+(\upperfile{Chord/Capture.lean}). There $D_j,J$ and their
+$F$ derivatives agree to within $10^{-50000}$.
+
+\paragraph{Short chords.}
+Put $s=\sqrt h$. The lower bound by $h^2 10^{-310}$ holds for
+$s\le10^{-16}/40$. Factor the polynomial $p_0$ of
+Section~\ref{sec:lean} on the cut at $\xi$. Even after allowing
+for the residual this gives $\dd J(f_\tau-h)/\dd h\ge2h\,10^{-310}$
+(\upperfile{Chord/Small.lean}). Integrate from $J(f_\tau)=0$.
+For $10^{-16}/40\le s\le3.3\cdot10^{-16}$ the polynomial bounds
+on the gaps leave only
+\[
+  n\le 4200\cdot10^{16}s\le n+24,\qquad
+ n\in\{240,502,840,1286,1884,2734,4070,6590,13790\}.
+\]
+Up to $s=.99\cdot10^{-8}$ there is just one more possible
+interval, $.89\le10^8s\le.91$. A polynomial of weighted degree
+74 gives a nonnegative derivative in $h$ from there to $s=.03$,
+preserving the positive margin. The slopes ensure at most one
+fixed point per interval per side (\upperfile{Chord/ContactCount.lean}).
+
+\clearpage
+\paragraph{Low heights.}
+For $F\le-30$, $e^{mF}(J+1)$ is increasing and nonpositive at
+$-30$. Up to $F=\log .0485$ the sign tests leave only
+$[-30,-10]$, $[-10,-5]$, $\log[.014,.018]$ and $\log[.044,.0485]$.
+On the first interval put $R=\rho A^{m-1}e^{-mF}$. We have
+$J+185764F-R\ge-1046000$ and $J'/m+R\ge-71$.
+At a zero of $D_j$, the first bound gives $R<-10^5$.
+As $R$ is increasing, the second gives $D_j'>0$ all the way
+up to that zero. On the other intervals the derivative signs
+are $-,+,-$ (\upperfile{Chord/Unique.lean}). Each allows at most one zero.
+
+\paragraph{Intermediate heights.}
+For $\log .0485\le F\le f_\tau-.0009$ use $Y_j=e^{mF}D_j$.
+We have
+\[
+  |e^{-mF}Y_j'/m-S|\le2\cdot10^{-50000},\qquad S=J+J'/m.
+\]
+The reference cancels since $R+R'/m=0$. Read the table in order
+of increasing right contact abscissa, hence \emph{decreasing} $F$.
+The sign $\alpha$ is that of $Y_j'$ before each interval $[l,r]$
+of possible reversal. The preceding $[t,u]$ lies in that region
+of fixed sign. Abscissas are multiplied by $2^{22}$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$\alpha$ & $t$ & $u$ & $l$ & $r$\\
+\midrule
+$-$ & 276390 & 276420 & 276444 & 276456\\
+$+$ & 549245 & 549275 & 549299 & 549311\\
+$-$ & 578442 & 578472 & 578496 & 578508\\
+$+$ & 638571 & 638666 & 638742 & 638780\\
+$-$ & 757788 & 758048 & 758256 & 758360\\
+$+$ & 994343 & 994373 & 994397 & 994409\\
+$-$ & 1514940 & 1514970 & 1514994 & 1515006\\
+$+$ & 2805327 & 2805357 & 2805381 & 2805393\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the fixed-sign region $10^{36}\alpha S\ge2$. For a row-specific
+integer $v\ge3$ the bound is $2v$ on $[t,u]$ and $-v$ on $[l,r]$.
+The comparison with $e^{-mF}Y_j'/m$ costs at most one unit on
+this scale. As we move to the right, $-\alpha Y_j$ increases
+up to $l$. It is already positive by $t$, from the sign at
+$h=.0009$ in the first row and a lower-bound probe in each later
+row. Its gain on $[t,u]$ exceeds any loss on $[l,r]$, since
+$2v-1>v+1$, $[t,u]$ is at least as long in \emph{height} as
+$[l,r]$ and $me^{mF}$ is larger there. This excludes zeros
+even if $Y_j'$ changes sign repeatedly (\upperfile{Chord/Reserve.lean}).
+
+The first and last monotone pieces have no zeros by their endpoint
+signs. On the seven intervening pieces strict monotonicity gives
+at most one zero each. In total there are at most $10+4+7=21$
+fixed points on each side. By ODE uniqueness each section point
+belongs to at most one image. This gives 42 in all.
+
+\clearpage
+\subsection{Checking the central chord inequalities}
+How can a finite calculation bound $S$ between probes?
+Lean covers 46 intervals of the right contact, from
+$117436/2^{22}$ to $3791651/2^{22}$, with 1089 contour panels.
+\upperfile{Chord/TailCover.lean} continues the last sign toward the
+pole $x_+$. Here is how the panel checks yield uniform bounds.
+
+On each panel the arguments of the polynomial approximations
+range independently over $[-1,1]$. One describes the right contact,
+the other progress from right to left along the contour.
+Call the second argument $t$ and denote $\partial_t$ by a dot. Write
+$z,k,X_i,I_i$ for the proposed values of $Q,K$, the two coordinates
+and two primitives along the arc. Use the pairs
+\[
+ (C_U,d_U)=(q,p-q),\qquad (C_W,d_W)=(p,q-p).
+\]
+For $i=U,W$ write $E_{(i)}=E_2,E_1$, respectively, for the
+quadratics $E_i$ of Section~\ref{sec:other37}. On the true contour
+$kz^m=e^{mF}$, $C_i z-k=C_i-1+d_i X_i^2$, and the
+$I_i$ have derivatives $E_{(i)}(z)\dot X_i/(z(C_i z+mk))$.
+For $\tau_1=2^{-b}$ and a panel parameter $g\ge0$ we check
+\[
+ \begin{aligned}
+ |z\dot k+mk\dot z|&\le\tau_1,             & gz+4m\dot z&\ge0,\\
+ |C_i z-k-(C_i-1+d_i X_i^2)|&\le\tau_1,\\
+ |z(C_i z+mk)\dot I_i-E_{(i)}(z)\dot X_i|&\le10^6\tau_1 .
+ \end{aligned}
+\]
+The proposed coefficients have denominator $2^n$ with
+$100\le n\le184$, and $60\le b\le142$. For the error
+$e_1=k-e^{mF}/z^m$, the first row gives
+$|\dot e_1+m\dot z\,e_1/z|\le25\tau_1$, since $z\ge.04$.
+If $|e_1(-1)|\le a$, then
+$|e_1(t)|\le(a+25\tau_1(t+1))e^{g(t+1)/4}\le(a+50\tau_1)2^g$.
+Including the conic residual leads to
+the recursion
+\[
+             B_0=1,\qquad B_{i+1}=(B_i+50)2^{g_i}+1 .
+\]
+For a chain of $n_1$ panels let $B=B_{n_1}$. To estimate $S$,
+sum the increments of $I_W-I_U$ from right to left and add
+the increment of $F_w+(m-1)G/Q$ from left to right on the cut
+(Section~\ref{sec:other37}). The error is bounded by
+\[
+   2^{-b}\big(4rBn_1+3\cdot10^6(300002+2B)+10^{10}\big),
+\]
+where $r=10^7$ for chains verifying $z\ge.7$ and $r=10^{13}$
+for those using $z\ge.04$. The second term accounts for the
+unknown left contact. After the error is deducted, bounds on
+Bernstein coefficients give the signed estimates on closed
+intervals in the right-contact coordinate.
+
+See \upperfile{Chord/ArcEnvelope.lean} for the accumulated error and
+\upperfile{Chord/Layout.lean} for the eight intervals of possible
+reversal. The resulting count is \upperid{Chord/Conclusion.lean}{Center77.Upper.divided\_count}.
+
+\clearpage
+\subsection{Above the contact height}
+\label{sec:above77}
+Put $N_0=10^{50000}$ and now use $h=f-f_\tau$ for height
+\emph{above} contact. Write $k$ for its value at the point with
+$E_0\ge f_\tau+2\eta$. Then $k\ge\eta$, and throughout the image
+$L>0$, $h\ge\eta/10$, $|h-k|\le N_0^2\epsilon$
+(\upperfile{Full/Separation.lean}). The initial depth $-f_\tau-k$
+measures the gap to the height at the origin.
+
+\paragraph{Excluding the focus.}
+If the depth is at most $N_0^{-1400}$, the image fits in
+$|U|,|W|\le N_0^{-680}$. In the principal axes multiply the
+polynomial form $L\alpha$ by $(1+\sigma P)/(LQK^*)$, with
+\[
+    P=b_1U+b_2W+b_0(U^2+W^2)
+                   +b_3U^3+b_4U^2W+b_5UW^2+b_6W^3 .
+\]
+The new form still annihilates the velocity. The rational
+coefficients in \upperfile{Full/FocusData.lean} make its curl
+\[
+ \frac{\sigma L}{(LQK^*)^2}(\epsilon C+R),\qquad
+ C<-10^{-10},\quad |R|\le \epsilon\,10^{-20}.
+\]
+Give $U,W$ weight one and $\epsilon$ weight three. Terms
+of weight four and higher contribute at most
+$N_0^{59}(N_0^{-680})^4$ to the numerator in parentheses.
+The $W$-velocity has the sign of a strictly decreasing function
+of $U$. The rectangle test of Section~\ref{sec:touch} now applies.
+
+\paragraph{A necessary condition.}
+At larger depth $\dot\theta\ne0$. Use $I,g,S,P$ from
+Section~\ref{sec:touch}. Along the orbit let
+$D_\epsilon=(\sigma\epsilon)^{-1}\dd(E-f_\tau-\sigma I)/\dd\theta$.
+The limiting density and its full angular integral are
+\begin{equation}\label{eq:density77}
+ \begin{aligned}
+ D_0&=P_\theta+\tau\,\partial_\theta\log L-S\mu_\theta+
+            g\big(\gamma\mu_\theta-\partial_\theta(\log L+S/m)\big),\\
+ \mathcal W(h)&=\int_0^{2\pi}D_0(\theta,h)\,\dd\theta .
+ \end{aligned}
+\end{equation}
+Subtract from $E-f_\tau-\sigma I$ a periodic primitive of
+$\sigma\epsilon(D_0(\theta,k)-\mathcal W(k)/(2\pi))$ in $\theta$.
+Since the endpoints agree for any winding number, Rolle's theorem
+gives $\mathcal W(k)/(2\pi)=D_0(\theta,k)-D_\epsilon(\theta,h)$
+somewhere (\upperfile{Full/Balance.lean}). With $|h-k|\le N_0^2\epsilon$,
+\upperfile{Full/PairedVelocity.lean} bounds this difference by $N_0^{-1420}$.
+Thus
+\begin{equation}\label{eq:smallwhole}
+                         |\mathcal W(k)|\le N_0^{-1419}.
+\end{equation}
+
+\paragraph{Near contact.}
+The integral $\mathcal W(h)$ equals $\mathcal P(10^{32}h)$ on
+the band of Section~\ref{sec:whole-lean}. Lean extends the
+estimate and proves $\mathcal W(h)>10^{-330}$ on
+$[10^{-5000},10^{-39}]$ and $[10^{-32},10^{-22}]$.
+The estimate at the lower end uses a pole centered at the exact
+contact. For $w=10^{32}h\le1$, the numerator error on the
+contact panel is $O(\max(|t|,\sqrt{w})^3)$ in the local
+coordinate $t$. On each arc the density error is bounded
+by $10^{-360}/(|t|+w)$, $-1\le t\le1$. For $w\ge10^{-5000}$
+the integral error is at most $10^{-350}$ (\upperfile{Full/Lower.lean}).
+For $1\le w\le10^{10}$ the bound is $2000w^{10}10^{-330}$
+with comparison curve greater than $w^{10}10^{-322}$ (\upperfile{Full/Long.lean}).
+
+\clearpage
+\paragraph{The twenty windows.}
+For $k\le10^{-22}$ the preceding exclusions leave
+$10^{-39}<k<10^{-32}$. As for divided ovals, varying the launch
+height $h$ over $[10^{-47},10^{-22}]$ gives a traversal through
+the chosen point. Both endpoints lie on the transverse ray in
+direction $(-d,-\xi)$ and coincide. At the fixed point
+$|\mathcal W(h)|\le10^{-350}$, so the same exclusions give
+$10^{-39}<h<10^{-32}$ (\upperfile{Full/Capture.lean}).
+Put $x=\sqrt{10^{32}h}$. The twenty windows
+have endpoints $(100i\pm6)/2100$, $1\le i\le20$.
+For $42x\in[j,j+1]$, outside the windows, the $i$th factor in
+the comparison product has modulus at least
+\[
+        \frac{\max(6,\,50j-100i,\,100i-50(j+1))}{2100}.
+\]
+With the positive leading coefficient, 43 integer checks including
+$x=1$ give a lower bound $2\cdot10^{-10}+2\cdot10^{-6}x^{20}$
+on the gaps in $[0,1]$. This exceeds both errors combined,
+from the product approximation and the true displacement. The
+slope tests give uniqueness in each window (\upperfile{Full/Short.lean}).
+
+\paragraph{All larger heights.}
+To rule out $k>10^{-22}$ we need a bound that allows the
+period integral to decay near the origin. For $h>10^{-22}$
+let $\ell$ be the radius in the contact
+direction divided by its value at tangency. Put $r=1-\ell^2$.
+Then $h\le r\le20h$, $r<1$ and $\ell^2\ge-f_\tau-h$.
+Pair antipodal points as in Section~\ref{sec:whole-lean}. The
+distance estimate $d^2-y^2\ge r/100$ holds throughout.
+Subtract $b\,\partial_t\log(d^2-y^2)$ from the paired density
+and divide by $\ell^2$. Then subtract
+$\sqrt r\,V\mathcal K_{\beta,\sqrt r\,\varrho}(t)$.
+The two subtractions integrate to zero and $\pi\sqrt r\,V$,
+respectively. Here $b,\beta,\varrho,V$ depend only on $r$.
+
+On each panel we approximate three functions by polynomials.
+For radius $R(t)$ at angle $\pi/2+2\arctan t$, let $v$ approximate
+$R(t)/((1+t^2)R(0))$. The other two polynomials approximate
+the half-turn odd part of $g$ divided by $\ell$ and a primitive
+$Z$ of the remaining density. All three match at panel edges.
+We check $v(0)=1$, opposite endpoint values of the odd part, and three
+residual inequalities with tolerance $\delta=r^{12}/10^{50}$.
+The radial proposal $v$ satisfies $|(1+t^2)v-1|\le.01$.
+Comparison of normalized heights bounds the radial error by
+$\delta$ and the derivative error by $10^9\delta$.
+The errors in the angular correction and its derivative are
+at most $10^{17}\delta$ and $3\cdot10^{16}\delta$. Substitution
+gives a bound $2\cdot10^{31}\delta$ on the numerator of the error
+in $Z'$. Its denominator is at least $r^2/10^7$.
+The error in $Z'$ is therefore at most $r^{10}/10^{11}$.
+The endpoint check gives
+\[
+              Z(1)-Z(-1)+\pi\sqrt r\,V\ge r^{10}/10^9 .
+\]
+Hence $\mathcal W(h)\ge\ell^2 r^{10}/10^{10}$ (\upperfile{Full/BroadEstimate.lean}).
+At $h=k$ this exceeds $N_0^{-1400}10^{-230}$,
+contradicting~\eqref{eq:smallwhole}.
+
+\clearpage
+\subsection{Uniform bounds for the whole period}
+Here are the six bands used to certify that last inequality.
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Range of $r$ & Height variable $x$ & Angular panels & Residual checks\\
+\midrule
+$[10^{-22},1/32]$ & $32r$ & 9 & 54\\
+$[1/32,1/16]$ & $64r-3$ & 11 & 33\\
+$[1/16,1/8]$  & $32r-3$ & 10 & 30\\
+$[1/8,1/4]$   & $16r-3$ & 9 & 27\\
+$[1/4,1/2]$   & $8r-3$ & 7 & 21\\
+$[1/2,1]$     & $4r-3$ & 5 & 15\\
+\midrule
+Total && 51 & 180\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 153 bivariate polynomials have $1\,521\,938$ listed coefficient
+entries in $2^{-2240}\mathbb Z$. For the first band we check residuals
+on two complex disks $|x|\le2^{-69}$ and $|x|\le1$. On the
+intervening annulus apply the maximum modulus principle to
+the residual divided by $x^{12}$. This gives a relative bound
+all the way down to the first endpoint. Each of the remaining
+bands needs only one disk.
+
+The integer products encode a two-variable polynomial by
+grouping powers of $x$ into blocks of length $n$. An exponent
+in a product may exceed the permitted range of a block.
+To bound the error from assigning this coefficient to the
+wrong power, choose an integer $w_1$ and weight exponent $i$ by
+$2^{w_1(i\bmod n)}$. The error on the unit bidisk is at most
+twice the product of the two weighted sums of absolute
+coefficients divided by $2^{w_1n}$. Bounds for rounding and
+for these errors propagate through every operation.
+See \upperfile{Full/Alias.lean} for this bound and \upperfile{Full/GridTrace.lean}
+for its use in controlling the three residuals.
+
+For the five larger bands $V=0$. For the first band put
+$y=\sqrt x$. Since $2^{-35}\le y\le1$ and
+$0\le\pi\sqrt r\le3y/4$, it suffices to verify the endpoint
+inequality both without an added term and with $3yV/4$.
+These seven univariate checks bound an even-degree tail
+by its absolute coefficient sum times the corresponding
+power. A fractional linear substitution from the positive ray
+to the desired interval gives a polynomial with nonnegative
+coefficients after clearing the denominator.
+
+The conclusion \upperid{Full/Complete.lean}{Whole77.High.complete} puts the orbit in
+the set of images through short fixed points, of cardinality
+20 by \upperid{Full/ShortPhysical.lean}{Full77.Upper.found\_exact}.
+Together with the divided count and the tangency exclusion,
+this gives at most 62 nonconstant periodic images inside the
+ellipse.

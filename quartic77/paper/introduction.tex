@@ -1,0 +1,185 @@
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}\papertitle\par}
+\ifx\byline\empty\else\vspace{3mm}{\large\byline\par}\fi
+\end{center}
+\begin{abstract}
+We construct a planar polynomial vector field of degree four with
+rational coefficients and exactly 77 nonconstant periodic orbits.
+All are hyperbolic limit cycles. They form four disjoint nests of
+41, 21, 11 and 4 cycles. This gives $H(4)\ge 77$ in Hilbert's
+sixteenth problem. In auxiliary coordinates a line representing
+infinity divides a family of ovals. Near the oval tangent to
+the line, the coefficients of a first-order return on the divided
+ovals determine the odd part of a second-order return on the whole
+ovals. Divided central ovals give rise to 21 pairs of cycles and
+whole ones to 20 more. Another 15 lie between two conics. To exclude
+further orbits we bound the variation of energy along any periodic
+solution and prove that each orbit meets one of the return sections
+already counted. A Lean proof verifies the degree, the exact count
+and hyperbolicity for the specified field.
+\end{abstract}
+
+\section*{Main result}
+\phantomsection\addcontentsline{toc}{section}{Main result}
+\markboth{Main result}{}
+Write $H(n)$ for the supremum of the numbers of limit cycles of
+real planar polynomial vector fields of degree at most $n$.
+A periodic orbit here is the image in the plane of a nonconstant
+periodic solution. Travelling around the same image several times
+counts once. A limit cycle is an isolated periodic orbit.
+It is hyperbolic if the derivative of a transverse first return
+at its fixed point differs from one.
+
+\begin{result}\label{thm:main}
+Take the vector field~\eqref{eq:field77} with $m=2789$ and the
+rational parameters of Section~\ref{sec:integer} and
+Appendix~\ref{sec:intinputs}. Each component is a polynomial of
+total degree four. The field has exactly 77 periodic orbits in
+$\mathbb R^2$. Every one is a hyperbolic limit cycle.
+\end{result}
+
+In particular $H(4)\ge 77$. The upper bound of 77 applies only
+to this choice of coefficients. Hyperbolicity implies that
+\emph{at least} 77 cycles persist throughout an open neighborhood
+of this field. For the specified parameters,
+Proposition~\ref{prop:nesting} gives their arrangement
+and their stability in forward time.
+
+\paragraph{How to specify the field.}
+The exponent $2789$ occurs in the unperturbed first integral. The
+field itself has degree four. Start with the 24 numerators in
+Appendix~\ref{sec:intinputs} and divide by $10^{410}$. Replace
+three entries by the exact values of $p,q,t_0$ from
+Section~\ref{sec:integer}. Convert the six normalized controls
+as in Section~\ref{sec:ordinarycolumns}, set
+$\epsilon=10^{-125\,000\,000}$ and substitute in~\eqref{eq:field77}.
+This finite recipe uses only rational operations.
+
+\paragraph{Proof and scope.}
+The complete proof of Theorem~\ref{thm:main} is in Lean.
+The paper develops the construction, gives an independent
+lower bound using interval arithmetic and explains the global
+upper bound. The nesting and individual stability signs are
+proved separately in the paper. A second rational field, defined
+by Newton iteration, has at least 77 cycles. Its total count
+remains open.
+
+\begin{center}\small\sffamily
+\codefile{formal/lean/Quartic77/Concrete.lean}{Field definition}
+\quad$\cdot$\quad
+\codefile{formal/lean/Quartic77/ExactStatement.lean}{Theorem in ODE terms}
+\quad$\cdot$\quad
+\codefile{formal/lean/Quartic77/Exact.lean}{Lean proof}
+\quad$\cdot$\quad
+\codefile{verification/integer77.csv}{Cycle catalog}
+\end{center}
+
+\clearpage
+\section*{Where the 77 cycles lie}
+\phantomsection\addcontentsline{toc}{section}{Where the 77 cycles lie}
+\markboth{Where the 77 cycles lie}{}
+In the auxiliary plane a circle $Q=0$ surrounds an ellipse $K=0$.
+The line $L=y+d=0$ cuts both. The map to the polynomial plane is
+$(X,Z)=(x/L,1/L)$, so $L>0$ gives $Z>0$ and $L<0$ gives $Z<0$.
+The cut goes to infinity. We call a chain of cycles a \emph{nest}
+if their bounded interiors are ordered by inclusion.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{configuration.pdf}
+\caption{The field with $m=2789$. The left panel shows the circle,
+ellipse and cut to scale. U and L mean upper and lower, C inside
+the ellipse and B between the conics. On the right each ring
+represents one cycle. Wider gaps separate the groups in the table.
+The shapes and distances are schematic. The outermost cycles
+of different nests have disjoint interiors.}\label{fig:nests}
+\end{figure}
+
+\noindent
+At zero perturbation the central ovals are level curves of
+$Q^mK$. A \emph{whole} (ordinary) oval misses the cut. A
+\emph{divided} oval meets it in two points. Each arc together
+with its chord on the cut gives a \emph{clipped contour}.
+The nearby periodic orbit stays strictly on one side of the cut.
+
+The first-order displacements on the two clipped central contours
+are opposites. Each of 21 simple zeros therefore yields a pair,
+one cycle on each side. Above the cut the 21 surround 20 more
+cycles arising from whole ovals, where the first-order displacement
+vanishes. Below the cut the 21 form a nest of their own.
+
+Between the conics the relevant level regions change from an
+annulus to two disks at a saddle height. On each side three cycles
+from the annulus surround the cycles arising from the disk around
+one of the maxima of
+$|Q^mK|$. There is one such peak cycle above the cut and there
+are eight below. Section~\ref{sec:nesting} explains why these
+nests cannot enclose any of the central cycles.
+
+\clearpage
+\section*{How the two bounds meet}
+\phantomsection\addcontentsline{toc}{section}{How the two bounds meet}
+\markboth{How the two bounds meet}{}
+Hilbert asked both how many limit cycles a polynomial field
+can have and how they can be arranged~\cite{hilbert}.
+Prohens and Torregrosa~\cite{prohens} obtained 28 in degree
+four by perturbing reversible centers.
+Preprints~\cite{q29,q40} give explicit quartics with at least
+29 and 40 cycles. The present construction extends the quartic
+with 75 cycles in~\cite{q75}. The use of paired zeros is related
+to the cubic construction of~\cite{c28}. For the slow--fast
+integrable setting see~\cite[Eq.~(1.3)]{bmn}.
+
+\paragraph{Gaining two cycles.}
+Moving through the height $f_\tau$ of tangency, the divided
+central ovals give way to whole ovals. In the square root of
+the distance in height from $f_\tau$, the coefficients on the
+divided side determine the odd coefficients of the return on the
+whole side. We prescribe ten of these and ten even coefficients.
+Splitting a zero of order twenty gives 20 cycles on whole ovals.
+The same choice gives nine pairs near tangency at one scale and
+one pair at a larger scale. With 11 other central pairs and 15
+cycles between the conics, the count changes from
+$16+2\cdot22+15$ in~\cite{q75} to $20+2\cdot21+15$.
+Four additional whole cycles cost one pair.
+
+\paragraph{Ruling out more cycles.}
+Sign changes of a return displacement give the lower bound.
+An extra orbit might miss the chosen sections altogether or
+cross one in a gap between the sign changes. For the field
+with $m=2789$ we bound the length of an arbitrary periodic orbit
+in the auxiliary plane, exclude the conics, and show that an
+energy function varies very little along the orbit. Away from
+tangency this places the orbit on a known return section. A
+separate argument excludes the narrow band containing tangency.
+Signs between the candidate intervals and uniqueness within
+them yield the matching upper bound. The detailed quantitative
+proof is in Lean. Sections~\ref{sec:exclusion}--\ref{sec:detect}
+explain the reductions and identify the estimates checked there.
+
+\paragraph{Reading paths.}
+The construction leads to three different choices of coefficients.
+Only the first row below has a global count.
+\begin{center}
+\begin{tabular}{@{}p{.34\linewidth}p{.60\linewidth}@{}}
+\toprule
+Result & Route through the paper\\
+\midrule
+Exactly 77, $m=2789$ &
+Sections~\ref{sec:field}, \ref{sec:ordinarycolumns} and \ref{sec:integer}
+define the field. Sections~\ref{sec:lean}--\ref{sec:detect}
+give the two bounds. Section~\ref{sec:nesting} gives the nests.\\[3pt]
+At least 77, Newton field &
+Sections~\ref{sec:specified}--\ref{sec:finiteother} use 48 Newton
+steps and rounding. Sections~\ref{sec:finiteordinary}--\ref{sec:passage77}
+also supply estimates used in Section~\ref{sec:integer}.\\[3pt]
+Prescribed multiplicities &
+Sections~\ref{sec:field}--\ref{sec:other37} realize any partition
+$20=n_1+\cdots+n_k$ as $k$ cycle multiplicities, with 57
+other hyperbolic cycles. Small quartic perturbations split the
+multiple cycles.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:verify} gives the scope of the formal and interval
+proofs, reproduction instructions and a disclosure of AI use.

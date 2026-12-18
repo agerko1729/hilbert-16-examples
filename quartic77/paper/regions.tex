@@ -1,0 +1,75 @@
+\clearpage
+\subsection{The 21 pairs of divided central ovals}
+Write $J(F)=B(f_\tau-F)$ for the nominal test of
+Section~\ref{sec:central-lean}. Each of 21 disjoint open
+brackets gives a cycle on each side of the cut.
+
+\paragraph{Ten pairs near contact.}
+On the small cap, approximate $\psi$ by $p_0\,\dd f$ up to an
+exact differential. Lean bounds $\dd(\psi-p_0\,\dd f)$ for
+a polynomial $p_0$ in $10^8(x-\xi)$ and $10^{15}(y+d)$.
+The curved arc contributes nothing to $\oint p_0\,\dd f$,
+so only the restriction of $p_0$ to the cut is needed.
+Bounds on the residual and the moving endpoints control both
+the integral and its derivative. This gives nine crossings
+with $f_\tau-F=\lambda^2 z^2$ and one with
+$f_\tau-F=\lambda z^2$, for positive $z$ in the windows
+of Section~\ref{sec:integer}.
+
+\paragraph{Four pairs at low energy.}
+The primitive along the cut splits into an affine function of
+$F$ and terms at the two endpoints. Compare the two coordinate
+integrals with their limits on the ellipse. The remaining
+integral in $W$ can be bounded using an elementary primitive.
+The crossings lie in
+\[
+   (-30,-10),\quad(-10,-5),\quad
+   (\log .014,\log .018),\quad(\log .044,\log .0485).
+\]
+
+\paragraph{Seven pairs at intermediate levels.}
+Parametrize by $Q=Q_{U=0}(1-s^2)$ with $s$ signed across
+the turn. Finite geometric sums remove the apparent singularities.
+For each of the seven centers $b$ in \codefile{formal/lean/Quartic77/Macro/CertFamily.lean}{\texttt{CertFamily.lean}}
+there is a sign $\eta=\pm1$. Polynomial bounds give
+\[
+ |J(b)|\le10^{-35},\qquad
+ \eta\big(J(F)+J'(F)/2789\big)\ge10^{-10}
+\]
+for $|F-b|\le10^{-27}$. The derivative of
+$\eta e^{2789(F-b)}J(F)$ is at least $(2789/2)10^{-10}$.
+Over either half of the bracket the change exceeds $10^{-35}$,
+forcing opposite endpoint signs. The second bound also controls
+$|J'|$ wherever $|J|$ is small.
+
+\subsection{The 15 cycles between the conics}
+For the annular contours multiply the period by $t=e^F$.
+Split off the reference term, an affine approximation in $F$,
+and the outer arc. The bounds on these terms and their
+derivatives yield three cycles on each side of the cut.
+
+For five divided peak contours and one whole peak oval,
+let $\kappa$ denote $|K|$ at the turn
+with larger $Q$. Multiply the period by $\kappa$ and use
+$\log\kappa$ as the height coordinate. A cubic change of
+variable between the turns removes the square roots at the ends.
+Bounds on integer polynomial residuals enclose each integral.
+Opposite endpoint signs and a curvature bound control the slope.
+
+For three more divided peak contours, near $t=.049,.47,.79$, we
+subtract the ellipse contributions and make a quadratic
+substitution at the lower turn. We check the resulting regular
+integrals at both ends of each interval. Its width in $F$ is
+at most $10^{-38}$ and the endpoint values have opposite signs
+and modulus greater than $10^{-42}$. The secant slope therefore
+exceeds $2\cdot10^{-4}$ in modulus. Since the derivative varies
+by at most $10^{-4}$ across the interval, it stays away from zero.
+
+\paragraph{Combining the three bounds.}
+In \codefile{formal/lean/Quartic77/Conclusion.lean}{\texttt{Conclusion.lean}}, \texttt{Concrete.at\_least\_77}
+adds the three disjoint families, giving $42+20+15=77$
+hyperbolic cycles of the integer-exponent field. Thus
+\texttt{quartic\_example\_77} gives the existential lower bound
+for rational quartics. To prove Theorem~\ref{thm:main}, it
+remains to show that every nonconstant periodic solution of
+this field has one of those images.

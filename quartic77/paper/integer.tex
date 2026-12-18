@@ -1,0 +1,161 @@
+\clearpage
+\begingroup
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\section{The integer-exponent field and its lower bound}
+\label{sec:integer}
+We now specify the field of Theorem~\ref{thm:main}. The integer
+exponent makes the ellipse moments rational, so we can set the
+reference integral exactly without Newton iteration. Take
+\[
+ m=2789,\qquad \lambda=10^{-16},\qquad
+ \rho=-10^{-30\,000},\qquad \epsilon=10^{-125\,000\,000}.
+\]
+The scale $\lambda$ near tangency and the normalized reference
+$\rho$ are independent. We adapt the interval proof of the lower
+bound and stability split to these parameters. Lean gives a separate
+lower bound in Section~\ref{sec:lean} and the matching upper bound
+in Sections~\ref{sec:exclusion}--\ref{sec:detect}, both for this field.
+
+\subsection{Coefficients}
+Divide the 24 integers in Appendix~\ref{sec:intinputs}
+(\codefile{verification/input.json}{\texttt{input.json}}) by $10^{410}$. Keep all entries except
+$p_{\rm in},q_{\rm in},t_{0,\rm in}$, which serve as checks.
+First compute $p,q$ from $x_-,\xi,w_0,d$. On the cut write
+\[
+c=\frac{1-w_0^2}{1+w_0^2},\quad e=\frac{2w_0}{1+w_0^2},\quad
+ Q(x)=1-d^2-x^2,\quad U(x)=cx+ed,\quad W(x)=ex-cd .
+\]
+The conditions $K(x_-,-d)=0$ and $f_x(\xi,-d)=0$ are linear in
+$p,q$ after clearing denominators. Their solution is
+\begin{align*}
+b_p &= U(\xi)\big(m\xi U(\xi)-cQ(\xi)\big),&
+b_q &= W(\xi)\big(m\xi W(\xi)-eQ(\xi)\big),\\
+p &= (b_q-m\xi W(x_-)^2)/D_{\rm cut},&
+q &= (m\xi U(x_-)^2-b_p)/D_{\rm cut} ,
+\end{align*}
+where $D_{\rm cut}=U(x_-)^2 b_q-W(x_-)^2 b_p>0$.
+The other root of $K$ on the cut is
+$x_+=2ced(q-p)/(pc^2+qe^2)-x_-$. We check $x_-<0<\xi<x_+$.
+
+Next set $A=1-1/q$, $L_0=1-1/p$, $V=1-d^2$ and $r(x)=Q(x)/A$.
+For the reference row $R(x)$ in Section~\ref{sec:reference}, at $x=x_\pm$ and
+$z=L_0/A,1$ compute $I_s(z)=M_{s-1}(z,r(x))$ by
+\[
+ M_0=1,\qquad M_n=\frac{r^n+2nz M_{n-1}}{2n+1}.
+\]
+Indeed the recurrence follows by integrating the derivative of
+$t(z+(r-z)t^2)^n$ on $[0,1]$. Use it through $n=2789$.
+Write $\mathbf a^{(0)}$ for $\mathbf a$ with zero in the $t_0$ slot.
+Set
+\[
+ R_0(x)=R(x)\mathbf a^{(0)},\quad
+ g_0=\frac{r(x_+)^{2788}-r(x_-)^{2788}}{2789},\quad
+ t_0=\frac{\rho-R_0(x_+)+R_0(x_-)}{g_0}.
+\]
+Since $0<r(x_+)<r(x_-)<1$, $g_0<0$. Thus
+$(R(x_+)-R(x_-))\mathbf a=\rho$ exactly, giving
+$\mathcal B_+=\rho A^{m-1}$. We check
+$|t_0-t_{0,\rm in}|<10^{-390}$.
+Finally convert $\hat y$ to $y$ by Section~\ref{sec:ordinarycolumns} and substitute
+in~\eqref{eq:field77} with $\nu=1/m$ and $\sigma=\epsilon\gamma$.
+
+\subsection{The 37 cycles away from tangency}
+The verifier \codefile{verification/concrete.py}{\texttt{concrete.py}} repeats the geometry, contour
+and low-energy checks using enclosures from \codefile{verification/params.py}{\texttt{params.py}}.
+The middle and high brackets have new centers with the same radii
+and margins. See \codefile{verification/integer77.csv}{\texttt{integer77.csv}} and Section~\ref{sec:catalogue}
+for their endpoints and coordinates. In Section~\ref{sec:lowroots} we now have
+$a_0\in(185762,185765)$ and $d_0\in(-.031,-.030)$.
+The two additional low slope estimates and the bounds at
+$10^{-6},3\cdot10^{-9}$ in Section~\ref{sec:finiteother} hold unchanged.
+
+In Section~\ref{sec:passage77} take $\delta=10^{-40\,000}$
+and start the additional low brackets at $t_{\min}=10^{-12}$.
+Then $|h|\ge10^{-33468}>\delta$, $\epsilon<\delta^{1000}$
+and all required energy gaps exceed $\delta$. For $t\ge3\cdot10^{-9}$
+we have $|\mathcal B_+|/t^m<10^{-30000+9m}=10^{-4899}$.
+At $t_{\min}$ this term exceeds
+$10^{-30000-3000+12m}=10^{468}$ since $A>.9$. The bounds
+$10^{23},10^{420}$ for the residual terms still hold there.
+Indeed the logarithms at the inner poles are smaller than
+$10^7$ and outer pole distances exceed $t_{\min}/3$.
+Section~\ref{sec:finiteother} with passage error $\delta^{39}$ thus
+gives the same 37 crossings and signs of the log multipliers.
+
+\subsection{The 40 cycles near tangency}
+Recompute $D_*=D_{10}$ and $c_*=c_{23}$ at the integer-exponent
+field itself. We find $3060000<D_*<3080000$ and
+$7200000<c_*<7300000$. Use $A,S,B$ from the three rows of
+Section~\ref{sec:stableclip77} with these constants and the new $\lambda$.
+
+For the clipped test compute through degree 39 by
+Section~\ref{sec:cliprows}, substituting
+$w_1=v\sqrt{(1-\exp(-v^2))/v^2}$. The coefficients have degree
+at most 39 in the integration variable, so the 20-node Gauss rule
+is exact. For the ordinary test use~\eqref{eq:ordinarycoeff}
+through $D_{15}$ with 1968 nodes per quarter-turn on the displaced
+contour. The strip bounds of Section~\ref{sec:angularbounds} checked
+at the new parameters give the same Cauchy and quadrature estimates.
+
+For the ordinary row take the degree-30 truncation of
+$\lambda^{-20}M(\lambda^2x^2)-D_*P(x)$ with coefficients $d_j$.
+Interval arithmetic gives
+\[
+ \sum_{j=0}^{20}(1+j)|d_j|<10^{-14},\qquad
+ \sum_{j=21}^{30}(1+j)|d_j|<10^{-7}.
+\]
+Thus on $[0,1]$ the sum of absolute value and absolute derivative
+of the truncation is below $10^{-14}+10^{-7}x^{20}$.
+For the clipped rows through degree 39, weight each coefficient
+difference of degree $j$ by $(a+j)a^{j-1}$ on $[0,a]$. The bounds for the
+first row are $5\cdot10^{-7}$ at $a=1$ and $5\cdot10^6$ at $a=4$.
+For the second row the bound is 1 at $a=1$.
+
+Section~\ref{sec:finiteordinary} bounds both unscaled series in
+degree $k$ by $10^{24}200^k$. With argument $sx$, divisor $s^b$
+and first omitted degree $n$, the tail and its $x$ derivative on
+$[0,a]$ have combined bound
+\[
+ 4(n+1)10^{24}(200as)^n/s^b<10^{-18}
+\]
+for $(n,a,s,b)=(31,1,\lambda,20),(41,4,\lambda,22),
+(41,1,\sqrt\lambda,23)$. For the actual ordinary return take
+$\ell=10^{-100}$ in \eqref{eq:finiteordinary}. On the ordinary brackets below,
+$10^{-400}<F-f_\tau<10^{-5}$. Even after division by $\lambda^{20}$
+and differentiation in $x$ the additional error is below $10^{-18}$.
+In the clipped rows the passage error in value divided by either
+scale is also below $10^{-18}$.
+
+For the ordinary row use intervals of radius $6/2100$ centered at
+$j/21$, $1\le j\le20$. For the first clipped row use the same
+radius about the following numbers divided by 2100,
+\[
+ 126,\quad257,\quad426,\quad649,\quad948,\quad1373,\quad
+ 2041,\quad3301,\quad6901 .
+\]
+For the other clipped row use $(.89,.91)$. The rational checks
+in \codefile{verification/windows.py}{\texttt{windows.py}} prove opposite signs at the two endpoints
+and bound $|B'|$ from below throughout each closed interval.
+For an interval with right endpoint $b$ the margins for both
+the endpoint moduli and $|B'|$ exceed
+\[
+\begin{array}{l|l}
+\text{ordinary} & 2\cdot10^{-10}+2\cdot10^{-6} b^{20}\\
+\text{first clipped} & 10^{-6}\ (b\le1),\quad 10^7\ (b>1)\\
+\text{second clipped} &1000 .
+\end{array}
+\]
+The code expands $B'$ at the midpoint and bounds every nonconstant
+term in modulus at the radius. These margins exceed
+$|A-B|+|S'-B'|$, so the signs persist.
+For the clipped rows at a crossing, $|S'|>10^{-8}$, hence
+$|\mathcal C'(F)|>\lambda^{22}10^{-8}/10>\delta^{25}$
+by the change of variable. Equation~\eqref{eq:multiplier77} gives
+the sign of the log multiplier. In the ordinary row $S'=A'$.
+The separation argument in Section~\ref{sec:catalogue} now uses
+$L>10^{-400}/8$ along the whole central cycles. The 20 whole
+cycles and 10 pairs give 40 near contact. With the other 37
+this proves the lower bound, with 39 attracting and 38 repelling
+by the same forward-time rule.
+\par\endgroup

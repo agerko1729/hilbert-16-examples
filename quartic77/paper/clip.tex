@@ -1,0 +1,104 @@
+\section{The 40 cycles near tangency in the Newton field}\label{sec:cliptests}
+
+We apply Sections~\ref{sec:finiteordinary} and~\ref{sec:passage77}
+to the Newton field. Our comparison polynomials have 20 simple
+positive zeros on the whole side of tangency and $9+1$ on the
+divided side. We must show that the errors in the actual returns
+preserve the endpoint signs, then check the slopes at the resulting
+zeros. The latter step is in Section~\ref{sec:stableclip77}.
+We use $\lambda=10^{-1000000}$ and, for the following
+error comparisons, $0<\epsilon\le\lambda^{10000}$.
+Write $D_*,c_*$ for $D_{10},c_{23}$ at the joint zero. Use
+\[
+  3060000<D_*<3080000,\qquad 7200000<c_*<7300000.
+\]
+Put $P(z)=\prod_{i=1}^{20}(z-i/21)$ and $P_j=[z^j]P(z)$.
+The needed accuracy of the parameter choice is
+\begin{align*}
+ |D_j-\lambda^{20-2j}D_*P_{2j}|&\le2\lambda^{28}
+                            &&(0\le j\le9),\\
+ \left|c_{2j+1}-\frac{4(-1)^j}{2j+1}
+                 \lambda^{21-2j}D_*P_{2j-1}\right|
+                         &\le2\lambda^{28} &&(1\le j\le10),\\
+ |D_{10}-D_*|,\quad |c_{23}-c_*|&\le\sqrt\lambda .
+\end{align*}
+In the first two lines, errors at most $\lambda^{28}$ using
+a number $d_*$ within $\lambda^{80}$ of $D_*$ suffice.
+Indeed $\sum_j|P_j|=\prod_i(1+i/21)<2^{20}$.
+
+Define two polynomials for the clipped tests by
+\[
+ H(y)=\sum_{j=1}^{10}\frac{4(-1)^j}{2j+1}D_*P_{2j-1}y^{2j+1},
+ \qquad J(y)=-40D_*/21+c_*y^2 .
+\]
+In the following table all lists are in increasing argument order.
+The decimal entries are rational numbers.
+\[
+\begin{array}{clc}
+ \text{Test}&\text{Arguments}&\text{Signs}\\
+ H & 0.04,\ 0.10,\ 0.18,\ 0.28,\ 0.42,\ 0.6,\ 0.9,\ 1.5,\ 3,\ 5
+     &+,-,\ldots,+,-\\
+ J & 1/2,\ 1 &-,+\\
+ D_* P &(2j+1)/42,\quad 0\le j\le20 &(-1)^j
+\end{array}
+\]
+The modulus at every listed argument exceeds $10^{-10}$.
+The verifier \texttt{clip.py} multiplies the twenty linear
+factors over the rationals and checks the signed values using
+the given bounds on $D_*$ and $c_*$. In particular $P_{19}=-10$.
+
+For the first two tests use $F=f_\tau-v^2$ and the expansions
+of the upper clipped period $C(-v^2)$ through degree 23.
+For the last use $F=f_\tau+u^2$ and the expansion of $M(u^2)$
+through degree 20. The Taylor remainder bounds used here are
+$10^{100}v^{25}$ and $10^{100}u^{21}$, respectively.
+All the probes below have $v$ or $u$ between $\lambda^2$ and
+$10^{-3}$. Each comparison error, including the actual return
+error, will be below $10^{-11}$ after the indicated scaling.
+
+For the $H$ list take $v=\lambda y$ and compare
+$\lambda^{-22} C(-v^2)$ with $H(y)$.
+Since $v\le5\lambda<1$, the errors from the first ten
+odd coefficients, the term of degree 23 and the Taylor
+remainder are bounded in sum by
+\[
+ 20\cdot5^3\lambda^9+
+ 8\cdot10^6\cdot5^{23}\lambda+
+ 10^{100}5^{25}\lambda^3 .
+\]
+For the $J$ list take $v=\sqrt\lambda\,y$ and compare
+$C(-v^2)/(\lambda v^{21})$ with $J(y)$.
+The term of index $j<10$ at its prescribed value has modulus
+at most $10^{13}\lambda^{10-j}y^{2j-20}$. The sum of these
+terms, the first ten coefficient errors, the change of $c_{23}$
+and the Taylor remainder have combined modulus at most
+\[
+ 9\cdot10^{13}\cdot 2^{18}\lambda+
+ 20\cdot 2^{18}\lambda^{18}+\sqrt\lambda+
+ 10^{100}\lambda .
+\]
+Here the last bound uses $v^4/\lambda\le\lambda$.
+In both lists, the error at most $\lambda^{390}$ in the
+return divided by $\sigma$ adds at most $\lambda^{368}$
+after scaling, since $v\ge\lambda$ on the second list.
+The lower test has the opposite leading signs and the same
+error bounds. Since $5\lambda<\sqrt\lambda/2$, these tests
+give disjoint groups of nine and one sign changes in each
+half-plane.
+
+Finally take $u=\lambda z$ with $z$ from the last list.
+The odd coefficient of degree $2j-1$ in $M(u^2)$ is
+$(-1)^j(2j+1)c_{2j+1}/4$. Thus
+$\lambda^{-20}M(u^2)$ differs from $D_*P(z)$ by at most
+\[
+             130\lambda^8+\sqrt\lambda+10^{100}\lambda ,
+\]
+using $0<z<1$. In the return divided by
+$2\pi\epsilon\sigma$ the error at most $\epsilon\lambda^{-50}$
+adds at most $\epsilon\lambda^{-70}\le\lambda^{30}$
+after scaling. The signs therefore alternate here also.
+The twenty ordinary sign changes lie strictly above tangency
+and the twenty clipped sign changes strictly below it.
+On the corresponding bands the actual first returns are
+real analytic. Opposite signs give an isolated zero in
+each open bracket, which suffices for distinct limit cycles.

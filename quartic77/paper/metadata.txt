@@ -1,0 +1,17 @@
+Title
+A planar quartic vector field with rational coefficients and exactly 77 limit cycles
+
+Authors
+
+
+Abstract
+We construct a planar polynomial vector field of degree four with rational coefficients and exactly 77 nonconstant periodic orbits. All are hyperbolic limit cycles. They form four disjoint nests of 41, 21, 11 and 4 cycles. This gives $H(4)\ge 77$ in Hilbert's sixteenth problem. In auxiliary coordinates a line representing infinity divides a family of ovals. Near the oval tangent to the line, the coefficients of a first-order return on the divided ovals determine the odd part of a second-order return on the whole ovals. Divided central ovals give rise to 21 pairs of cycles and whole ones to 20 more. Another 15 lie between two conics. To exclude further orbits we bound the variation of energy along any periodic solution and prove that each orbit meets one of the return sections already counted. A Lean proof verifies the degree, the exact count and hyperbolicity for the specified field.
+
+Primary category
+math.DS
+
+MSC2020
+34C07 (primary), 34C05 (secondary)
+
+Comments
+Two figures. The inputs and both cycle catalogs are ancillary files. The proof of the exact count in Lean and the interval verification code are at https://github.com/agerko1729/hilbert-16-examples/tree/quartic77-v1/quartic77 . The manuscript discloses the use of OpenAI Codex.

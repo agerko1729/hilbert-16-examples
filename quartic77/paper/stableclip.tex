@@ -1,0 +1,80 @@
+\subsection{Hyperbolicity at the forty sign changes}
+\label{sec:stableclip77}
+
+We can use the same brackets to bound the slopes at all actual
+zeros. Write $x$ for the argument of each of the three tests and
+$A(x)$ for the following rescaled displacement. In the clipped
+rows use the plus sign for the upper side and the minus sign for
+the lower side. The column $B$ gives the comparison polynomial.
+\[
+\begin{array}{c|c|c}
+ F & A(x) & B(x)\\ \midrule
+ f_\tau-\lambda^2x^2 & \pm\Delta(F)/(\sigma\lambda^{22}) & H(x)\\
+ f_\tau-\lambda x^2 & \pm\Delta(F)/(\sigma\lambda^{23/2})
+             & x^{21}J(x)\\
+ f_\tau+\lambda^2x^2 & \Delta(F)/(2\pi\epsilon\sigma\lambda^{20})
+             & D_*P(x)
+\end{array}
+\]
+In the clipped rows let $S(x)$ denote $A(x)$ with
+$\Delta(F)/\sigma$ replaced by $\mathcal C(F)$ of
+\eqref{eq:multiplier77}. In the ordinary row let $S=A$.
+On the entire intervals between the first and last probes,
+\begin{equation}\label{eq:stableclip77}
+           |A-B|+|S'-B'| < 10^{130}\sqrt\lambda < 10^{-1000},
+\end{equation}
+where primes here denote derivatives in $x$.
+Indeed the absolute error estimates above hold between probes
+as well. For the second row multiply the comparison with $J$
+by $x^{21}\le1$, making the scaling independent of $x$.
+Differentiating any polynomial error term now costs at most
+$23/x<10^3$ times its modulus. In each Taylor remainder
+bound the derivative in $x$ costs at most $1/x$ by
+\eqref{eq:bothseriesbounds}, since $u$ or $v$ is proportional
+to $x$. In the ordinary row the additional derivative error
+is at most $2\epsilon\lambda^{-68}$ by \eqref{eq:finiteordinary}.
+The clipped rows use only the value error of the actual return
+in \eqref{eq:stableclip77}.
+
+In a single bracket write $B(x)=(g(x)-t)W(x)$, where $g(x)=x^2$
+in the first two rows and $g(x)=x$ in the third. We choose $t$
+so that $g(x)=t$ gives the bracketed zero of $B$. Throughout
+the bracket we have
+\[
+      |W|>10^{-320},\qquad |W'/W|<10^{43},\qquad g'>1/20 .
+\]
+For the first row, $H(x)/x^3$ is a degree-nine polynomial in
+$x^2$ with leading coefficient $a=-40D_*/21$. The nine sign
+changes thus give all its roots $t_i$, one in each squared
+bracket. At any probe $b$ in this row,
+\[
+ |b^2-t_i|\ge \frac{|H(b)|}{|a|\,5^3\,25^8}>10^{-40}.
+\]
+The same separation holds throughout bracket $i$ from every
+$t_j$ with $j\ne i$, by monotonicity of $x^2$. Thus
+$W=a x^3\prod_{j\ne i}(x^2-t_j)$ has modulus greater than
+$5\cdot10^6(0.04)^3 10^{-320}$, and its logarithmic derivative
+has modulus at most $3/0.04+8\cdot10\cdot10^{40}$.
+For the second row $W=c_* x^{21}$ on $[1/2,1]$.
+For the last row $W=D_*\prod_{j\ne i}(x-j/21)$ and all
+nineteen distances are at least $1/42$.
+The rational checks in \texttt{stableclip.py} verify these
+separation and slope bounds.
+
+At an actual zero, $|B|<10^{-1000}$. Hence
+\[
+             B'=g'W+B W'/W
+\]
+and \eqref{eq:stableclip77} give $|S'|>10^{-322}$ with
+the sign of $W$. For the clipped rows this implies
+$|\mathcal C'(F)|>\lambda^{22}10^{-322}/10>\lambda^{250}$
+since $0<|F'(x)|<10$.
+By \eqref{eq:multiplier77} the orbit is hyperbolic and
+$\Delta'(F)/\sigma$ has the sign of $\mathcal C'(F)$.
+Consequently $A'$ has the sign of $S'$ at the zero.
+In the ordinary row the bound is directly on $A'$, so the
+increasing first return also has multiplier different from
+one. In each bracket all crossings have the same direction
+since $W$ has constant sign. Thus each bracket contains
+exactly one zero of the indicated displacement, giving
+forty hyperbolic cycles for the Newton field.

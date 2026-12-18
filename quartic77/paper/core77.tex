@@ -1,0 +1,481 @@
+\section{The quartic field and its first return}\label{sec:field}
+
+We construct the field by first prescribing its orbits in an
+auxiliary $(x,y)$ plane. At zero perturbation these orbits follow
+the levels of $h=Q^mK$ inside the unit circle. A projective change
+of coordinates sends a line $L=0$ to infinity. A level oval
+crossing this line breaks into open arcs in the polynomial plane.
+In the auxiliary plane a perturbed orbit can follow such an arc
+and return close to the line. We derive the integral that detects
+when this traversal closes.
+
+\paragraph{Geometry.}
+Take $q>p>1$, $c^2+e^2=1$, $d>0$, $m>0$ and $\nu=1/m$. Put
+\[
+ U=cx-ey,\quad W=ex+cy,\quad L=y+d,\quad
+ Q=1-U^2-W^2,\quad K=1-pU^2-qW^2 .
+\]
+Thus $(U,W)$ are rotated coordinates, $Q=0$ is the circle
+and $K=0$ is an ellipse strictly inside it. We call $L=0$ the
+\emph{cut} and choose it to cross the ellipse. The map
+\[
+          (X,Z)=(x/L,1/L),\qquad (x,y)=(X/Z,1/Z-d)
+\]
+is a diffeomorphism from each of $L>0$ and $L<0$ onto $Z>0$
+and $Z<0$, respectively. Upper and lower refer to these
+two sides of the cut.
+
+\paragraph{Coefficients.}
+The one-form $\omega$ and polynomial $T$ determine the
+first-order integral. For quadratics $A_i(z)=\sum_{j=0}^2 A_{i,j}z^j$
+and real $G,t_0,t_1,t_3,t_5$, set
+\begin{align*}
+ \omega &= A_1(Q)\dd W-A_2(Q)\dd U
+    -\tfrac12 Q(A_{1,2}W-A_{2,2}U)\dd Q-G\dd K,\\
+ T(x)&=t_0+t_1x+t_3x^3+t_5x^5,\qquad b(x)=-t_5x^4 .
+\end{align*}
+Fix $A_{1,2}=1$. The seven parameters
+$(y_1,\ldots,y_6,\gamma)$ will allow us to vary the second-order
+return on whole central ovals. Define
+\[
+ \chi=y_1 K+y_2+y_3(1-Q),\quad
+ \omega^*=\omega+\epsilon[\chi (U\dd W-W\dd U)+y_4 U\dd W],
+ \qquad K^*=K+\epsilon(y_5 U+y_6 W).
+\]
+For $\epsilon>0$ and $\sigma=\epsilon\gamma$, let
+\[
+ \alpha=K^*\dd Q+\nu Q\dd K^*+\epsilon Q K^*\dd L/L
+             -\sigma(\omega^*+\epsilon b\,\dd x+\epsilon T\,\dd L/L).
+\]
+Writing $\alpha=\alpha_x\dd x+\alpha_y\dd y$, define the field by
+\begin{equation}\label{eq:field77}
+ (\dot X,\dot Z)=Z^4(-x\alpha_x-L\alpha_y,-\alpha_x),
+ \qquad x=X/Z,\quad y=1/Z-d.
+\end{equation}
+In the auxiliary coordinates its velocity is
+$Z^2(-\alpha_y,\alpha_x)$, so its orbits satisfy $\alpha=0$.
+To check the degree, observe that the denominator $L$ occurs
+only in $\alpha_y$ and cancels in $L\alpha_y$. The homogeneous
+quartic part of $\omega$ annihilates the radial vector $(x,y)$,
+and $xb+T$ has degree at most three. Hence $x\alpha_x+L\alpha_y$
+and $\alpha_x$ have degree at most four in $(x,y)$.
+Substitution of the inverse map extends the field polynomially
+across $Z=0$. With $u=pc^2+qe^2>1$,
+the $X^4$ coefficients of $\dot X$ and $\dot Z$ are
+\[
+ -2(1+\nu)u+\epsilon\big[-u+\gamma d(c A_{1,2}+e A_{2,2})\big],
+ \qquad -\epsilon^2\gamma t_5 .
+\]
+Both rational fields have $0<\epsilon<.01$, $d,\gamma\in(0,1)$,
+$|A_{i,2}|<5$ and $t_5<0$. Thus these coefficients are
+negative and positive, respectively.
+
+\paragraph{Energy and displacement.}
+In $Q>0$ away from $K=0$ write
+\[
+ h=Q^m K,\qquad f=\nu\log|h|=\log Q+\nu\log|K|.
+\]
+At $\epsilon=\sigma=0$ we have $\alpha=QK\,\dd f$.
+We use $F$ for a value of $f$ and $h$ also for the corresponding
+signed level, $h=\pm e^{mF}$. For $\epsilon>0$ set
+$f^*=\log Q+\nu\log|K^*|$. The factorization
+\[
+   \alpha=(QK^*-\sigma T)(\dd E-\sigma\Theta),\qquad
+   E=f^*+\epsilon\log |L|,\qquad
+   \Theta=\frac{\omega^*+\epsilon b\,\dd x-T\,\dd f^*}{QK^*-\sigma T}
+\]
+separates the singular logarithm from a smooth one-form.
+On compact sets in $Q>0$ avoiding $K=0$, the denominator
+stays nonzero for small $\epsilon$ and
+\[
+     \Theta\longrightarrow\psi=\mu-\tau\,\dd f,\qquad
+     \mu=\omega/(QK),\quad \tau=T/(QK)
+\]
+smoothly, even on $L=0$. Along a trajectory off the cut,
+$\dd E=\sigma\Theta$. Thus the change of $E$ in one return is
+$\sigma$ times the integral of $\Theta$ along the return path.
+
+\subsection{The limiting return on a clipped contour}\label{sec:limitpassage}
+Fix the sign of $h$. Intersect $\{f\ge F\}$ in that conic
+region with $\{\pm L\ge0\}$ and select a component that is a
+closed disk. Its boundary $\Gamma_\pm(h)$ consists of level
+arcs and possibly one or more segments of the cut. We call a
+boundary with cut segments \emph{clipped} and an uncut oval
+\emph{whole} or \emph{ordinary}. Orient the boundary
+counterclockwise in $(x,y)$, with the disk on the left. Define
+\[
+          \mathcal C_\pm(h)=\oint_{\Gamma_\pm(h)}\psi .
+\]
+The subscript is the side of the cut. If there is more than
+one disk on that side, we also specify the component.
+Call a band of levels \emph{regular} if the disks avoid the
+conics, the curved arcs are regular, every contact with the cut
+is transverse, and $f>F$ in the interior of each cut segment.
+
+\paragraph{Return estimate.}
+On a compact regular band, choose a transverse section
+through a curved arc away from the cut and use $E$ as its
+coordinate. Starting at $E=F$, traverse in the boundary
+direction and denote the first return by $F+\Delta(F)$. Then
+\[
+      \Delta(F)/\sigma\longrightarrow \mathcal C_\pm(h)
+      \quad\text{in }C^1\text{ with respect to }F
+      \quad(\epsilon\downarrow0).
+\]
+Here $\gamma$ is bounded and nonzero, and convergence is
+locally uniform in the other parameters. The boundary direction
+agrees with forward time for $K<0$ and reverses it for $K>0$,
+by the velocity formula and the sign of $QK^*-\sigma T$.
+Time reversal preserves the fixed points and replaces each
+multiplier by its reciprocal. A simple zero of $\mathcal C_\pm$
+yields a hyperbolic cycle for all sufficiently small $\epsilon>0$.
+
+\paragraph{Existence and value of the return.}
+The part of the trajectory replacing a cut segment can be
+exponentially close to $L=0$. We control its length using
+different graph coordinates near the endpoints and along
+the interior. Use $(x,r)$, $r=|L|$,
+near a cut segment. Reverse the $x$ coordinate if necessary so
+travel on the segment is toward increasing $x$. Near the incoming
+endpoint, $f_x>0$, and near the outgoing one, $f_x<0$. Use the form
+$\beta=\dd E-\sigma\Theta$. Away from the cut the orbit converges
+to the regular arc by continuous dependence.
+In each endpoint rectangle $|\beta_x|$ is bounded below. Between
+a small fixed height $\delta$ and $a\epsilon$ the orbit is a graph
+over $r$ with $|\dd x/\dd r|\le C(1+\epsilon/r)$.
+Thus the length there is $O(\delta+\epsilon|\log\epsilon|)$.
+Choose $a>0$ small so $\beta_r\ge\epsilon/(2r)$ on
+$r\le a\epsilon$ along the segment, and use $x$ as parameter
+in this strip. Then $|\dd r/\dd x|\le C r/\epsilon$,
+so length is uniformly bounded up to exit and the change in $E$
+is $O(\sigma)$.
+
+The bound on $\dd r/\dd x$ keeps $r$ positive at fixed
+$\epsilon$. The incoming graph decreases in $r$ near the first endpoint.
+On a closed interior subsegment $f(x,0)-F$ is uniformly positive,
+so $\epsilon\log r=F-f^*(x,r)+O(\sigma)$ forces $r$ exponentially small there and
+precludes exit. At any fixed point just past the far endpoint
+$f(x,0)-F<0$, precluding continuation in the strip that far.
+The outgoing graph therefore reaches $a\epsilon$ near that endpoint.
+At either crossing of $r=a\epsilon$ the abscissa converges to
+the endpoint by the energy relation. The graphs up to fixed
+height converge off the cut to the outgoing or incoming arc,
+by the same relation and transversality. These estimates also
+justify the rectangles by taking $\delta$ small and then $\epsilon$
+small. Repeating along the finitely many arcs gives the return.
+The line integral of $\Theta$ converges to that of $\psi$,
+since in the strip the interior graph has exponentially small
+slope, and the parts near the endpoints have uniformly small
+length as their rectangles shrink.
+
+\paragraph{Derivative of the return.}
+In the original $(x,y)$ coordinates, parametrize the perturbed
+path by $\mathcal V=(\beta_y,-\beta_x)$, which points in the
+boundary direction. Its divergence is
+$-\sigma(\partial_x\Theta_y-\partial_y\Theta_x)$.
+The transverse return derivative equals the ratio of the initial
+to the final transverse flux times the exponential of the integrated
+divergence. This follows from the determinant of the flow derivative,
+since differentiating return time adds a tangent vector. In the $E$
+section coordinate the flux is, up to sign, $1-\sigma\Theta(\partial_E)$.
+Its ratio is $1+O(\sigma^2)$ by the $O(\sigma)$ endpoint displacement.
+The time element is arclength divided by $|\beta|$. It tends to zero
+on closed interiors of cut segments and is bounded by a constant
+times arclength near the endpoints. Off the cut it converges
+smoothly. Thus $\Delta'/\sigma$ converges uniformly to a
+continuous function, necessarily the $F$ derivative of
+$\mathcal C_\pm(h)$. This proves the return estimate.
+
+\section{How the two returns are related at tangency}\label{sec:tangency}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.94\linewidth]{contact.pdf}
+\caption{Central ovals of the unperturbed first integral at increasing
+heights $F$. On the left the two shaded regions share a chord on
+the cut. At $F=f_\tau$ the chord shrinks to the point $(\xi,-d)$.
+Above $f_\tau$ the cut misses the oval. We use the geometry of
+the field with $m=2789$ and well-separated levels for visibility.}
+\label{fig:contact}
+\end{figure}
+
+\paragraph{Why the first-order integrals cancel.}
+Inside the ellipse $K>0$, the function $f$ is strictly concave
+with its maximum $0$ at the origin. Its ovals are invariant
+under a half-turn about the origin. On every oval the integral
+of $\psi$ equals that of $\mu$ and vanishes. Indeed, the terms
+with $A_i$ change sign under the half-turn and
+$\dd K/(QK)=m\,\dd(1/Q)$ along a level.
+If the cut divides the oval, the two boundaries traverse
+their common chord in opposite directions. Adding the two
+boundary integrals thus gives the vanishing whole integral,
+\[
+                    \mathcal C_+(h)+\mathcal C_-(h)=0 .
+\]
+Every simple zero yields two cycles, one on either side.
+On a whole central oval the first-order test is identically
+zero, so we must compute the next order.
+
+\paragraph{Two sides of the contact height.}
+Let $\xi$ maximize $f(x,-d)$ between the cut's two intersections
+with the ellipse. Put $f_\tau=f(\xi,-d)$ and $s=F-f_\tau$.
+As $F$ increases, the central oval shrinks (Figure~\ref{fig:contact}).
+Its last contact
+with the cut is at $(\xi,-d)$ when $s=0$. For $s<0$ use
+$v=\sqrt{-s}$ and write $C(s)=\mathcal C_+(e^{mF})$.
+For $0<s<-f_\tau$ the oval is wholly in $L>0$. Use
+$u=\sqrt s$ and set
+\[
+               M(s)=\lim_{\epsilon\downarrow0}
+                    \frac{\Delta(f_\tau+s)}{2\pi\epsilon\sigma} .
+\]
+To see that this limit exists, first treat $\epsilon,\sigma$ as
+independent. On compact bands of whole ovals the return is analytic
+in both. When $\sigma=0$, $E$ is a first integral. Thus $\Delta$
+is divisible by $\sigma$, and at $\epsilon=\sigma=0$ the quotient
+is the vanishing whole period. After setting $\sigma=\epsilon\gamma$,
+the normalized displacement in the display extends analytically
+to $\epsilon=0$.
+
+\paragraph{Coefficient identity.}
+We use the relation derived in~\cite[Sec.~7]{q75} and give
+its proof below to fix the sign and normalization.
+The two limiting returns have convergent expansions
+\begin{align}
+ C(-v^2)&=\sum_{j\ge1}c_{2j+1}v^{2j+1},\label{eq:clippedcoeff}\\
+ M(u^2)&=\sum_{j\ge0}D_j u^{2j}
+     +\sum_{j\ge1}(-1)^j(2j+1)c_{2j+1}u^{2j-1}/4,\quad u>0 .
+                         \label{eq:ordinarycoeff}
+\end{align}
+The series depend analytically on the parameters near contact.
+The coefficient of $v^{2j+1}$ on the divided side determines
+the coefficient of $u^{2j-1}$ on the whole side. In particular,
+$c_3,\ldots,c_{21}$ control all ten odd powers below $u^{20}$.
+The ten even powers below $u^{20}$ have coefficients
+$D_0,\ldots,D_9$. Each $D_j$ is affine in
+$(y_1,\ldots,y_6,\gamma)$, as shown in
+Section~\ref{sec:ordinarycolumns}.
+
+\paragraph{Proof of the identity.}
+Near contact put $\zeta=\operatorname{sign}(x-\xi)
+\sqrt{f_\tau-f(x,-d)}$. With $s=f-f_\tau$ these are
+orientation-preserving analytic coordinates since $f_y>0$ there by
+strict concavity and the position of the origin.
+Then $L=(s+\zeta^2)\Lambda(\zeta,s)$, $\Lambda>0$ analytic.
+Write $\dd\psi=H(\zeta,s)\dd\zeta\wedge\dd s$, and let
+$\zeta\,\mathcal A(\zeta^2,s)$ be the odd primitive in $\zeta$ of the
+even part of $H$. In these coordinates the lower region between oval
+and cut is a cap bounded by the horizontal level and the
+parabola. Since $C$ is minus the lower boundary integral,
+Stokes' theorem gives
+\[
+ C(s)=-\int_{-\sqrt{-s}}^{\sqrt{-s}}\!
+              \int_s^{-\zeta^2} H(\zeta,t)\,\dd t\,\dd\zeta ,
+ \qquad C'(s)=2\sqrt{-s}\,\mathcal A(-s,s).
+\]
+Together with $C(0)=0$, this proves \eqref{eq:clippedcoeff}.
+
+For $s>0$, the coefficient of $\sigma$ in $\Delta$ at fixed
+$\epsilon$ is the integral of $\Theta|_{\sigma=0}$ on $E=F$.
+Differentiate it in $\epsilon$ at zero. The term
+$\epsilon\log L$ in $E$ moves the level arc by $-\log L$
+in its $s$ coordinate. The lower arc runs to the right, so the
+resulting change of the integral, up to terms analytic in $s$, is
+\[
+             \int_{-a}^a\log(s+\zeta^2)H(\zeta,s)\,\dd\zeta
+\]
+for any small fixed $a>0$. Indeed $\log\Lambda$ is analytic at
+contact, as is the variation on the rest of the oval.
+Integrating by parts gives the numerator $-2\zeta^2 \mathcal A(\zeta^2,s)$
+over $s+\zeta^2$. Subtracting its value at $\zeta^2=-s$
+makes the quotient analytic. The only contribution left to
+evaluate, up to analytic terms, is
+\[
+       2s \mathcal A(-s,s)\int_{-a}^a\frac{\dd\zeta}{s+\zeta^2}
+                = 2\pi\sqrt{s} \mathcal A(-s,s)+O_{\rm an}(s),
+\]
+where $O_{\rm an}(s)$ denotes an analytic remainder.
+The other first variations and the coefficient of $\sigma^2$
+at $\epsilon=0$ use analytic data on the full levels
+of $f$, which are regular through $s=0$. Thus the odd part
+of $M(u^2)$ is $u\mathcal A(-u^2,u^2)$. Substituting the series for
+$C'(s)/(2\sqrt{-s})=\mathcal A(-s,s)$ gives \eqref{eq:ordinarycoeff}.
+
+\section{Splitting the return near tangency}\label{sec:splitting}
+
+We first explain how to obtain 40 cycles near contact from
+a single choice of parameters. The analytic input is the
+coefficient identity of Section~\ref{sec:tangency}. The
+numerical input, proved in Section~\ref{sec:numerics20},
+is a parameter value at which the twenty lower coefficients
+can be varied independently. One further parameter controls
+cycles close to the conics.
+
+Let $x_-<0<x_+$ denote the abscissas where the cut meets the
+ellipse. Fix $B=x_+^2/x_-^2=57.1693$. Put $A=1-1/q$ and define
+\[
+      \mathcal B_+=\lim_{h\downarrow0} h\,\mathcal C_+(h),\qquad
+      \rho=\mathcal B_+/A^{m-1}.
+\]
+Section~\ref{sec:reference} gives the equivalent integral on
+the ellipse, and Section~\ref{sec:lowroots} proves the limit.
+We call $\rho$ the normalized reference integral.
+
+\paragraph{Local coordinates.}
+At fixed $B$ the free parameters consist of three for the
+geometry, the exponent $m$, ten coefficients of $\omega,T$,
+and the seven second-order parameters. At the point certified
+in Section~\ref{sec:numerics20}, the 21 functions
+\[
+             \rho,\quad c_3,c_5,\ldots,c_{21},\quad D_0,\ldots,D_9
+\]
+vanish and have invertible Jacobian with respect to these
+21 parameters. There $\gamma\ne0$ and the leading terms are
+$D_*u^{20}$ in $M(u^2)$ and $c_*v^{23}$ in $C(-v^2)$,
+where $D_*=D_{10}$ and $c_*=c_{23}$ at that point.
+The verified sign $D_*c_*>0$ will give the tenth pair on
+divided ovals. The inverse function theorem lets us prescribe
+all 21 functions nearby.
+
+\subsection{Twenty whole ovals}\label{sec:twentyroots}
+Choose the monic polynomial with twenty distinct positive roots
+\[
+        r_i=i/21\quad (1\le i\le20),\qquad
+        P(z)=\prod_{i=1}^{20}(z-r_i),\qquad P_j=[z^j]P(z) .
+\]
+To make the leading polynomial of $M(\lambda^2 z^2)$
+proportional to $P(z)$, match the even and odd powers in
+\eqref{eq:ordinarycoeff} separately. For small $\lambda>0$ set
+\begin{align*}
+ \rho&=-\lambda,\\
+ D_j&=\lambda^{20-2j}D_* P_{2j} &&(0\le j\le9),\\
+ c_{2j+1}&=\frac{4(-1)^j}{2j+1}\lambda^{21-2j}D_* P_{2j-1}
+                                    &&(1\le j\le10).
+\end{align*}
+The local inverse specifies all field parameters except
+$\epsilon$. At $u=\lambda z$ we have
+\[
+                \lambda^{-20} M(\lambda^2 z^2)
+                              \longrightarrow D_* P(z).
+\]
+Equation~\eqref{eq:ordinarycoeff} gives this convergence with
+derivatives on compact positive $z$ intervals. The twenty simple
+roots persist in disjoint intervals. At fixed small $\lambda$,
+the normalized exact displacement approaches $M$ there with
+derivatives as $\epsilon$ decreases to zero, so all twenty
+produce hyperbolic cycles.
+
+\subsection{Ten pairs on divided ovals}
+The prescription for the odd powers also fixes the leading
+terms of $C$. Nine positive roots appear at $v$ of order
+$\lambda$ and a tenth at $v$ of order $\sqrt\lambda$.
+To see the first nine, set $v=\lambda y$. As $\lambda\downarrow0$,
+\[
+   \lambda^{-22} C(-v^2)\longrightarrow
+   \sum_{j=1}^{10}\frac{4(-1)^j}{2j+1}D_* P_{2j-1}y^{2j+1}
+                =-4D_*\int_0^y x\,\operatorname{Im}P(ix)\,\dd x .
+\]
+There are exactly nine simple positive zeros of the limit.
+Indeed write $P(ix)=R(x)e^{-i\phi(x)}$ with
+\[
+ R=\prod_i\sqrt{x^2+r_i^2},\qquad
+ \phi=\sum_i\arctan(x/r_i).
+\]
+As $x$ increases from zero to infinity the phase increases
+from zero to $10\pi$. Under the change of variable to $\phi$
+the integrand $x\,\operatorname{Im}P(ix)\,\dd x$ becomes
+$-(xR/\phi')\sin\phi\,\dd\phi$. Its weight $xR/\phi'$ strictly
+increases because $xR$ increases and $\phi'$ decreases.
+The integrals on successive
+intervals of length $\pi$ alternate in sign and strictly increase
+in absolute value. The last diverges, as follows also from the
+leading odd polynomial term. The cumulative integral therefore
+has the sign of the most recent interval at every successive
+endpoint. Strict monotonicity inside each interval gives one
+simple crossing on all but the first.
+
+The terms of degrees 21 and 23 balance when $v^2$ is of
+order $\lambda$. Take $v=\sqrt\lambda\,y$. On compact positive $y$ intervals
+\[
+       C(-v^2)/(\lambda v^{21})
+                      \longrightarrow 4D_* P_{19}/21+c_* y^2 .
+\]
+This has a simple positive root, since $P_{19}=-\sum_i r_i<0$
+and $D_*c_*>0$. Both limits hold with derivatives by
+\eqref{eq:clippedcoeff}. Thus we can fix $\lambda$ small enough
+to obtain ten disjoint regular bands with simple clipped zeros
+on both sides of the cut. The $C^1$ passage result gives twenty further hyperbolic cycles
+for sufficiently small positive $\epsilon$ at this $\lambda$.
+
+Section~\ref{sec:other37} gives 37 further simple first-order
+zeros, counting the two sides separately, for every sufficiently
+small $\lambda$. Some approach the conics as $\lambda\downarrow0$.
+First fix $\lambda$ and choose disjoint regular bands for the
+zeros on each side and in each conic region. Then take
+$\epsilon$ small enough for all the return estimates on these
+finitely many bands. The change of $E$ along each traversal is
+$O(\sigma)$, by its bounded length, so distinct bands still
+give distinct orbits. This proves a lower bound of
+$20+2\cdot10+37=77$ hyperbolic cycles in one quartic.
+
+\subsection{Prescribing multiplicities on whole ovals}\label{sec:multiplicities}
+A repeated zero of the limiting polynomial need not persist
+under perturbation. To prescribe a cycle of multiplicity $n$,
+we enforce a zero of order $n$ in the \emph{exact} displacement.
+Choose any twenty positive real numbers
+$r_i$, allowing repetitions, and define $P,P_j$ as above.
+Keep $\rho=-\lambda$ and replace $D_* P_j$ in the other twenty
+prescriptions by unknowns $b_j$ near $D_* P_j$ for $0\le j<20$.
+Use the scaled displacement on a whole oval,
+\[
+        \mathcal U(z)=
+          \frac{\Delta(f_\tau+\lambda^2 z^2)}
+               {2\pi\epsilon\sigma\,\lambda^{20}} .
+\]
+At $\epsilon=0$ we use its analytic extension on the ordinary
+ovals. Equation~\eqref{eq:ordinarycoeff} then gives an analytic
+extension also to $\lambda=0$ with limiting function
+$D_* z^{20}+\sum_{j=0}^{19}b_j z^j$.
+For any fixed sufficiently small $\lambda>0$, analytic dependence
+on $\epsilon$ holds on small complex neighborhoods of the
+prescribed positive roots.
+
+Require $\mathcal U$ and its first $n-1$ derivatives to
+vanish at each root of multiplicity $n$. To use the same 20
+equations when roots coalesce or split, require the remainder
+of $\mathcal U$ modulo $P$ to vanish. This polynomial of
+degree below 20 is obtained by integrating
+\[
+        \frac{\mathcal U(w)}{P(w)}
+                   \frac{P(w)-P(z)}{w-z}\,\dd w
+\]
+on small disjoint positively oriented circles about the distinct
+roots, summing and dividing by $2\pi i$. Cauchy's formula shows
+that the difference between the function and this polynomial
+is divisible by $P$ near the roots. The same circles work for
+nearby polynomials $P$, and the remainder depends analytically
+on their coefficients.
+
+At $\epsilon=0,\lambda=0$ the solution is $b_j=D_* P_j$ and
+the Jacobian of the remainder coefficients in the $b_j$
+is the identity. The implicit function theorem therefore solves
+these twenty equations, first for small $\lambda$ at $\epsilon=0$,
+then for small $\epsilon>0$ at fixed $\lambda$.
+The quotient $\mathcal U/P$ stays nonzero at the roots by the
+same contour formula or analytic division, since its limit is
+$D_*\ne0$. As $z\mapsto f_\tau+\lambda^2 z^2$ is a regular section
+coordinate change at each positive root, the actual return
+has the prescribed multiplicities. Distinct roots give distinct
+orbits in the ordinary annulus. Each multiple orbit is isolated,
+and arbitrarily small field perturbations can split any of them
+into the corresponding number of simple cycles by perturbing
+the prescribed roots.
+
+For this choice of $r_i$, the same two cap limits apply to the
+modified coefficients at $\epsilon=0$, since $b_j\to D_* P_j$.
+Neither the phase argument nor the last sign test requires
+distinct roots. The other thirty-seven limiting zeros persist
+by the same tests with $\rho=-\lambda$. At fixed small $\lambda$
+the implicit solution for positive $\epsilon$ approaches the
+solution at zero, so the uniform passage on each chosen band
+still gives all fifty-seven additional hyperbolic cycles.

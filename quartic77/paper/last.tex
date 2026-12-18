@@ -1,0 +1,226 @@
+\clearpage
+\section{The remaining 37 cycles of the Newton field}
+\label{sec:finiteother}
+
+We transfer the 33 brackets of Section~\ref{sec:other37} to the Newton field,
+then locate four more cycles at lower levels. The same small
+reference integral $\mathcal B_+=\rho A^{m-1}$ is negligible
+on the first 33 brackets and decisive on the last four. In this
+section take $\delta=\lambda^{10}$ as in Section~\ref{sec:passage77}.
+
+\paragraph{The 33 sign changes.}
+By Section~\ref{sec:specified}, $|\rho+\lambda|<\lambda^{28}$.
+The rounded geometry and coefficients $\mathbf a$ lie in the boxes of radius
+$10^{-110}$ used in \codefile{verification/macro20.py}{\texttt{macro20.py}}, including the box for
+$B$. For the low and middle tests the code bounds values with
+the reference contribution subtracted.
+At $t\ge3\cdot10^{-9}$ that correction has modulus
+at most $2\lambda t^{-m}<10^{-970\,000}$.
+The high integrals require no correction. The endpoint
+margins in the three groups exceed $10^3,10^{-19},10^{-31}$,
+respectively. The sum of the reference correction and the
+passage error is smaller than each margin. Recall that
+$P_i=I/|h|=i\mathcal C$, where $i=\operatorname{sign}K$
+is constant along each contour. Thus all endpoint sign changes
+persist in the actual returns, giving 33 isolated periodic orbits.
+
+\paragraph{Slopes at the fixed points.}
+At any fixed point in these brackets,
+$|\mathcal C|<\delta^{39}=\lambda^{390}$
+by~\eqref{eq:passage77}. The middle and high brackets use
+\[
+       \partial_F\mathcal C=m\big(I'(h)-\mathcal C\big).
+\]
+The reference term in $I$ is independent of $h$. The checks of
+$I'(h)$ apply directly and give $|I'(h)|>10^{-12}$.
+In the low brackets the computed scaled slopes have modulus
+$>.011$. The reference correction to $t\,\partial_F P_i$
+has modulus at most $mt\,10^{-970\,000}$.
+The two complementary tests have opposite slopes for the
+same parameters. Thus~\eqref{eq:multiplier77} proves
+hyperbolicity for all 33 orbits.
+
+\subsection{Additional low brackets}
+Set $t_{\min}=10^{-400}$ in the coordinate $t=e^F$. On each
+side of the cut use $[t_{\min},10^{-6}]$ for the central bracket
+and $[t_{\min},3\cdot10^{-9}]$ for the annular bracket.
+The upper central test $P_+$ is positive at its right end,
+and the upper annular $P_-$ is negative at its right end.
+Their moduli exceed 999 by \codefile{verification/finite.py}{\texttt{finite.py}} and the
+preceding correction estimate. At $t_{\min}$,
+\[
+     -\mathcal B_+/t_{\min}^m >
+        (\lambda/2)10^{-3000}10^{400\cdot2788}
+                    >10^{100\,000}.
+\]
+We bound the remaining terms at this probe to ensure
+the opposite signs.
+
+\paragraph{Inner arc.}
+After subtracting the reference, the inner contribution
+from Section~\ref{sec:lowroots} is
+\[
+  \frac{\Phi(h)-\Phi(0)}{h}+F_w(x_{p,h})-F_w(x_{m,h}).
+\]
+The quotient is $\Phi'(k)$ for some $k$ between zero and $h$.
+By Section~\ref{sec:finiteheights} the bulk integrand for
+$\Phi'$ has modulus below $10^{18}$. At either inner
+contact $Q>.03$, $|K'|>1/2$, $|K|<10^{-60}$, $|Q'|<3$,
+and $|N|<10^5$ by the polynomial formula. These bound
+$|\Phi'|<10^{21}$. Each contact is within $10^{-60}$ of
+its own pole of $F_w'$. Since $|K|=t_{\min}^m/Q^m\ge t_{\min}^m$
+and $|K'|<50$ there, the distance at the actual height
+$h$ exceeds $t_{\min}^m/50$. Its absolute logarithm is
+below $10^7$. The absolute pole coefficients and constant
+term in the partial fractions are less than $10^8$, and
+the four pole positions have separations above $.01$
+by \texttt{finite.py}. The inner poles are simple for
+$F_w'$. Thus the entire remaining inner part is below
+$10^{23}$ in modulus.
+
+\clearpage
+\paragraph{Outer arc.}
+Only the annular contours have this additional contribution.
+On the outer arc $p>1.01$ and $q<11$ give
+\[
+   Q=t_{\min}(J(1-Q)-1)^{-\nu},\qquad
+   .99t_{\min}<Q<1.01t_{\min}.
+\]
+Here $|K|>.005$, the length is below 32, and
+$|\omega|,|T|<10^5$ by their formulas on the unit disk.
+The distance of an outer contact to its own circle pole is
+$Q/(\sqrt V+|x|)>t_{\min}/3$, and is less than $3t_{\min}$.
+Thus each value of $C_w=F_w+\nu T/(QK)$ used at these
+contacts has modulus below $10^{415}$, also allowing the
+double poles of $F_w'$. The full outer contribution has
+modulus below $10^{420}$.
+
+Thus even on the annular contours the reference dominates
+the sum of the two error bounds. We have $P_+<0$, $P_->0$
+on the upper contours at $t_{\min}$, with margins greater than one.
+The lower contours have opposite signs. By
+\eqref{eq:passage77} all four sign changes persist
+in the Newton field.
+
+\subsection{Multipliers in the four low brackets}
+The reference varies very rapidly with $F$ at these low levels.
+To bound its derivative at a fixed point, subtract the reference
+and use the smallness of the full test there. On the upper
+contours set
+\[
+              S_i(t)=P_i-i\mathcal B_+/t^m.
+\]
+Since $\partial_F=t\partial_t$, we obtain
+\[
+ \partial_F P_i=\partial_F S_i+m S_i-m P_i.
+\]
+At a fixed point for either side, the modulus of this upper
+$P_i$ is less than $\lambda^{390}$ by~\eqref{eq:passage77}
+and the complementary contour identity.
+Set $a=10^{-6}$, $b=3\cdot10^{-9}$.
+The additional checks in \texttt{finite.py} give
+\begin{align*}
+ S_+(a)&>10^6, & -186000<{}&\partial_F S_+<-185000
+                       &&(0<t\le a),\\
+ b S_-(b)&<-.01, & .005<{}&t\,\partial_F S_-<.1
+                       &&(0<t\le b).
+\end{align*}
+Here the inner slope calculation uses only the upper bound on
+$t$ to enclose the inner contacts. In the scaled outer slope
+the endpoint ranges extend to the circle contacts $\pm\sqrt V$
+at zero by monotonicity. On $0<t\le b$ the substitution
+for $Q$ still sends $[.99t,1.01t]$ into itself, since
+$.009<J(1-Q)-1<10$ there. The outer slope calculation
+therefore uses $|Q|\le10^{-8}$ throughout, with no division
+by $t$.
+
+On the first bracket $S_+>10^6$ by monotonicity, so
+$\partial_F P_+>10^9$ at a fixed point. On the second,
+integrating $\dd S_-/\dd t>.005/t^2$ from $t$ to $b$ gives
+\[
+     S_-(t)<-.01/b-.005(1/t-1/b)<-.005/t .
+\]
+Consequently $t\,\partial_F P_-<.1-.005m+mt\lambda^{390}<-10$
+at a fixed point. Again \eqref{eq:multiplier77} applies on
+both sides, proving hyperbolicity of the four cycles.
+
+\clearpage
+\subsection{Lower bound, stability and orbit labels}
+\label{sec:catalogue}
+Section~\ref{sec:cliptests} gives 40 distinct orbits of the Newton field
+near tangency and this section gives $33+4$ away from it. The ordinary
+section uses one full turn in increasing angle. Its trajectories
+have $L>\lambda^4/8$ by Section~\ref{sec:finiteordinary}.
+Every clipped central trajectory reaches $|L|=\epsilon^2$,
+so cannot equal an ordinary one. The remaining separations
+follow from the common sections, the half-planes and the
+conic regions in Section~\ref{sec:passage77}.
+Thus the Newton field has at least 77 hyperbolic limit cycles.
+These persist together on an open neighborhood in the space
+of planar quartics. The total count for this field remains open.
+Multiple cycles in Section~\ref{sec:multiplicities} require a different choice of parameters.
+
+\paragraph{Forward-time stability.}
+In the auxiliary plane the field has velocity
+$Z^2(-\alpha_y,\alpha_x)=-Z^2(QK^*-\sigma T)(\beta_y,-\beta_x)$.
+Thus forward time reverses the counterclockwise traversal on the
+central ovals and agrees with it between the conics. Reversing
+time replaces the multiplier by its reciprocal. For divided
+central cycles and all cycles between the conics, the sign of the
+forward-time log multiplier is the sign of
+$-i\,\partial_F\mathcal C=-\partial_F P_i$, since $\sigma>0$.
+Evaluate $P_i$ on the indicated side of the cut. For a whole central
+cycle use the negative of the sign of $\Delta'(F)$ in increasing
+angle. A negative log multiplier means attraction.
+The twenty whole central cycles give ten of each
+stability type. The divided central and annular cycles give
+one of each type per pair. The eight lower peak cycles give
+four of each type, and the whole upper peak cycle is attracting
+by reflection of the lower whole test through the origin.
+This gives 39 attracting and 38 repelling cycles.
+
+\paragraph{Locating the individual cycles.}
+Each row of \codefile{verification/cycles77.csv}{\texttt{cycles77.csv}} gives an open interval on a
+return section of the Newton field. The same labels and
+coordinate formulas apply to \codefile{verification/integer77.csv}{\texttt{integer77.csv}}, with the
+parameters of Section~\ref{sec:integer}.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Labels & Region & Attracting & Repelling & Total\\
+\midrule
+\texttt{UC01--UC41} & $Z>0$ inside the ellipse & 21 & 20 & 41\\
+\texttt{LC01--LC21} & $Z<0$ inside the ellipse & 10 & 11 & 21\\
+\texttt{UB01--UB04} & $Z>0$ between the conics & 2 & 2 & 4\\
+\texttt{LB01--LB11} & $Z<0$ between the conics & 6 & 5 & 11\\
+\midrule
+ & Total & 39 & 38 & 77\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take the indicated side in the auxiliary chart $L=1/Z$.
+For whole central cycles the section is $W=0$, $U>0$
+(Section~\ref{sec:finiteordinary}). For divided central cycles
+use $x=\xi$, $|L|>\delta^6$, with $\delta=\lambda^{10}$
+for the Newton field and $\delta=10^{-40\,000}$ for the
+integer-exponent field. Between the conics use $U=0$,
+$|W|>r_q$ as in Section~\ref{sec:passage77}.
+
+Read \texttt{lo} and \texttt{hi} as exact rationals in the
+named coordinate. A coordinate value $b$ gives the initial
+$E=F$ near the unperturbed mark $f=F$ by
+\[
+\begin{array}{c|l}
+ \text{Coordinate} & F\\ \hline
+ t & \log b\\
+ j & \log A+(b+\log(qA/m))/m\\
+ v/\sqrt{\lambda} & f_\tau-\lambda b^2\\
+ v/\lambda & f_\tau-\lambda^2 b^2\\
+ u/\lambda & f_\tau+\lambda^2 b^2
+\end{array}
+\]
+The two rows involving $v$ reverse endpoint order in $F$.
+All listed intervals contain a unique fixed point of the
+indicated return. Indeed in each bracket the slope has the
+same nonzero sign at every zero, which precludes a second
+crossing within the bracket.

@@ -1,0 +1,94 @@
+import Quartic77.Macro.PackBatch
+namespace Low77.Packed.Data
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+namespace Case7s
+
+def partition : Tree := (.split (.split (.split (.split .leaf .leaf) (.split .leaf .leaf)) (.split (.split .leaf .leaf) (.split
+  .leaf .leaf))) (.split (.split (.split .leaf .leaf) (.split .leaf (.split .leaf .leaf))) (.split (.split
+  (.split .leaf .leaf) (.split .leaf .leaf)) (.split (.split .leaf (.split .leaf .leaf)) (.split (.split .leaf
+  .leaf) (.split .leaf (.split .leaf (.split .leaf (.split .leaf .leaf)))))))))
+
+def x1 := j7.task false partition
+
+def x2 := x1.next false
+
+def x4 := x2.next false
+
+theorem ok4 : score (x4.run j7 false) (-6782798282914460969451708879715457051133624232333933084583102088644000) 6904544787827842298540244849420961550096089167391656768 := by decide +kernel
+
+def x5 := x2.next true
+
+theorem ok5 : score (x5.run j7 false) (-37848040328188415637729588159334399412802469649175009121638248115263552) 6909924975989867409749612700961606442360650182870122768 := by decide +kernel
+
+theorem ok2 : score (x2.run j7 false) (-44630838611102876607181297039049856463936093881508942206221350203907552) 13814469763817709708289857550382567992456739350261779536 :=
+  Job.fit (a:=j7) (b:=x2) (v:=false) (by decide +kernel) ok4 ok5 (by decide +kernel)
+
+def x3 := x1.next true
+
+def x6 := x3.next false
+
+def x12 := x6.next false
+
+theorem ok12 : score (x12.run j7 false) (-30877851378065050653307812333297787441846107901162569901051111647237664) 3457557589051450941601931643583663546353745147719274196 := by decide +kernel
+
+def x13 := x6.next true
+
+theorem ok13 : score (x13.run j7 false) (-39128483907283803709306857383458742604854670671157983293977550864284626) 5186044860841607172501221425512024238119030305619837338 := by decide +kernel
+
+theorem ok6 : score (x6.run j7 false) (-70006335285348854362614669716756530046700778572320553195028662511522290) 8643602449893058114103153069095687784472775453339111534 :=
+  Job.fit (a:=j7) (b:=x6) (v:=false) (by decide +kernel) ok12 ok13 (by decide +kernel)
+
+def x7 := x3.next true
+
+def x14 := x7.next false
+
+theorem ok14 : score (x14.run j7 false) (-47672299908797141045491711219077083486334659354855176744758541503104532) 6915083322645044877300154675385002975405830548805289512 := by decide +kernel
+
+def x15 := x7.next true
+
+def x30 := x15.next false
+
+theorem ok30 : score (x30.run j7 false) (-27151591312172383649204433071229435258948164410337861761330977892158232) 5185588743457839929122001080384447033504511845191877450 := by decide +kernel
+
+def x31 := x15.next true
+
+def x62 := x31.next false
+
+theorem ok62 : score (x62.run j7 false) (-14427226772718422405362486509657373887546366979877965395320794495296556) 3461550952756869108413959154101800478996087179007727780 := by decide +kernel
+
+def x63 := x31.next true
+
+def x126 := x63.next false
+
+theorem ok126 : score (x126.run j7 false) (-7436132911802541059649458271170155085537848418910173613031157608459856) 2103002374889517912180949801334627263695953979264087430 := by decide +kernel
+
+def x127 := x63.next true
+
+theorem ok127 : score (x127.run j7 false) (-8326763285037214101131635681055495213862472460108144273579712122986232) 25001849668987945928367746346470675994047783625165416400 := by decide +kernel
+
+theorem ok63 : score (x63.run j7 false) (-15762896196839755160781093952225650299400320879018317886610869731446088) 27104852043877463840548696147805303257743737604429503830 :=
+  Job.fit (a:=j7) (b:=x63) (v:=false) (by decide +kernel) ok126 ok127 (by decide +kernel)
+
+theorem ok31 : score (x31.run j7 false) (-30190122969558177566143580461883024186946687858896283281931664226742644) 30566402996634332948962655301907103736739824783437231610 :=
+  Job.fit (a:=j7) (b:=x31) (v:=false) (by decide +kernel) ok62 ok63 (by decide +kernel)
+
+theorem ok15 : score (x15.run j7 false) (-57341714281730561215348013533112459445894852269234145043262642118900876) 35751991740092172878084656382291550770244336628629109060 :=
+  Job.fit (a:=j7) (b:=x15) (v:=false) (by decide +kernel) ok30 ok31 (by decide +kernel)
+
+theorem ok7 : score (x7.run j7 false) (-105014014190527702260839724752189542932229511624089321788021183622005408) 42667075062737217755384811057676553745650167177434398572 :=
+  Job.fit (a:=j7) (b:=x7) (v:=false) (by decide +kernel) ok14 ok15 (by decide +kernel)
+
+theorem ok3 : score (x3.run j7 false) (-175020349475876556623454394468946072978930290196409874983049846133527698) 51310677512630275869487964126772241530122942630773510106 :=
+  Job.fit (a:=j7) (b:=x3) (v:=false) (by decide +kernel) ok6 ok7 (by decide +kernel)
+
+theorem ok1 : score (x1.run j7 false) (j7.value false) (tol false) :=
+  Job.fit (a:=j7) (b:=x1) (v:=false) (by decide +kernel) ok2 ok3 (by decide +kernel)
+
+end Case7s
+
+theorem mid7s : j7.done false := ⟨Case7s.partition, Case7s.ok1⟩
+
+end Low77.Packed.Data

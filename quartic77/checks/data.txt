@@ -1,0 +1,1 @@
+24 rational entries exactly match Input.lean.

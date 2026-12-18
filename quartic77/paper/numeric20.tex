@@ -1,0 +1,525 @@
+\section{Verifying the 21 local coordinates}
+\label{sec:numerics20}
+
+We prove the numerical assertion used in
+Section~\ref{sec:splitting}. There is a solution of
+\begin{equation}\label{eq:coord20}
+ \rho=0,\qquad c_3=c_5=\cdots=c_{21}=0,\qquad
+ D_0=D_1=\cdots=D_9=0.
+\end{equation}
+At the solution $c_{23}>0$, $D_{10}>0$ and $\gamma>1/2$.
+The Jacobian of the 21 left sides is invertible.
+
+The computation has three steps. First we add the contact
+abscissa $\xi$ as an unknown and impose $f_x(\xi,-d)=0$.
+Of the resulting 22 equations, ten can be solved linearly
+for the ten free coefficients of $\omega,T$. We evaluate
+the remaining twelve equations by power series and angular
+integration. Finally, a contraction estimate proves existence
+and nonsingularity in a box about the input decimals.
+The file \texttt{center.json} supplies candidate values.
+The scripts \texttt{cert20.py}, \texttt{form20.py} and
+\texttt{integral20.py} use ball arithmetic from
+\texttt{python-flint} to enclose the quantities in the
+estimate, including the errors of quadrature and differentiation.
+
+\subsection{Geometry and the reference integral}\label{sec:reference}
+Put $V=1-d^2$, $L_0=1-1/p$ and $A=1-1/q$. Then $V$ is
+the maximum of $Q$ on the cut, and $L_0,A$ are the minimum
+and maximum of $Q$ on the ellipse. The geometry is parametrized by
+\[
+ B=\frac{x_+^2}{x_-^2},\qquad C=\frac{x_+^2}{V},\qquad
+ D=\frac{x_+^2}{V-A}-B,\qquad a=\frac{x_+^2}{V-L_0}.
+\]
+Keep $B=57.1693$ fixed. The array \texttt{v} contains
+$(C,D,\xi,m,a)$ in that order. The scalar $C$ here is a
+geometric parameter, distinct from the function $C(s)$
+of Section~\ref{sec:tangency}.
+
+\paragraph{Recovering the conics and the cut.}
+Here are the inverse formulas on the branch used in the
+computation. The four ratios $l,u,v_0,w$ are the values of $Q/V$
+at the ellipse minimum, at $x_+$, at $x_-$ and at the
+ellipse maximum, respectively. Set
+\begin{gather*}
+ l=1-C/a,\quad u=1-C,\quad v_0=1-C/B,\quad w=1-C/(B+D),\\
+ \alpha=\arcsin\sqrt{\frac{u-l}{w-l}},\quad
+ \beta=\arcsin\sqrt{\frac{v_0-l}{w-l}} .
+\end{gather*}
+Let $\eta=(\alpha+\beta)/2$, $t=\sin^2((\beta-\alpha)/2)$,
+$u_0=l+(w-l)\sin^2\eta$, $g_0=u_0-lwt$,
+$j=1+u_0-t(l+w)$. Define
+\begin{gather*}
+ V=\frac{2(1-t)}{j+\sqrt{j^2-4g_0(1-t)}},\qquad
+ L_0=Vl,\quad A=Vw,\\
+ d=\sqrt{1-V},\qquad
+ p=(1-L_0)^{-1},\quad q=(1-A)^{-1},
+ \\
+ c=\frac{p^{-1/2}\cos\eta}{\sqrt{1-Vu_0}},\qquad
+ e=\frac{q^{-1/2}\sin\eta}{\sqrt{1-Vu_0}},\qquad
+ x_+=\sqrt{CV},\quad x_-=-\sqrt{CV/B}.
+\end{gather*}
+The array \texttt{g} has entries
+$(L_0,A,V,d,c,e,p,q,x_+,x_-)$ in that order.
+To check the inverse, observe that $c^2+e^2=1$ and
+$(1-V)(1-Vu_0)=t(1-L_0)(1-A)$. On the ellipse
+$(U,W)=(p^{-1/2}\cos\phi,q^{-1/2}\sin\phi)$ we have
+\[
+      y=\frac{\sin(\phi-\eta)}{\sqrt{pq(1-Vu_0)}},\qquad
+      Q=L_0+(A-L_0)\sin^2\phi .
+\]
+Hence $y=-d$ at $\phi=\alpha,\pi+\beta$. The two $Q$ values
+are $Vu,Vv_0$, giving $x_+,x_-$ above. For orientation, near
+the solution $x_-\simeq-.1234$, $\xi\simeq.00115$ and
+$x_+\simeq.9329$.
+
+\paragraph{The reference as a linear function.}
+Let $\mathbf a$ be the eleven coefficients of $\omega,T$ in the order
+\[
+ (A_{1,0},A_{1,1},A_{1,2}, A_{2,0},A_{2,1},A_{2,2},
+                  G,t_0,t_1,t_3,t_5).
+\]
+These are the \emph{pressure coefficients} in the code and
+in the parameter estimates below. We fix $A_{1,2}=1$.
+Section~\ref{sec:lowroots} identifies $\mathcal B_+$ with the
+quantity in parentheses in the following formula for $\rho$,
+\[
+ \rho=A^{1-m}
+ \left(\int_{\text{upper ellipse arc }x_+\ \mathrm{to}\ x_-}
+                     Q^{m-1}\omega
+                -\frac1m [Q^{m-1}T]_{x_+}^{x_-}\right).
+\]
+On an ellipse arc, $\dd K=0$ and
+$Q=L_0+(q-p)W^2/p=A-(q-p)U^2/q$.
+Thus $\omega$ restricted to the ellipse has coefficients of
+$\dd W,-\dd U$ equal to
+$A_{1,0}+(A_{1,1}+L_0 A_{1,2})Q$ and
+$A_{2,0}+(A_{2,1}+A A_{2,2})Q$. Use the primitives of the
+corresponding weighted functions of $W,U$ based at zero.
+Thus $\rho=(R(x_+)-R(x_-))\mathbf a$, with the row
+\[
+ R(x)=\left(-Wb_1,-WAb_2,-WL_0Ab_2,\ Ue_1,UAe_2,UA^2e_2,\
+       0,\ \frac{r^{m-1}}m(1,x,x^3,x^5)\right).
+\]
+Here $r=Q(x,-d)/A$, $k=L_0/A$, and
+$(b_1,b_2)=(I_m(k),I_{m+1}(k))$,
+$(e_1,e_2)=(I_m(1),I_{m+1}(1))$ where
+\[
+ I_s(z)=\int_0^1(z+(r-z)t^2)^{s-1}\,\mathrm dt,\qquad
+ (2s+1)I_{s+1}(z)=r^s+2sz I_s(z).
+\]
+The recurrence follows by integrating the derivative of
+$t(z+(r-z)t^2)^s$. For $z=k$ start the recursion with $|I_{m-200}(k)|\le1$.
+For $z=1$ use the incomplete beta integral after substitution
+$t\mapsto(1-r)t^2$.
+
+\subsection{Coefficients on divided ovals}\label{sec:cliprows}
+The clipped coefficients, like $\rho$, are linear in
+$\mathbf a$. To compute their rows we integrate along the
+short lower cap, using the sign relation of
+Section~\ref{sec:tangency}. The extra contact equation for
+$\xi$ is written as $QK f_x(\xi,-d)=0$ to clear denominators.
+Denote values at $(\xi,-d)$ by a subscript $c$.
+For the cap parameter $v=\sqrt{f_\tau-f}$ write
+$w_1^2=1-\exp(-v^2)$, $w_1=v+O(v^3)$.
+On the cut expand
+\[
+ 1-\frac{Q(x,-d)}{Q_c}
+              \left(\frac{K(x,-d)}{K_c}\right)^\nu
+\]
+at $\xi$. At tangency the constant and linear terms are
+zero and the quadratic coefficient is positive. Discard the
+constant and linear terms even when $\xi$ is a free variable.
+Invert the Taylor series of the signed square root, taking
+the positive derivative at $\xi$. This gives $x=\xi+b(w_1)$
+and defines an analytic extension off the contact equation.
+At a true tangency the two contacts on a nearby level
+are $\xi+b(-w_1)$ and $\xi+b(w_1)$.
+
+Compute the integral of $\psi$ on the cut from $\xi$ to
+$\xi+b(w_1)$. On the level arc let $U=U_c+tc b(w_1)$ for
+$0\le t\le1$, solve
+\[
+ K=1+(q-p)U^2-q+qQ,\qquad
+ Q=Q_c(1-w_1^2)(K_c/K)^\nu,\qquad W=-\sqrt{1-Q-U^2},
+\]
+and integrate $\mu=\omega/(QK)$. Denote the arc integral
+minus the cut integral by $H(w_1)$. Both signs of $w_1$
+use the same starting point on the arc at $U=U_c$. Thus
+$H(w_1)-H(-w_1)$ is the counterclockwise lower integral,
+and $C(-v^2)=H(-w_1)-H(w_1)$.
+
+For the equation in $Q$, five Newton steps in power series
+starting at $Q_c(1-w_1^2)$ give agreement through degree 25.
+Each step doubles the order of vanishing of the residual.
+Before the next step the coefficients known to vanish are
+set to zero to avoid propagating interval errors.
+The arc integrand including $\mathrm dU$ at degree $j$ has degree
+at most $j-1$ in $t$ by Taylor expansion in $tb(w_1)$ and
+$w_1^2$. Thirteen Gauss--Legendre nodes give exact integration
+through degree 25.
+
+Row zero of \texttt{form20.rows} gives $\rho$. Row $i\ge1$,
+applied to $\mathbf a$, gives $8^{-(2i+1)}[w_1^{2i+1}]H(w_1)$.
+At tangency the linear term of $H$ vanishes because $C(-v^2)$
+starts at degree three. Since $w_1=v+O(v^3)$ is odd, rows
+1 through 10 are related to $c_3,\ldots,c_{21}$ by a triangular
+change with nonzero diagonal. When these rows vanish, row 11
+applied to $\mathbf a$ gives $-c_{23}/(2\cdot 8^{23})$.
+
+\subsection{The return on whole ovals and its coefficients}\label{sec:ordinarycolumns}
+With the geometry, $m$ and $\mathbf a$ fixed, the second-order
+return for $s>0$ has the form
+\[
+       M(s)=\sum_{j=1}^6\hat y_j F_j(s)+\gamma F_7(s)+F_8(s).
+\]
+We call the eight functions \emph{columns} because their Taylor
+coefficients, after removing the odd part in $\sqrt s$, are
+the columns of the matrix computed by \texttt{integral20.py}.
+The array \texttt{y} stores $(\hat y_1,\ldots,\hat y_6,\gamma)$.
+We derive the columns, give the conversion to the original
+parameters $y_j$ of Section~\ref{sec:field} and show how to
+extract $D_j$ without differentiating at a singularity.
+
+\paragraph{Polar coordinates.}
+Write $U=\sqrt z\cos\theta$, $W=\sqrt z\sin\theta$,
+$J=p\cos^2\theta+q\sin^2\theta$, $Q=1-z$, $K=1-Jz$,
+$\mathcal J=mK+JQ$.
+Solve $\log Q+\nu\log K=f(\xi,-d)+s$ for the squared
+radius $z$. Subscripts $\theta$ and $f$ denote partial
+derivatives at fixed $f$ and fixed $\theta$, respectively. Thus
+\[
+ z_f=-mQK/\mathcal J,\quad
+ U_\theta=-W(mK+qQ)/\mathcal J,\quad
+ W_\theta=U(mK+pQ)/\mathcal J.
+\]
+Let $\langle g\rangle=(2\pi)^{-1}\int_0^{2\pi}g\,\dd\theta$.
+The four terms with $y_1,\ldots,y_4$ in $\omega^*$ contribute
+\[
+   (F_1,F_2,F_3,F_4)=
+     \big\langle (z/Q,\ z/(QK),\ z^2/(QK),\ UW_\theta/(QK))\big\rangle ,
+\]
+since $U\dd W-W\dd U=z\dd\theta$. The terms with $y_5,y_6$
+in $K^*$ translate the ellipse to first order. For
+$(P,R,k,i)=(U,W,p,1)$ or $(W,-U,q,2)$ define the corresponding
+normalized column by
+\[
+ F_{4+i}=\left\langle-\frac{(m-1)P^2}{QK \mathcal J}\right\rangle.
+\]
+Here $k_{\rm other}$ denotes the other member of $\{p,q\}$.
+
+\paragraph{Converting the six parameters.}
+Put $t_k=m(1-1/k)/(m+1)$ and
+\[
+ E_i(Q)=(m-1)A_{i,0}+m A_{i,1}Q+(m+3/2)A_{i,2}Q^2,\qquad
+ C_0+C_1 Q=\frac{E_i(Q)-E_i(t_k)}{k(m+1)(Q-t_k)} .
+\]
+The constants $C_0,C_1$ in each of the next formulas are taken
+from the corresponding axis. Define
+\[
+ T_i^*=\frac{C_1}2(F_2-F_3)
+        +\frac{mC_0}{2(m-1)}F_2
+        -\frac{C_0}{m-1}
+                  \begin{cases}F_4&i=1,\\ F_2-F_4&i=2.\end{cases}
+\]
+Take $y_{4+i}=(m-1)\hat y_{4+i}/E_i(t_k)$.
+For $1\le j\le4$ add to $\hat y_j$ the coefficient of $F_j$ in
+$y_5 T_1^*+y_6 T_2^*$ to obtain $y_j$.
+
+To verify the conversion, perturb $K$ to $K+\delta P$.
+On $Q^m(K+\delta P)=h$ the integral of
+$\omega/(Q(K+\delta P))$ times $h$ is the integral of
+$Q^{m-1}\omega$. At fixed $h,\theta$ and $\delta=0$,
+$\partial_\delta z=P Q/\mathcal J$.
+In $\dd(Q^{m-1}\omega)$ the terms from axis $i$ have
+coefficient $-2PQ^{m-2}E_i(Q)$ in $\mathrm dP\wedge\mathrm dR$.
+Since $\dd P\wedge\dd R=\tfrac12\dd z\wedge\dd\theta$,
+the variation of the integral weights this coefficient by
+$\tfrac12\partial_\delta z$. The other terms vanish by parity.
+After division by $h$, the unnormalized translation
+column is $\langle-P^2 E_i(Q)/(QK \mathcal J)\rangle$.
+Using $k(m+1)(Q-t_k)=mK+kQ+m(k_{\rm other}-k)R^2$
+and $Q_\theta=2(k_{\rm other}-k)PRQ/\mathcal J$, the part
+from $E_i(Q)-E_i(t_k)$ is minus the normalized period of
+\[
+  (C_0+C_1Q)P\{\mathrm dR+mR\,\mathrm dQ/(2Q)\}/(QK).
+\]
+Multiply this form by $h=Q^mK$ and subtract the exact
+differential of $mPR[C_0 Q^{m-1}/(m-1)+C_1Q^m/m]/2$.
+After dividing by $h$, the normalized integral is $T_i^*$.
+The column multiplying the original $y_{4+i}$ is therefore
+\[
+           \frac{E_i(t_k)}{m-1}F_{4+i}-T_i^* .
+\]
+This proves the conversion. It is invertible and analytic
+where $E_1(t_p)E_2(t_q)\ne0$, as verified below.
+
+\paragraph{The quadratic term and the logarithm.}
+When we impose $\sigma=\epsilon\gamma$ and divide $\Delta$
+by $2\pi\epsilon\sigma$, the term of order $\sigma^2$
+contributes $\gamma F_7$. The
+$\epsilon\log L$ term in $E$ contributes $F_8$.
+For the last two columns write $\mu=n\,\mathrm d\theta+u\,\mathrm df$,
+$\ell=L_\theta/L$, $\tau=T/(QK)$, and use $\mathfrak p$ for the periodic
+primitive with mean zero, applied to angular functions of mean zero.
+Then $u_*=u-\mathfrak p n_f$ gives
+$\mu=\mathrm d(\mathfrak p n)+u_*\,\mathrm df$. The two columns are
+\[
+ F_7=\langle n u_*\rangle,\qquad F_8=\langle\ell(\tau-u_*)\rangle.
+\]
+Indeed, at $\epsilon=0$ we have $\dd f/\dd\theta=\sigma n/(1-\sigma u)$.
+The first variation is $\mathfrak p n$ up to a constant.
+The second-order mean is $\langle n u+n_f\mathfrak p n\rangle$
+since $\langle n_f\rangle=0$. Integrating by parts gives $F_7$.
+For $F_8$, the variation of the
+level by $-\log L$ contributes $-n_f\log L-(u-\tau)\ell$ under
+the mean. The additional term from $b(x)\,\mathrm dx/(QK)$ integrates
+to zero by the half-turn. Integrating by parts gives the formula.
+
+We simplify these means by symmetry for the evaluation in \texttt{integral20.matrix}.
+Let $\mu_0=\mu+G\,\mathrm d K/(QK)=n_0\,\mathrm d\theta+
+u_0\,\mathrm df$. The difference $\mu-\mu_0$ is
+$-mG\,\mathrm d(1/Q)-mG\,\mathrm df/Q$. The half-turn makes
+$n_0,u_0$ odd, and $Q$ even. The product of the angular contribution
+from $\mathrm d(1/Q)$ and $1/Q$ integrates to zero. Here and in the angular estimates, $Z$ denotes the
+primitive $\mathfrak p(u_{0,\theta}-n_{0,f})$. Hence
+\[
+  F_7=\langle n_0 Z\rangle,\qquad F_8=\langle\ell(\tau+mG/Q-Z)\rangle .
+\]
+Constants in the primitive are immaterial since both $n$ and
+$\ell$ integrate to zero here. In the code $u_{0,\theta}-n_{0,f}$
+is the sum over the two axes of
+\[
+ \frac{mP}{\mathcal J}
+ \left[-A_{i,1}-\tfrac52 Q A_{i,2}
+       +A_i(Q)(1/Q+k/K)
+       -\frac{Q A_{i,2}R^2(k_{\rm other}-k)}{K}\right].
+\]
+This follows by taking $\mathrm d\mu_0$ and using the Jacobian
+$-z_f/2$ for $(\theta,f)\mapsto(U,W)$.
+
+\paragraph{Extracting the even powers.}
+Only $F_8$ contains $1/L$. As $s\downarrow0$, two zeros of
+$L$ in the complex $\theta$ plane approach the contact angle from
+opposite sides. Let $\widetilde F_k$ denote the average of the
+means on the lines $\operatorname{Im}\theta=\pm0.20$.
+Section~\ref{sec:angularbounds} proves that both contours
+avoid the poles for $s$ in a complex disk about zero.
+For $k\le7$ the shifted means equal $F_k$. For $k=8$
+their average gives precisely the part analytic in $s$.
+
+Indeed, for small real $s>0$ the two zeros of $L$ are
+conjugate and are exchanged by replacing $\sqrt s$ with
+$-\sqrt s$ in their local series. The real-line mean minus
+the upper-line mean is $i(\tau+mG/Q-Z)$ evaluated at the
+upper zero, since $\ell=L_\theta/L$ has residue one.
+Its real part is odd in $\sqrt s$. For real parameters the
+two shifted means are conjugate, so taking the real part on
+the upper line suffices. It follows that
+\[
+ D_j=[s^j]\left(\sum_{k=1}^6\hat y_k\widetilde F_k(s)
+              +\gamma\widetilde F_7(s)+\widetilde F_8(s)\right).
+\]
+For complex input, the two-line average gives the
+holomorphic extension. This formula continues to define
+the rows when $\xi$ varies off the contact equation.
+
+\subsection{Analyticity and quadrature error}\label{sec:angularbounds}
+To certify the angular integrals, we first enclose the squared
+radius and separate the integration contours from all zeros
+of $L$. The width of the resulting strips controls the error
+of the discrete Fourier calculation.
+
+\paragraph{The squared radius.}
+The complex box for the five variables $C,D,\xi,m,a$ in the
+contour check has radii $10^{-29}$ about the decimal inputs,
+in both real and imaginary parts. All bounds below hold throughout
+this box. For $|\operatorname{Im}\theta|\le0.35$, $|s|\le4\cdot10^{-5}$
+use the disc $|z-0.0804|\le0.0012$. The code verifies
+\[
+ J_0=|p|+|q-p|\cosh^2(0.35)<12,\qquad 0.0816 J_0<0.96.
+\]
+Thus $|J|\le J_0$, $\operatorname{Re}K>0.04$, $|K|<2$,
+and $|\log K+1.25|<2.54$ by bounding the real and imaginary
+parts of the principal logarithm. With $a_0=\exp(f(\xi,-d)+1.25\nu)$,
+the check gives
+\[
+ |1-a_0-0.0804|+|a_0|
+ \big[\exp(4\cdot10^{-5}+2.54|\nu|)-1\big]<0.0012,\qquad
+ |\nu|J_0/0.04<1/2 .
+\]
+So the map $\Phi(z)=1-\exp(f(\xi,-d)+s-\nu\log K)$
+preserves the disc, and its derivative has modulus below $1/2$
+there since $|1-\Phi(z)|<1$. The fixed point is holomorphic and
+is within $2|\Phi(\widehat z)-\widehat z|$ of any tested
+$\widehat z$ in the disc. The code encloses the fixed point this
+way at $s=0$ and computes its series by the identity for $z_f$.
+
+\paragraph{The two zeros of $L$.}
+Let $\alpha_0$ be a fixed real approximation to
+$\arctan(e/c)$ and put $L_*=d(1+\sin(\theta-\alpha_0))$.
+Since $\operatorname{Re}(\sqrt z+d)>1/2$ and $|\sqrt z|<1$,
+on $\theta=t+ih$ we have
+\begin{align*}
+ |L_*|&=|d|(\cosh h+\sin(t-\alpha_0)),\\
+ |L-L_*|&\le \cosh h\left[
+ 2(|\widehat z-d^2|+2|\Phi(\widehat z)-\widehat z|)
+                  +|e-\sin\alpha_0|+|c-\cos\alpha_0|\right].
+\end{align*}
+On $h=0.05,0.35$ the verifier covers $[0,2\pi]$ by 1024 closed
+intervals and checks $|L_*|-|L-L_*|>10^{-5}$ on each, for every
+allowed offset. The same is true at the opposite heights by
+conjugation. Modulo $2\pi$, $L_*$ has a double zero at
+$\theta=\alpha_0-\pi/2$ and no others. View each strip
+$|\operatorname{Im}\theta|<h$ as an annulus via
+$e^{i\theta}$. Rouch\'e's theorem gives two zeros of $L$
+counted with multiplicity for both $h=0.05$ and $h=0.35$. Hence there is no zero for
+$0.05\le|\operatorname{Im}\theta|\le0.35$, and applying the
+maximum modulus principle to $1/L$ gives $|L|>10^{-5}$ there.
+
+\paragraph{Bounds on the columns.}
+For $\|\mathbf a\|_\infty<6$ the following bounds
+suffice. We have $|Q|>0.9$, $|Q|<1$, $|U|,|W|<0.32$, $|x|<1$,
+$|\mathcal J|\ge2700(0.04)-12>90$, and
+$|U_\theta|,|W_\theta|<30$. Direct substitution gives the bound
+$M=10^{10}$ for each of $n_0$, $u_{0,\theta}-n_{0,f}$,
+$\ell$, $\tau+mG/Q$ on the displaced strips, and $M^2$
+for each of the first six integrands. On every horizontal period
+a mean-zero primitive has supremum norm at most $2\pi$ times
+the norm of its derivative. Consequently for $|\hat y_j|,|\gamma|<5$
+the coefficients $D_j$, $0\le j\le10$, are bounded by
+$1000 M^2\,25000^{10}<10^{70}$ using Cauchy's inequality in $s$.
+For complex parameters the holomorphic extensions use the averages
+of the two displaced contours.
+
+\paragraph{Quadrature and its error.}
+For real input the quadrature uses $N=4608$ equal angular intervals, sampled
+at their midpoints. The code explicitly evaluates the first
+quadrant and uses the half-turn and reflection
+$\theta\mapsto\pi-\overline\theta$ for the others. To see the
+pairing, under the half-turn $x,y,y_\theta,n_0,Z$ change sign.
+In the term with $\ell$, the half-turn average therefore uses
+$y_\theta/(d^2-y^2)$ times
+$d[(T-t_0)/(QK)-Z]-y[t_0/(QK)+mG/Q]$.
+Under reflection, $(U,W)$ becomes
+$(-\overline{U},\overline{W})$ for real $s$, and angular
+differentiation introduces another minus sign. The two axis summands of
+$Z_\theta$ are respectively odd in $U$ and odd in $W$. This
+gives the array of all $N$ nodes in \texttt{primitive}.
+The first and reflected quadrants then give the real parts
+used in the code, with the other two obtained by the half-turn.
+
+The upper integration line is at least $0.15$ from either
+edge of its strip. Put $b=\exp(-0.15)$. On the line at height
+$0.20$ a $2\pi$-periodic factor bounded by $M$ on the displaced
+strip has Fourier coefficients bounded by $Mb^{|k|}$. The
+discrete Fourier primitive sets the constant mode to zero and
+divides the other coefficients by $ik$ for $-N/2<k\le N/2$.
+In a product mean, with or without this primitive on one factor,
+the exact and discrete contributions of a pair of frequencies
+$j,k$ agree if $|j|+|k|<N$. Indeed the sum must then be zero
+to contribute, and in that case both frequencies are represented
+without aliasing. The discrepancy for other pairs is bounded by
+$2 M^2 b^{|j|+|k|}$, and exactly $4a$ pairs have
+$|j|+|k|=a>0$. Midpoint sampling changes alias phases only.
+The analogous single-integrand error is at most
+$2M^2 b^N/(1-b^N)$. Summing and using Cauchy's inequality in
+$s$, a sufficient extra error for each column at degree $j$ is
+\[
+                  100 N M^2\,\frac{b^N}{(1-b)^2}\,25000^j .
+\]
+The script adds this to the ball enclosure of each coefficient.
+
+\subsection{A contraction proof of nonsingularity}\label{sec:contraction}
+We use the maximum norm for vectors and the induced maximum
+row-sum norm for matrices. The decimal center is the point
+given by the five entries of \texttt{v} and the seven entries
+of \texttt{y} in \texttt{center.json}. We first justify the
+linear elimination throughout a neighborhood of this point.
+
+\paragraph{Eliminating ten coefficients.}
+In the first ten rows from Section~\ref{sec:cliprows} set
+$A_{1,2}=1$ and solve for the ten free entries of $\mathbf a$
+with all ten row values zero. These rows impose $\rho=0$ and,
+at tangency, $c_3=\cdots=c_{19}=0$ with odd indices.
+At the decimal center the inverse of the matrix of free
+columns has norm below $3\cdot10^{13}$.
+
+The same formal algorithm on a complex polydisc of radius $10^{-9}$
+in the five variables of \texttt{v} bounds every absolute row sum
+by 1000 and the modulus of the tangency equation by 10. Branches
+of powers, roots and inverses are analytic there, as checked by
+the bounds on the geometry and the constant terms in
+\texttt{form20.rows}. For the reference row it suffices here to
+bound the $I_s(z)$ by 22. The base under the power ranges over
+the line segment from $z$ to $r$, of positive real part and
+modulus at most $1.001$. Its exponent has real part positive and
+below 3000 and imaginary part of modulus below $0.001$.
+Thus the modulus is at most $1.001^{3000}\exp(0.001\pi/2)<22$.
+
+On the polydisc of radius $10^{-30}$ Cauchy's derivative bound
+shows that the row-sum norm of the change of the entire matrix
+is at most $5\cdot11\cdot10^{-30}\cdot1000/(5\cdot10^{-10})$.
+Multiplying by the inverse norm above gives less than $0.01$.
+The solution for $\mathbf a$ exists throughout this smaller polydisc,
+is holomorphic, and has norm below 6 by the geometric series
+for the inverse and the bound 5 at the center.
+
+\paragraph{Solving the remaining twelve equations.}
+In the five variables of \texttt{v} and the seven of \texttt{y}
+form the reduced system
+\[
+    \mathcal F=\big((QK f_x)(\xi,-d),\
+       (\text{row }10)\,\mathbf a,\ D_0,\ldots,D_9\big).
+\]
+At tangency, after elimination, the second entry enforces
+$c_{21}=0$. We use the analytic extensions of the rows
+when $\xi$ is off the tangency surface.
+On the polydisc of radius $10^{-30}$ all components,
+as well as the next formal row applied to $\mathbf a$ and
+$D_{10}$, have modulus below $10^{70}$. Set
+\[
+ a_0=5\cdot10^{-31},\quad R=10^{-170},\quad h_0=10^{-172},
+ \qquad H_0=2\cdot10^{70}/a_0^2 .
+\]
+All second partial derivatives are bounded by $H_0$ on the
+closed real cube of radius $R$ by Cauchy's inequality.
+
+At the decimal center $z_0$ of the cube form a matrix $J_{\rm fd}$ with
+five forward difference columns of $\mathcal F$ using step $h_0$.
+The last seven columns are exact derivatives from affine dependence
+on the controls. The verifier constructs a point matrix $U_{\rm pre}$
+approximating $J_{\rm fd}^{-1}$ and checks
+\begin{align*}
+ \|I-U_{\rm pre}J_{\rm fd}\|+12\|U_{\rm pre}\|H_0(12R+h_0)&<0.01,\\
+ \|U_{\rm pre}\mathcal F(z_0)\|&<R/2.
+\end{align*}
+The first bound applies to $\|I-U_{\rm pre}\mathcal F'(z)\|$ throughout
+the cube. Indeed each entry of the derivative changes by
+at most $12RH_0$ and forward differencing costs at most
+$h_0H_0$ per entry. The second bound controls the shift of
+the center. Thus both
+$U_{\rm pre}$ and $\mathcal F'(z)$ are invertible, and
+$z\mapsto z-U_{\rm pre}\mathcal F(z)$ contracts the cube into itself.
+Its unique fixed point solves all the equations.
+
+\paragraph{Signs and parameter enclosures.}
+Cauchy's first derivative bound transports the enclosures
+from the decimal center to the fixed point. They give
+\[
+  7\,200\,000<c_{23}<7\,300\,000,\qquad
+  3\,060\,000<D_{10}<3\,080\,000,\qquad \gamma>1/2 ,
+\]
+and $|E_1(t_p)|,|E_2(t_q)|>10^{-10}$. The entries of
+\texttt{a} and \texttt{g} in \texttt{center.json} enclose
+$\mathbf a$ and the geometry when enlarged by $10^{-125}$
+in both directions. For \texttt{v} and \texttt{y} the
+radius $R$ suffices.
+
+Restoring the ten eliminated coefficients preserves
+nonsingularity by block elimination. This gives an invertible
+Jacobian in 22 variables. On the cut $f_{xx}<0$ by strict
+concavity, so we can instead eliminate the contact equation
+and $\xi$, leaving an invertible Jacobian in 21 variables. The triangular change to the
+$c_j$ and the invertible change of field controls now prove the
+assertion on local coordinates in \eqref{eq:coord20}.

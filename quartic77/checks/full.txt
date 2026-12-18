@@ -1,0 +1,8 @@
+Panel 0, maximum coefficient bits {'turn': 111, 'gauge': 111, 'score': 101}
+Panel 1, maximum coefficient bits {'turn': 109, 'gauge': 108, 'score': 99}
+Panel 2, maximum coefficient bits {'turn': 108, 'gauge': 112, 'score': 97}
+Panel 3, maximum coefficient bits {'turn': 108, 'anchor': 101, 'anchor_arc': 102, 'gauge': 107, 'score': 91}
+Panel 4, maximum coefficient bits {'turn': 109, 'gauge': 109, 'score': 96}
+Panel 5, maximum coefficient bits {'turn': 111, 'gauge': 111, 'score': 99}
+Six panels and all 24 sample levels passed. Both period polynomials matched.
+Longest product after rounding used 1738 terms.

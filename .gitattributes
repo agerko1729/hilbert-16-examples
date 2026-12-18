@@ -1,2 +1,5 @@
 # Preserve the mixed line endings covered by the source and input digests.
 quartic75/** -text
+quartic77/** text eol=lf
+quartic77/*.pdf binary
+quartic77/*.zip binary

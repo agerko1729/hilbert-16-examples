@@ -1,0 +1,146 @@
+\section{Error bounds near the central tangency}
+\label{sec:finiteordinary}
+
+Two errors enter a sign or slope test near contact. First we
+truncate the limiting series on divided and whole ovals.
+Then we compare the limiting test with the return at positive
+$\epsilon$. We bound this second error here for whole ovals
+and in Section~\ref{sec:passage77} for divided ones.
+
+For the Newton field, the $10^{-110}$ boxes about \texttt{center.json}
+give the contour bounds of Section~\ref{sec:numerics20} and
+$\|\mathbf a\|_\infty<6$, $|\hat y_j|<5$, $1/4<\gamma<5$.
+We also have $|y_j|<50$ for the original controls. The estimates
+require only these bounds, the contour bounds and the contact
+geometry, with $\xi$ the true point of contact. The integer-exponent
+field lies outside the boxes and satisfies these conditions by
+separate checks in Section~\ref{sec:integer}.
+
+\subsection{Tails of the limiting series}
+For every $j\ge0$ the displaced-contour bound and Cauchy's inequality
+on $|s|\le4\cdot10^{-5}$ give
+\[
+                     |D_j|\le 10^{23}\,25000^j .
+\]
+For the odd coefficients we also have
+\begin{equation}\label{eq:oddcoeffbound}
+        (2j+1)|c_{2j+1}|/4 \le 10^{11}\,200^{2j-1}
+               \qquad (j\ge1).
+\end{equation}
+To see this, recall the two zeros of $L$ modulo $2\pi$ in
+$|\operatorname{Im}\theta|<0.05$. A multiple zero requires $f_x=0$
+on the cut, since the Jacobian $-z_f/2$ of the polar energy
+coordinates is nonzero. The cubic numerator of $f_x$ has three real
+roots, one in each of the three intervals between successive zeros
+of $QK$ on the cut. Only $\xi$ has $K>0$. Since
+$\operatorname{Re}K>0.04$ in the strip, a multiple zero can occur
+only for $s=0$. There the zeros separate analytically in
+$u=\sqrt s$ by nondegenerate tangency. Continuing the two distinct
+zeros on the punctured $s$-disc can only permute them. The
+substitution $s=u^2$ removes this permutation around zero.
+The strip bound keeps the roots in a compact substrip modulo
+$2\pi$ on compact subsets of the disc. Thus throughout $|u|\le1/200$
+the two roots have holomorphic branches $\vartheta(u),\vartheta(-u)$
+modulo $2\pi$.
+
+Choose $\vartheta(u)$ in the upper half-plane for small $u>0$.
+Let $B(\theta,s)=\tau+mG/Q-Z$ with $Z$ the mean-zero primitive
+of Section~\ref{sec:numerics20}. The bound $|B|<10^{11}$ holds
+also on the inner strip, since its factors involve no $L$ denominator.
+The residue calculation there gives the odd part of $M(u^2)$ as
+\[
+ \frac{i}{2}\{B(\vartheta(u),u^2)-B(\vartheta(-u),u^2)\}.
+\]
+Cauchy's inequality and \eqref{eq:ordinarycoeff} give
+\eqref{eq:oddcoeffbound}. These bounds extend both series to
+$|u|,|v|<1/200$. On the positive real intervals they give the
+corresponding tests by analytic continuation along regular contours.
+
+Write $R_M(u)$ and $R_C(v)$ for the terms beyond degrees $20$ and
+$23$ in $M(u^2)$ and $C(-v^2)$, respectively. Summing geometric
+series and their derivatives gives, for $|u|,|v|\le10^{-3}$,
+\begin{equation}\label{eq:bothseriesbounds}
+\begin{aligned}
+ |R_M(u)|&\le10^{100}|u|^{21},&
+ |R_M'(u)|&\le10^{100}|u|^{20},\\
+ |R_C(v)|&\le10^{100}|v|^{25},&
+ |R_C'(v)|&\le10^{100}|v|^{24}.
+\end{aligned}
+\end{equation}
+
+\subsection{Error of the actual ordinary return}
+Choose an auxiliary scale $\ell$. We use $\ell=\lambda$ for the
+Newton field and $\ell=10^{-100}$ for the integer-exponent field.
+Suppose $0<\ell\le10^{-100}$, $\ell^4\le s\le10^{-5}$
+and $0<\epsilon\le\ell^{14}/2$. Take the return in increasing
+polar angle with initial section energy $E=f_\tau+s$, and put
+\[
+ \mathcal R(s,\epsilon)
+ =\frac{\Delta(f_\tau+s)}{2\pi\epsilon\sigma}-M(s).
+\]
+Then the return exists and satisfies
+\begin{equation}\label{eq:finiteordinary}
+          |\mathcal R|+|\partial_s\mathcal R|
+                        \le \ell^{-50}\epsilon .
+\end{equation}
+
+Fix a real $s_0$ in the stated interval. For real $\theta$ and
+complex $w$ with $|w-s_0|\le\ell^5$ use the polar profile with
+$f=f_\tau+w$. On the real level at $s_0$, concavity of $f$ and
+its tangent plane at $(\xi,-d)$ give
+$s_0\le f_y(\xi,-d)L$. The profile bounds give
+$0<f_y(\xi,-d)<4$ by differentiating $\log Q+\nu\log K$.
+Also $|z_f|\le2$ by the contraction bound on the profile, so
+$|L_w|<10$. Thus throughout the complex neighborhood
+\[
+            \operatorname{Re}L>\ell^4/8,\qquad
+            |\log L|<\ell^{-1}.
+\]
+Logarithms here use their real branches continued from positive
+arguments. Put $\Pi=y_5 U+y_6 W$. For complex $|\epsilon|\le\ell^{14}$
+the section coordinate is
+\[
+ E-f_\tau=w+\nu\log(1+\epsilon \Pi/K)+\epsilon\log L.
+\]
+The last two terms have combined modulus below
+$2\ell^{-1}|\epsilon|$. For $|s-s_0|\le\ell^6$ there is
+therefore a unique simple solution $w$ to $E-f_\tau=s$ with
+$|w-s_0|<\ell^5/2$ at angle zero, by Rouch\'e's theorem.
+
+The orbit equation divided by $QK$ in these coordinates is
+$\mathrm dw+\epsilon\Lambda=0$, where
+\[
+ \Lambda=\frac{\Pi\,\mathrm dQ+\nu Q\,\mathrm d\Pi
+          +QK^*\mathrm dL/L
+          -\gamma(\omega^*+\epsilon b\,\mathrm dx
+                            +\epsilon T\,\mathrm dL/L)}
+                  {QK}.
+\]
+Both coefficients of $\Lambda$ in $(\theta,w)$ have modulus
+below $10^{10}\ell^{-4}<\ell^{-5}$. Indeed $|QK|>0.036$,
+$|\Pi|<50$, $|x|<1$, $|K^*|<3$, and each derivative
+of $U,W$ in these two variables has modulus below 30.
+Consequently the angular equation
+$w'=-\epsilon\Lambda_\theta/(1+\epsilon\Lambda_w)$ gives
+$|w'|\le2|\epsilon|\ell^{-5}$, with subscripts here denoting
+form coefficients. In one turn the total variation is less
+than $\ell^5/2$, so the solution remains inside the domain.
+Holomorphic dependence on the initial value and parameter shows
+that the energy displacement after one turn is holomorphic in
+$(s,\epsilon)$ in the indicated discs. Its modulus is less than
+one by the same variation bound and the section coordinate formula.
+
+With $\sigma=\gamma\epsilon$ its Taylor expansion in $\epsilon$
+starts at degree two with coefficient $2\pi\gamma M(s)$ by the
+ordinary return calculation. These identities extend to complex
+$s$ near $s_0$. Cauchy's inequality in $\epsilon$ bounds the
+remaining sum by $2\ell^{-42}|\epsilon|^3$ for
+$|\epsilon|\le\ell^{14}/2$. Cauchy's inequality in $s$
+bounds the derivative at $s_0$ by the same quantity divided
+by $\ell^6$. Division by $2\pi\gamma\epsilon^2$ proves
+\eqref{eq:finiteordinary}. At zero real displacement, the
+returned section point lies within $\ell^6+2\ell^{-1}\epsilon
+<\ell^5/2$ of $s_0$ in the $w$ coordinate by its energy.
+It equals the initial point by section uniqueness. The
+angular graph crosses the ray of angle zero only once per
+turn, so different such section points give distinct cycles.

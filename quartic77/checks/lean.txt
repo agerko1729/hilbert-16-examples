@@ -1,0 +1,143 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Axiom report for 528 local modules and 57 imports from quartic75.
+
+Quartic77.Concrete.at_least_77 : 77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.limit_cycles_77 : 77 ≤ (Quartic75.Dynamics.cycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.limit_cycles_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.disjoint_cycles_77 :
+  ∃ Γ,
+    Function.Injective Γ ∧
+      (∀ (i : Fin 77), Γ i ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system) ∧
+        ∀ (i j : Fin 77), i ≠ j → Disjoint (Γ i) (Γ j)
+'Quartic77.Concrete.disjoint_cycles_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.quartic_example_77 : Quartic77.HasQuarticWithCycles 77
+'Quartic77.quartic_example_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.clipped_42 : 42 ≤ Quartic77.Concrete.clipped.encard
+'Quartic77.Concrete.clipped_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Exterior.fifteen :
+  15 ≤
+    {Γ |
+        Γ ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system ∧
+          ∀ p ∈ Γ, Quartic77.Fixed.Chart.ellipse p < 0}.encard
+'Quartic77.Exterior.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.twenty : 20 ≤ Full77.central.encard
+'Full77.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Quartic77.evaluatePair : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → ℝ × ℝ → ℝ × ℝ :=
+fun p q z => (MvPolynomial.eval₂ (Rat.castHom ℝ) ![z.1, z.2] p, MvPolynomial.eval₂ (Rat.castHom ℝ) ![z.1, z.2] q)
+def Quartic77.PeriodicSolution : MvPolynomial (Fin 2) ℚ → MvPolynomial (Fin 2) ℚ → (ℝ → ℝ × ℝ) → Prop :=
+fun p q z =>
+  (∀ (t : ℝ), HasDerivAt z (Quartic77.evaluatePair p q (z t)) t) ∧
+    (∃ s t, z s ≠ z t) ∧ ∃ T, 0 < T ∧ ∀ (t : ℝ), z (t + T) = z t
+def Quartic77.HasQuarticWithCycles : ℕ → Prop :=
+fun n =>
+  ∃ p q,
+    p.totalDegree = 4 ∧
+      q.totalDegree = 4 ∧
+        ∃ z,
+          (∀ (i : Fin n), Quartic77.PeriodicSolution p q (z i)) ∧
+            (∀ (i j : Fin n), i ≠ j → Disjoint (Set.range (z i)) (Set.range (z j))) ∧
+              ∀ (i : Fin n),
+                ∃ U,
+                  IsOpen U ∧
+                    Set.range (z i) ⊆ U ∧
+                      ∀ (u : ℝ → ℝ × ℝ),
+                        Quartic77.PeriodicSolution p q u → (Set.range u ∩ U).Nonempty → Set.range u = Set.range (z i)
+Quartic77.Concrete.degrees :
+  MvPolynomial.totalDegree (Quartic77.polyX Quartic77.Concrete.raw) = 4 ∧
+    MvPolynomial.totalDegree (Quartic77.polyZ Quartic77.Concrete.raw) = 4
+'Quartic77.Concrete.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.eps_eq : Quartic77.Input.eps = (1 / 10) ^ 125000000
+'Quartic77.Concrete.eps_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.system_projective (X Z : ℝ) (hz : Z ≠ 0) :
+  have x := X / Z;
+  have y := 1 / Z - ↑Quartic77.Concrete.raw.d;
+  Quartic77.Concrete.system (X, Z) =
+    (Z ^ 4 *
+        (-x * Quartic77.Aux.alphaX Quartic77.Concrete.raw x y -
+          Quartic77.Aux.L Quartic77.Concrete.raw y * Quartic77.Aux.alphaY Quartic77.Concrete.raw x y),
+      Z ^ 4 * -Quartic77.Aux.alphaX Quartic77.Concrete.raw x y)
+'Quartic77.Concrete.system_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.system_lipschitz : LocallyLipschitz Quartic77.Concrete.system
+'Quartic77.Concrete.system_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.tangency :
+  2789 * Quartic77.Input.xi * Quartic77.Concrete.K Quartic77.Input.xi +
+      Quartic77.Concrete.Q Quartic77.Input.xi *
+        (Quartic77.Concrete.p * Quartic77.Concrete.c * Quartic77.Concrete.U Quartic77.Input.xi +
+          Quartic77.Concrete.q * Quartic77.Concrete.e * Quartic77.Concrete.W Quartic77.Input.xi) =
+    0
+'Quartic77.Concrete.tangency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.K_factor (x : ℚ) :
+  Quartic77.Concrete.K x =
+    (Quartic77.Concrete.p * Quartic77.Concrete.c ^ 2 + Quartic77.Concrete.q * Quartic77.Concrete.e ^ 2) *
+        (x - Quartic77.Input.xm) *
+      (Quartic77.Concrete.xp - x)
+'Quartic77.Concrete.K_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.moment_integral (k v : ℚ) (n : ℕ) :
+  ↑(Quartic77.Concrete.moment k v n) = Quartic77.Concrete.integral (↑k) (↑v) n
+'Quartic77.Concrete.moment_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.t0_eq_calibrated : Quartic77.Concrete.t0 = Quartic77.Concrete.calibrated
+'Quartic77.Concrete.t0_eq_calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.reference_eq_target :
+  Quartic77.Concrete.base Quartic77.Concrete.xp - Quartic77.Concrete.base Quartic77.Input.xm +
+      Quartic77.Concrete.coeff * Quartic77.Concrete.t0 =
+    Quartic77.Concrete.target
+'Quartic77.Concrete.reference_eq_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Tangency.forty_models {D C q : ℝ} (h : Quartic77.Tangency.Range D C) (hq : 0 < q) (hq' : q < 1 / 100) :
+  ∃ r,
+    (Function.Injective fun i => (Quartic77.Tangency.side i, Quartic77.Tangency.energy q i (r i))) ∧
+      ∀ (i : Quartic77.Tangency.Index),
+        Quartic77.Tangency.Simple (Quartic77.Tangency.window i) (Quartic77.Tangency.model D C i) (r i) ∧
+          analyticOrderAt (Quartic77.Tangency.model D C i) (r i) = 1
+'Quartic77.Tangency.forty_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Tangency.forty_transfer {D C q : ℝ} (h : Quartic77.Tangency.Range D C) (hq : 0 < q) (hq' : q < 1 / 100)
+  (A : Quartic77.Tangency.Index → ℝ → ℝ)
+  (ha :
+    ∀ (i : Quartic77.Tangency.Index),
+      Quartic77.Tangency.Close (Quartic77.Tangency.window i) (Quartic77.Tangency.model D C i) (A i)) :
+  ∃ r,
+    (Function.Injective fun i => (Quartic77.Tangency.side i, Quartic77.Tangency.energy q i (r i))) ∧
+      ∀ (i : Quartic77.Tangency.Index), Quartic77.Tangency.Simple (Quartic77.Tangency.window i) (A i) (r i)
+'Quartic77.Tangency.forty_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Count.with_models {v : Quartic75.Dynamics.Plane → Quartic75.Dynamics.Plane} (hv : LocallyLipschitz v)
+  {U : Fin 7 → Set ℝ} {P : Fin 7 → ℝ → ℝ} (bands : (i : Fin 7) → Quartic75.Dynamics.Band v (U i) (P i))
+  (hs : Quartic75.Dynamics.Separated bands) (a : Quartic77.Count.Central (U 0) (P 0))
+  (b : Quartic77.Count.Central (U 1) (P 1)) (c : Quartic77.Count.Row (U 2) (P 2) 8)
+  (d : Quartic77.Count.Row (U 3) (P 3) 1) (e : Quartic77.Count.Row (U 4) (P 4) 3)
+  (f : Quartic77.Count.Row (U 5) (P 5) 3) {D C T k : ℝ} (h : Quartic77.Tangency.Range D C)
+  (g : (Quartic77.Count.Probes.ordinary h).Estimate (U 6) (P 6) T k) :
+  77 ≤ (Quartic75.Dynamics.hyperbolicCycles v).encard
+'Quartic77.Count.with_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.count_of_returns (h : Quartic77.Count.ReturnData Quartic77.Concrete.system) :
+  77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.count_of_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Chord.signedTen : ∃ s, ∀ (i : Fin 10), (s.window i).right ≤ 1 / 10000
+'Quartic77.Chord.signedTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Center77.twenty_images :
+  ∃ f,
+    Function.Injective f ∧
+      ∀ (i : Bool × Fin 10),
+        f i ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system ∧ Center77.Region i.1 (f i)
+'Center77.twenty_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+Center77.twenty : 20 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Center77.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.at_least_28 : 28 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Exterior.six :
+  6 ≤
+    {Γ |
+        Γ ∈ Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system ∧
+          ∀ p ∈ Γ, Quartic77.Fixed.Chart.ellipse p < 0}.encard
+'Quartic77.Exterior.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.twenty_images_of_evidence (h : Full77.Rescale.Evidence) :
+  ∃ v, Function.Injective v ∧ ∀ (i : Fin 20), Full77.Image i (v i)
+'Full77.twenty_images_of_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.lower_of_remaining (a : Center77.SignedWindows 7) (ha : ∀ (i : Fin 7), 1 / 10000 ≤ (a.window i).left)
+  (hb : ∀ (i : Fin 7), (a.window i).right ≤ Quartic77.Fixed.Chart.T - Low77.g4) (b : Peak77.WindowData false 8)
+  (c : Peak77.WindowData true 1) (d : Full77.Rescale.Evidence) :
+  77 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.lower_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Quartic77.Concrete.at_least_34 : 34 ≤ (Quartic75.Dynamics.hyperbolicCycles Quartic77.Concrete.system).encard
+'Quartic77.Concrete.at_least_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full77.period_checked : Full77.Rescale.Evidence
+'Full77.period_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
